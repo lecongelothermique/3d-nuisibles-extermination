@@ -1,0 +1,864 @@
+<style>
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:40px 0;padding:30px;background:#faf9f7;border-radius:16px}
+.avis-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;list-style:none;border:none}
+.avis-card .avis-stars{color:#f59e0b;font-size:20px;letter-spacing:4px;line-height:1}
+.avis-card .avis-text{font-size:15px;color:#4a4642;line-height:1.7;font-style:italic;margin:0;font-family:inherit}
+.avis-author{display:flex;align-items:center;gap:16px}
+.avis-av{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;font-family:'Oswald',sans-serif}
+.avis-av.av-blue{background:#1A5CA8}.avis-av.av-red{background:#D42B2B}.avis-av.av-dark{background:#0c1829}.avis-av.av-green{background:#16a34a}
+.avis-info{display:flex;flex-direction:column;gap:2px}
+.avis-name{font-weight:700;font-size:16px;color:#1a1816;line-height:1.3}
+.avis-ville{font-size:14px;color:#4a4642;display:flex;align-items:center;gap:4px}
+.avis-source{font-size:12px;color:#9e9b96;margin-top:2px}
+@media(max-width:600px){.avis-grid{grid-template-columns:1fr;padding:20px 10px}.avis-card{padding:24px}}
+</style><!DOCTYPE html>
+
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W9LKTPVP');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T238TDELCQ"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-T238TDELCQ');</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-66x66.png" rel="icon" sizes="32x32"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="icon" sizes="192x192"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="apple-touch-icon"/>
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  TEMPLATE ARTICLE BLOG v3 Le Congélo Thermique                    ║
+║  Variables à remplacer avant publication                            ║
+║                                                                      ║
+║  ── ARTICLE ──                                                        ║
+║  Punaises de lit logement Remiremont Guide 2026         < 65 caractères · obligatoire               ║
+║  Punaises de lit dans votre logement à Remiremont ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h.          130-155 caractères · obligatoire            ║
+║  punaises-de-lit-logement-remiremont               slug-de-l-article (sans slashes)            ║
+║  Punaises de lit dans un logement à Remiremont que faire ?              Titre complet                                ║
+║  Punaises de lit dans un logement à <em>Remiremont</em> que faire ?           Titre H1 affiché                            ║
+║  Remiremont, sous-préfecture des Vosges de 24 000 habitants et ville natale de Pasteur, présente un centre historique dense avec immeubles anciens le long du canal. Le tourisme fluvial et les marchés aux puces locales sont les principaux vecteurs d'introduction de punaises de lit.              2-3 phrases d'accroche                      ║
+║  À Remiremont, les immeubles anciens du centre historique sont les logements les plus exposés via le tourisme fluvial et les marchés aux puces. Le bailleur est responsable si antérieure à l'entrée du locataire. Notre technicien intervient sous 24h à Remiremont.        Réponse directe 3-4 phrases                 ║
+║  2026-04-21           2026-04-03                                   ║
+║  21 avril 2026            3 avril 2026                                ║
+║  7      8                                            ║
+║                                                                      ║
+║  ── FRANCHISÉ (JAMAIS vide jamais "François Pulicari") ──               ║
+║  François             François                                     ║
+║  Pulicari                Pulicari                                     ║
+║  FP          FP                                           ║
+║  07 85 71 62 07                07 85 71 62 07                              ║
+║  +33785716207            +33785716207                                 ║
+║  François Pulicari, technicien certifié CertiBiocide intervient dans tout les Vosges (88). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Épinal, Remiremont, Saint-Dié-des-Vosges et dans toutes les communes du 88.                Bio 2-3 phrases                              ║
+║  2019             2019                                         ║
+║  CertiBiocide #FR-88-2022         CertiBiocide #FR-XX-XXXX                    ║
+║                                                                      ║
+║  ── GÉO (spécifique à chaque article) ──                             ║
+║  Remiremont              Nanterre                                     ║
+║  Vosges           Vosges                               ║
+║  88           88                                           ║
+║  Grand Est             Île-de-France                                ║
+║  /prestations/traitement-thermique-punaises-de-lit-vosges-88/           /franchise/hauts-de-seine-88/               ║
+║  48.1748                48.8924                                      ║
+║  6.4521                2.2070                                       ║
+║                                                                      ║
+║  ── CONTENU LOCAL (OBLIGATOIRE unique par ville) ──                ║
+║  <ul class="quartiers-list"><li>Centre historique (Rue Charles-de-Gaulle, Place de l'Abbaye)</li><li>Quartier de la Gare</li><li>Saint-Romaric</li><li>Quartier des Capucins</li><li>Quartier du Calvaire</li><li>Résidences HLM</li><li>Zones pavillonnaires</li></ul>          Préfecture, Vieux-Nanterre, Université      ║
+║  immeubles anciens à arcades du centre historique, maisons de ville en pierre des Vosges, pavillons résidentiels     immeubles collectifs années 70-80           ║
+║  Remiremont, 7 400 habitants dans le Vosges, Remiremont est une commune française des Vosges, ancienne ville d'abbesses, connue pour ses arcades du XVIIIe siècle et son patrimoine religieux. est caractérisée par un parc immobilier composé principalement de immeubles anciens à arcades du centre historique, maisons de ville en pierre des Vosges, pavillons résidentiels. Le parc mixte immeubles et maisons présente des risques de propagation différents selon les secteurs. Les principaux vecteurs d'introduction des punaises de lit à Remiremont sont la gare point de transit de voyageurs, les hôtels et locations courtes durées et la zone industrielle et ses travailleurs en déplacement. Notre technicien certifié CertiBiocide intervient régulièrement sur des infestations découvertes tardivement agir dès les premiers signes réduit significativement le risque de propagation.     paragraphe 100-150 mots vraiment local       ║
+║  120+   340+                                         ║
+║  4,9/5               4,9/5                                        ║
+║                                                                      ║
+║  ── PHOTO (1 seule placeholder) ──                                   ║
+║  /wp-content/uploads/2026/04/punaises-de-lit-logement-remiremont.jpg          /wp-content/uploads/YYYY/MM/nom.jpg         ║
+║  Traitement punaises de lit logement à Remiremont Le Congélo Thermique          Description précise de la photo             ║
+║  Intervention dans un logement à Remiremont technicien CertiBiocide 88      Légende sous la photo                       ║
+║                                                                      ║
+║  ── VILLES PROCHES (maillage département) ──                         ║
+║  Épinal /blog/punaises-de-lit-logement-epinal/  Saint-Dié-des-Vosges /blog/punaises-de-lit-logement-saint-die-des-vosges/  Vosges /prestations/traitement-thermique-punaises-de-lit-vosges-88/            ║
+║                                                                      ║
+║  ── FAQ (géo-ciblées) ──                                             ║
+║  Le tourisme fluvial de Remiremont crée-t-il un risque de punaises ? Oui. Le canal du Rhône au Rhin attire des plaisanciers qui séjournent dans les hébergements de Remiremont. Les locations de péniches et les escales fluviales constituent des vecteurs d'introduction. Si vous louez près du canal, une inspection annuelle est recommandée.                                             ║
+║  Quelles sont les obligations du bailleur à Remiremont ? À Remiremont, le bailleur est tenu de délivrer un logement sans nuisibles. Si l'infestation précède l'entrée du locataire, le propriétaire prend en charge. Pour les immeubles anciens du centre historique, la responsabilité incombe au propriétaire. Notre technicien fournit un rapport CertiBiocide.                                             ║
+║  Les marchés aux puces de Remiremont sont-elles un risque pour les punaises ? Oui. Les Vosges est réputé pour ses marchés aux puces et vide-greniers. Les meubles et literie d'occasion sont le principal vecteur d'introduction de punaises de lit à Remiremont. Inspectez tout meuble avant de le rentrer chez vous coutures, recoins, tiroirs.                                             ║
+║                                                                      ║
+║  ── MAILLAGE INTERNE (3 articles diversifiés) ──                     ║
+║  Diagnostic Reconnaître punaises Remiremont /blog/reconnaitre-punaises-de-lit-remiremont/ Les 7 signes                     ║
+║  Guide prix Prix traitement Vosges 2026 /blog/prix-traitement-punaises-88/ Grille tarifaire complète                     ║
+║  Prestation Traitement punaises Remiremont /prestations/traitement-thermique-punaises-lit-remiremont/ Sous 24h à Remiremont                     ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<title>Punaises de lit logement Remiremont Guide 2026 | Le Congélo Thermique</title>
+<meta content="Punaises de lit dans votre logement à Remiremont ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h." name="description"/>
+<link href="https://lecongelothermique.fr/blog/punaises-de-lit-logement-remiremont/" rel="canonical"/>
+<meta content="François Pulicari Le Congélo Thermique Vosges" name="author"/>
+<meta content="FR-88" name="geo.region"/>
+<meta content="Remiremont, Vosges, France" name="geo.placename"/>
+<meta content="48.1748, 6.4521" name="ICBM"/>
+<meta content="article" property="og:type"/>
+<meta content="Punaises de lit logement Remiremont Guide 2026" property="og:title"/>
+<meta content="Punaises de lit dans votre logement à Remiremont ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h." property="og:description"/>
+<meta content="https://lecongelothermique.fr/blog/punaises-de-lit-logement-remiremont/" property="og:url"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-remiremont.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Traitement punaises de lit logement à Remiremont Le Congélo Thermique" property="og:image:alt"/>
+<meta content="Le Congélo Thermique" property="og:site_name"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="2026-04-21T08:00:00+01:00" property="article:published_time"/>
+<meta content="2026-04-21T08:00:00+01:00" property="article:modified_time"/>
+<meta content="François Pulicari" property="article:author"/>
+<meta content="Traitement punaises de lit" property="article:section"/>
+<meta content="punaises de lit Remiremont, traitement thermique Vosges, punaises de lit 88" property="article:tag"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Punaises de lit logement Remiremont Guide 2026" name="twitter:title"/>
+<meta content="Punaises de lit dans votre logement à Remiremont ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h." name="twitter:description"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-remiremont.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-remiremont/#article",
+      "headline": "Punaises de lit dans un logement à Remiremont que faire ?",
+      "description": "Punaises de lit dans votre logement à Remiremont ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-remiremont.jpg",
+        "width": 1200, "height": 630,
+        "caption": "Intervention dans un logement à Remiremont technicien CertiBiocide 88"
+      },
+      "datePublished": "2026-04-21T08:00:00+01:00",
+      "dateModified": "2026-04-21T08:00:00+01:00",
+      "author": {
+        "@type": "Person",
+        "name": "François Pulicari",
+        "jobTitle": "Technicien thermique certifié CertiBiocide",
+        "description": "François Pulicari, technicien certifié CertiBiocide intervient dans tout les Vosges (88). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Épinal, Remiremont, Saint-Dié-des-Vosges et dans toutes les communes du 88.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CertiBiocide #FR-88-2022"
+        },
+        "worksFor": { "@type": "Organization", "@id": "https://lecongelothermique.fr/#organization" }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://lecongelothermique.fr/#organization",
+        "name": "Le Congélo Thermique",
+        "logo": { "@type": "ImageObject", "url": "https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-remiremont/" },
+      "articleSection": "Traitement thermique punaises de lit",
+      "keywords": "punaises de lit Remiremont, traitement thermique Remiremont, punaises de lit Vosges, désinsectisation 88",
+      "about": {
+        "@type": "PestControlService",
+        "name": "Traitement thermique punaises de lit Remiremont",
+        "areaServed": [
+          { "@type": "City", "name": "Remiremont" },
+          { "@type": "AdministrativeArea", "name": "Vosges (88)" }
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".article-intro", ".llm-answer", "h2", "h3", ".fq-a"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lecongelothermique.fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lecongelothermique.fr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Vosges (88)", "item": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-vosges-88/" },
+        { "@type": "ListItem", "position": 4, "name": "Punaises de lit dans un logement à Remiremont que faire ?", "item": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-remiremont/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Je loue un meublé saisonnier sous les arcades du Centre de Remiremont, comment gérer le risque punaises ?", "acceptedAnswer": { "@type": "Answer", "text": "Cas fréquent à Remiremont vu le tourisme de transit entre plaine et massif vosgien. Inspectez systématiquement matelas et sommiers entre chaque réservation, lavez le linge à 60 °C minimum, surveillez les piqûres en ligne sur les voyageurs au départ. À la moindre suspicion, contactez François au 07 85 71 62 07, intervention sous 24 h pour ne pas annuler vos réservations. Attestation CertiBiocide #FR-88-2022 opposable, indispensable pour rassurer les plateformes Airbnb, Booking et les voyageurs." } },
+        { "@type": "Question", "name": "Le traitement thermique abîme-t-il les boiseries des maisons à arcades du Centre patrimonial de Remiremont ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Notre technologie HUGETRI400 monte le volume à 55-60 °C, température parfaitement compatible avec les boiseries d'origine, parquets en chêne et façades en grès vosgien des maisons sous arcades. Aucun produit chimique, aucune humidité ajoutée, aucun démontage de boiseries. Le traitement dure 7 à 10 h selon la surface et atteint tous les recoins, fissures et cavités des bâtis anciens classés Ville d'art et d'histoire." } },
+        { "@type": "Question", "name": "François intervient-il aussi à Plombières-les-Bains et dans la vallée vers La Bresse et le Hohneck ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. François Pulicari intervient sur l'ensemble de la vallée de la Moselle et du massif vosgien : Remiremont, Plombières-les-Bains, Le Val-d'Ajol, Saint-Étienne-lès-Remiremont, Vagney, La Bresse et toutes les communes vers le Hohneck et Lispach. Délai d'intervention identique sous 24 à 48 h selon localisation. Attestation CertiBiocide #FR-88-2022 opposable aux centres de cure, aux loueurs de chalets et aux plateformes de location saisonnière." } },
+        { "@type": "Question", "name": "Le traitement HUGETRI400 fonctionne-t-il dans une ferme-chalet vosgienne traditionnelle de la haute vallée de la Moselle ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui parfaitement. Les fermes-chalets vosgiennes traditionnelles de la haute vallée de la Moselle ont des planchers bois massifs, des lambris partout, des charpentes en chêne apparentes et de nombreuses cavités qui offrent des refuges aux punaises. La technologie HUGETRI400 monte l'ensemble du volume à létalité (>55 °C) en 10 à 12 h selon la surface, atteignant tous les recoins sans démontage ni produit chimique. Compatible bâti bois traditionnel, sans dégât." } },
+        { "@type": "Question", "name": "Mon bailleur social Vosgelis ou Habitat 88 accepte-t-il l'attestation CertiBiocide à Remiremont ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. L'attestation CertiBiocide #FR-88-2022 est un document officiel reconnu par Vosgelis et Habitat 88 sur l'ensemble du département des Vosges. Le document atteste de l'éradication complète, certifie la méthode thermique HUGETRI400 et l'opérateur certifié. Document opposable au bailleur pour exiger l'inspection des appartements voisins de palier ou des étages mitoyens via les gaines techniques verticales partagées." } },
+        { "@type": "Question", "name": "Combien coûte un traitement thermique punaises de lit à Remiremont ?", "acceptedAnswer": { "@type": "Answer", "text": "À Remiremont, le tarif varie de 988 € (studio) à 2 288 € (maison ou ferme-chalet plus de 150 m²). Les T2 et T3 du Centre patrimonial et du Xennois se situent entre 1 188 € et 1 588 €. Les pavillons individuels de Camp Cesar ou Saint-Romary dépassent souvent 1 800 €. Les fermes-chalets de la haute vallée de la Moselle se situent entre 1 988 € et 2 288 €. Devis gratuit sous 2 h, intervention sous 24 h." } },
+        { "@type": "Question", "name": "Les centres de cure thermale de Plombières-les-Bains acceptent-ils l'attestation CertiBiocide ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. L'attestation CertiBiocide #FR-88-2022 est reconnue par les centres de cure thermale de Plombières-les-Bains qui hébergent leurs curistes en location meublée pendant les cures de 3 semaines. Le document atteste de l'éradication complète et de la méthode utilisée. Indispensable pour les loueurs de meublés à curistes : sans attestation, le centre peut refuser de continuer à orienter les curistes vers le meublé concerné." } },
+        { "@type": "Question", "name": "Le traitement thermique est-il sans danger pour les résidents âgés en EHPAD ou résidence seniors à Remiremont ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui totalement. Le traitement HUGETRI400 n'utilise aucun produit chimique, aucun biocide pulvérisé ni aucune molécule active toxique. La chambre traitée est restituée le soir même sans aucun délai toxicologique. Le résident peut être accueilli temporairement dans un salon commun pendant les 5 à 7 h de chauffe puis récupérer sa chambre le soir. Aucun risque pour les résidents âgés, les personnels soignants ni les visiteurs." } }
+      
+      ]
+    },
+    {
+      "@type": "PestControlService",
+      "@id": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-vosges-88/#service",
+      "name": "Le Congélo Thermique Vosges",
+      "provider": { "@type": "Person", "name": "François Pulicari", "telephone": "+33785716207" },
+      "areaServed": [
+        { "@type": "City", "name": "Remiremont" },
+        { "@type": "City", "name": "Épinal" },
+        { "@type": "City", "name": "Saint-Dié-des-Vosges" }
+      ],
+      "priceRange": "988€-2288€",
+      "telephone": "+33785716207",
+      "url": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-vosges-88/"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D42B2B;--red-d:#b82222;--red-l:#fff5f5;
+  --blue:#1A5CA8;--blue-l:#e8f0fb;--blue-d:#134a8a;
+  --navy:#0c1829;--navy2:#132238;
+  --white:#fff;--off:#f7f6f3;--border:#e8e6e0;
+  --text:#1a1816;--muted:#6e6b66;--subtle:#9e9b96;
+  --green:#16a34a;--green-l:#f0fdf4;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100vw !important;overflow-x:hidden !important}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);font-size:17px;line-height:1.75;overflow-x:hidden;margin:0;width:100%;max-width:100vw;overflow-wrap:break-word;word-wrap:break-word}
+.site,.site-content,.entry-content,#content,#primary,#main,.ast-container,.elementor,.e-con,
+.post-template-default,.page-template-default,.page-template-full-page,
+article.post,article.page,.hentry,.type-page,.type-post,
+.ast-article-single,.ast-separate-container,.ast-single-post,main{
+  max-width:100% !important;overflow-x:hidden !important;
+  padding-left:0 !important;padding-right:0 !important;
+  margin-left:0 !important;margin-right:0 !important;
+  width:100% !important;box-sizing:border-box !important
+}
+
+/* NAV style home */
+.nav{position:sticky;top:0;z-index:500;background:var(--white);border-bottom:2px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.07);width:100%;box-sizing:border-box}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none;margin:0 auto;padding:0 60px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo img{height:52px;width:auto}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--red)}
+.nav-links a.active{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-email{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;border-right:1px solid var(--border);padding-right:14px}
+.nav-email:hover{color:var(--blue)}
+.nav-tel{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-tel::before{content:"📞"}
+.btn-devis-nav{background:var(--blue);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none}
+.btn-franchise{background:var(--red);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.3px}
+.btn-franchise:hover{background:var(--red-d,#b91c1c)}
+@media(max-width:980px){.nav-email,.btn-franchise{display:none !important}}
+@media(max-width:760px){.nav-links{display:none !important}.nav-tel,.btn-devis-nav{display:none !important}.nav .burger{display:flex !important}}
+
+/* BURGER + MOBILE MENU */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:600}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:68px 0 0 0;background:var(--white);z-index:490;padding:24px;flex-direction:column;gap:4px;overflow-y:auto;border-top:2px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;padding:14px 16px;border-radius:8px;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--red);background:var(--off)}
+.mobile-menu .mob-cta{margin-top:16px;background:var(--blue);color:#fff;border-radius:8px;padding:15px;text-align:center;font-size:15px;font-weight:700;border-bottom:none}
+.mobile-menu .mob-tel{color:var(--navy);font-weight:700;font-size:15px;border-bottom:none}
+
+/* BREADCRUMB */
+.bc{background:var(--off);border-bottom:1px solid var(--border);padding:10px 0}
+.bc-inner{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--subtle);max-width:none;margin:0 auto;padding:0 60px;flex-wrap:wrap}
+.bc-inner a{color:var(--subtle);text-decoration:none}.bc-inner a:hover{color:var(--red)}
+
+/* LAYOUT */
+.page-wrap{max-width:none;margin:0 auto;padding:52px 60px 80px;display:grid;grid-template-columns:1fr 340px;gap:52px;align-items:start}
+
+/* META */
+.geo-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);border:1px solid rgba(26,88,168,.2);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;font-size:13px;color:var(--subtle)}
+.am-div{width:1px;height:13px;background:var(--border)}
+.am-author{font-weight:600;color:var(--muted)}
+.am-certif{background:var(--green-l);border:1px solid #86efac;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;color:#15803d}
+
+/* H1 */
+.article-h1{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.02;text-transform:uppercase;letter-spacing:-.5px;color:var(--navy);margin-bottom:18px}
+.article-h1 em{font-style:normal;color:var(--red)}
+
+/* INTRO */
+.article-intro{font-size:18px;color:var(--muted);line-height:1.8;margin-bottom:28px;padding-bottom:28px;border-bottom:2px solid var(--border)}
+
+/* PHOTO HERO */
+.article-hero{width:100%;max-width:100%;border-radius:var(--r2);overflow:hidden;margin:0 0 32px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.article-hero figcaption{font-size:13px;color:var(--subtle);font-style:italic;padding:8px 12px;background:var(--off)}
+
+/* RÉPONSE LLM */
+.llm-answer{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:22px 26px;margin-bottom:36px;border-left:5px solid var(--red)}
+.llm-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.llm-text{font-size:16px;color:rgba(255,255,255,.9);line-height:1.8;font-weight:500}
+.llm-text strong{color:#fff}
+
+/* CORPS */
+.article-body h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;text-transform:uppercase;letter-spacing:-.3px;color:var(--navy);margin:44px 0 14px;line-height:1.1;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.article-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;color:var(--blue);margin:28px 0 10px}
+.article-body p{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:16px}
+.article-body p:last-child{margin-bottom:0}
+.article-body strong{color:var(--navy);font-weight:700}
+.article-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.article-body a:hover{color:var(--red)}
+.article-body ul,.article-body ol{margin:0 0 18px;padding-left:0;list-style:none}
+.article-body ul li,.article-body ol li{font-size:16px;color:var(--muted);line-height:1.7;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--border)}
+.article-body ul li:last-child,.article-body ol li:last-child{border-bottom:none}
+.article-body ul li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+.article-body ol{counter-reset:li}
+.article-body ol li{counter-increment:li}
+.article-body ol li::before{content:counter(li);position:absolute;left:0;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;line-height:18px;text-align:center;margin-top:3px}
+
+/* BLOCS */
+.hl-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#7f1d1d;line-height:1.7}
+.hl-blue{background:var(--blue-l);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:var(--navy);line-height:1.7}
+.hl-blue strong{color:var(--blue)}
+.hl-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#14532d;line-height:1.7}
+
+/* BLOC LOCAL obligatoire, contenu unique par ville */
+.local-block{background:linear-gradient(135deg,#f0f5ff,var(--blue-l));border:1.5px solid rgba(26,88,168,.15);border-radius:var(--r2);padding:20px 24px;margin:20px 0}
+.quartiers-list{list-style:none;padding:0;margin:0 0 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}
+.quartiers-list li{position:relative;padding:5px 0 5px 22px;color:var(--text);font-size:15px;line-height:1.5;border-bottom:1px solid var(--border)}
+.quartiers-list li::before{content:"📍";position:absolute;left:0;top:5px;font-size:14px}
+.quartiers-list li:last-child{border-bottom:none}
+.lb-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lb-text{font-size:15px;color:var(--navy);line-height:1.75;margin-bottom:14px}
+.lb-stats{display:flex;gap:24px;flex-wrap:wrap}
+.lb-stat .n{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.lb-stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* CTA département dans le texte */
+.dept-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:18px 22px;margin:28px 0;text-decoration:none;transition:opacity .15s}
+.dept-cta:hover{opacity:.9}
+.dc-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.dc-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff}
+.dc-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+.dc-btn{background:var(--red);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;font-family:'Oswald',sans-serif;text-transform:uppercase;flex-shrink:0}
+
+/* TABLEAUX */
+.tarif-table,.comp-table{width:100%;border-collapse:collapse;font-size:14px;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);margin:20px 0}
+.tarif-table thead tr,.comp-table thead tr{background:var(--navy)}
+.tarif-table thead th,.comp-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tarif-table tbody tr,.comp-table tbody tr{background:var(--white)}
+.tarif-table tbody tr:nth-child(even),.comp-table tbody tr:nth-child(even){background:var(--off)}
+.tarif-table tbody tr:hover,.comp-table tbody tr:hover{background:var(--blue-l)}
+.tarif-table tbody td,.comp-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)}
+.tarif-table tbody tr:last-child td,.comp-table tbody tr:last-child td{border-bottom:none}
+.td-price{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--red)}
+.td-b{font-weight:700;color:var(--navy)}
+.td-yes{color:var(--green);font-weight:700}
+.td-no{color:var(--red);font-weight:700}
+.td-warn{color:#d97706;font-weight:700}
+.tn{font-size:12px;color:var(--subtle);margin-top:8px;display:flex;align-items:flex-start;gap:5px;line-height:1.55}
+.tn::before{content:"ℹ";color:var(--blue);font-weight:700;flex-shrink:0}
+
+/* CITATION EXPERT */
+.expert-quote{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px 26px;margin:28px 0;position:relative}
+.expert-quote::before{content:'"';font-family:'Oswald',sans-serif;font-size:72px;color:rgba(212,43,43,.1);position:absolute;top:-8px;left:14px;line-height:1}
+.eq-text{font-size:16px;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:14px;padding-left:6px}
+.eq-author{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.eq-av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.eq-av img{width:100%;height:100%;object-fit:cover}
+.eq-role{font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+
+/* VILLES PROCHES */
+.villes-proches{background:var(--off);border-radius:var(--r2);padding:18px 22px;margin:28px 0}
+.vp-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.vp-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vp-a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,88,168,.2);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;transition:all .15s}
+.vp-a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* FAQ */
+.article-faq{margin:36px 0}
+.faq-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.fq{border-bottom:1px solid var(--border)}
+.fq-q{padding:17px 0;font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--navy);transition:color .15s}
+.fq-q:hover{color:var(--red)}
+.fq-icon{width:26px;height:26px;border-radius:50%;background:var(--off);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--red);flex-shrink:0;font-weight:700;transition:all .2s}
+.fq-q.open .fq-icon{background:var(--red);border-color:var(--red);color:#fff}
+.fq-a{display:none;padding-bottom:16px;font-size:15px;color:var(--muted);line-height:1.75}
+.fq-a.vis{display:block}
+.fq-a strong{color:var(--navy)}
+
+/* MAILLAGE */
+.article-maillage{background:var(--off);border-radius:var(--r2);padding:22px;margin:36px 0;border:1.5px solid var(--border)}
+.ml-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ml-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:14px;text-decoration:none;transition:all .15s;display:block}
+.ml-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(26,88,168,.08)}
+.ml-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.ml-title-card{font-size:13px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:4px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.ml-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.ml-arrow{font-size:12px;color:var(--blue);font-weight:700;margin-top:7px}
+
+/* AUTEUR */
+.author-box{border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;margin:36px 0 0;display:flex;align-items:flex-start;gap:14px}
+.author-av{width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.author-av img{width:100%;height:100%;object-fit:cover}
+.author-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:1px}
+.author-role{font-size:12px;color:var(--muted);margin-bottom:7px}
+.author-bio{font-size:14px;color:var(--muted);line-height:1.65}
+.author-certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cert{background:var(--green-l);border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:84px}
+
+.sb-cta{background:var(--navy);border-radius:var(--r2);overflow:hidden;margin-bottom:20px}
+.sb-top{background:linear-gradient(135deg,var(--red),var(--red-d));padding:14px 18px}
+.sb-top-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1}
+.sb-top-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+.sb-body{padding:18px}
+.sb-avail{display:flex;align-items:center;gap:7px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.25);border-radius:8px;padding:8px 11px;margin-bottom:14px;font-size:13px;font-weight:700;color:#4ade80}
+.sb-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:dp 1.5s infinite;flex-shrink:0}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.2}}
+.sb-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:1px}
+.sb-dept{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:var(--red);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:8px;transition:background .2s}
+.btn-call:hover{background:var(--red-d)}
+.btn-devis{display:flex;align-items:center;justify-content:center;padding:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12);border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn-devis:hover{background:rgba(255,255,255,.14)}
+
+.sb-tarifs{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.sb-tarifs-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.sb-row:last-of-type{border-bottom:none}
+.sb-lbl{color:var(--muted)}
+.sb-price{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--red)}
+.sb-note{font-size:11px;color:var(--subtle);margin-top:8px;line-height:1.5}
+
+.sb-related{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:18px}
+.sb-related h3{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px;letter-spacing:.5px}
+.sb-art{display:block;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity .15s}
+.sb-art:last-child{border-bottom:none}
+.sb-art:hover{opacity:.7}
+.sb-art-type{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.sb-art-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.35}
+
+/* FOOTER */
+footer{background:#060f1c;padding:32px 24px;margin-top:64px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,.35)}
+footer a{color:rgba(255,255,255,.4);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* RESPONSIVE */
+/* ══ RESPONSIVE ══ */
+img,video,iframe{max-width:100% !important;height:auto}
+@media(max-width:1200px){
+  .page-wrap{padding:52px 32px 80px !important}
+  .nav-inner,.bc-inner{padding:0 32px !important}
+}
+@media(max-width:960px){
+  .page-wrap{grid-template-columns:1fr !important;gap:36px !important;padding:40px 24px 60px !important;max-width:100% !important;overflow-x:hidden !important}
+  .sidebar{position:static !important;width:100% !important;max-width:100% !important}
+  .ml-grid{grid-template-columns:1fr 1fr}
+  .nav-inner,.bc-inner{padding:0 20px !important}
+  .comp-table{font-size:12px}
+  .comp-table th,.comp-table td{padding:8px 10px}
+}
+@media(max-width:640px){
+  .nav-links{display:none !important}
+  .nav .burger{display:flex !important}
+  .nav-tel,.btn-devis-nav,.nav-email,.btn-franchise{display:none !important}
+  .page-wrap{padding:24px 16px 40px !important}
+  .nav-inner,.bc-inner{padding:0 16px !important}
+  .nav-right{gap:6px}
+  .article-h1{font-size:24px !important}
+  .article-intro{font-size:15px}
+  .article-body p,.article-body li{font-size:15px}
+  .article-body h2{font-size:18px !important}
+  .llm-answer{padding:16px 18px}
+  .llm-text{font-size:14px}
+  .expert-quote{padding:16px 18px}
+  .eq-text{font-size:14px}
+  .ml-grid{grid-template-columns:1fr !important}
+  .author-box{flex-direction:column}
+  .dept-cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .dc-btn{width:100%;text-align:center}
+  .lb-stats{gap:14px;flex-direction:column}
+  .tarif-table,.comp-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vp-grid{gap:6px}
+  .vp-a{font-size:13px;padding:6px 10px}
+  .fq-q{font-size:15px}
+  .fq-a{font-size:14px}
+  .faq-title{font-size:18px}
+  .bc{overflow-x:hidden}
+  .sidebar .lb-stats{flex-direction:row}
+  .mobile-menu{inset:68px 0 0 0 !important}
+}
+@media(max-width:400px){
+  .page-wrap{padding:20px 12px 32px !important}
+  .nav-inner,.bc-inner{padding:0 12px !important}
+  .article-h1{font-size:20px !important}
+  .geo-badge{font-size:11px;padding:3px 10px}
+  .article-meta{font-size:12px;gap:8px}
+}
+</style>
+<style id="lct-cf7-global-fix">
+.wpcf7-form input.wpcf7-text,
+.wpcf7-form input.wpcf7-tel,
+.wpcf7-form input.wpcf7-email,
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="email"] {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+    border: 1.5px solid rgba(0,0,0,.15) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #1a1816 !important;
+    box-sizing: border-box !important;
+    transition: border-color .15s, box-shadow .15s !important;
+    margin: 0 !important;
+}
+.wpcf7-form input.wpcf7-text:focus,
+.wpcf7-form input.wpcf7-tel:focus,
+.wpcf7-form input.wpcf7-email:focus,
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="email"]:focus {
+    outline: none !important;
+    border-color: #1A5CA8 !important;
+    box-shadow: 0 0 0 3px rgba(26,92,168,.18) !important;
+}
+.wpcf7-form input.wpcf7-email::placeholder {
+    font-style: italic; opacity: .75;
+}
+</style></head>
+<body data-rsssl=1 data-burst_id="5532" data-burst_type="page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9LKTPVP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- NAV -->
+<header class="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/">
+<img alt="Le Congélo Thermique" src="https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg"/>
+</a>
+<nav class="nav-links">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a class="active" href="/blog/">Blog</a>
+</nav>
+<div class="nav-right">
+<a class="nav-email" href="mailto:contact@lecongelo.fr">contact@lecongelo.fr</a>
+<a class="nav-tel" href="tel:+33974927185">09 74 88 71 85</a>
+<a class="btn-devis-nav" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/#devis-dept">Devis gratuit</a>
+<a class="btn-franchise" href="https://franchise.touslesnuisibles.fr/" target="_blank">FRANCHISE</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="burger" id="burger-btn">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- MENU MOBILE -->
+<nav aria-label="Navigation mobile" class="mobile-menu" id="mobile-menu">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a href="/blog/">Blog</a>
+<a class="mob-tel" href="tel:+33974927185">📞 09 74 88 71 85</a>
+<a class="mob-cta" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/#devis-dept">Devis gratuit</a>
+</nav>
+<!-- BREADCRUMB -->
+<nav aria-label="Fil d'Ariane" class="bc">
+<div class="bc-inner">
+<a href="/">Accueil</a><span>›</span>
+<a href="/blog/">Blog</a><span>›</span>
+<a href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">Vosges (88)</a><span>›</span>
+<span>Punaises de lit dans un logement à Remiremont que faire ?</span>
+</div>
+</nav>
+<!-- CONTENU -->
+<div class="page-wrap">
+<main>
+<article itemscope="" itemtype="https://schema.org/Article">
+<!-- GEO BADGE -->
+<div class="geo-badge">Remiremont Vosges (88)</div>
+<!-- META ARTICLE -->
+<div class="article-meta">
+<time datetime="2026-04-21" itemprop="datePublished">21 avril 2026</time>
+<div class="am-div"></div>
+<span class="am-author" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          Par <span itemprop="name">François Pulicari</span>
+</span>
+<div class="am-div"></div>
+<span>7 min de lecture</span>
+<div class="am-certif">CertiBiocide</div>
+</div>
+<!-- H1 -->
+<h1 class="article-h1" itemprop="headline">Punaises de lit dans un logement à <em>Remiremont</em> que faire ?</h1>
+<!-- INTRO -->
+<p class="article-intro" itemprop="description">Remiremont, sous-préfecture des Vosges de 24 000 habitants et ville natale de Pasteur, présente un centre historique dense avec immeubles anciens le long du canal. Le tourisme fluvial et les marchés aux puces locales sont les principaux vecteurs d'introduction de punaises de lit.</p>
+<figure class="article-hero" itemprop="image" itemscope="" itemtype="https://schema.org/ImageObject">
+<img alt="Traitement punaises de lit logement à Remiremont Le Congélo Thermique" fetchpriority="high" height="630" itemprop="url" loading="eager" src="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-remiremont.jpg" title="Traitement punaises de lit logement à Remiremont Le Congélo Thermique" width="1200"/>
+<meta content="1200" itemprop="width"/>
+<meta content="630" itemprop="height"/>
+<figcaption itemprop="caption">Intervention dans un logement à Remiremont technicien CertiBiocide 88</figcaption>
+</figure>
+<!-- RÉPONSE DIRECTE LLM -->
+<div class="llm-answer">
+<div class="llm-label">Réponse directe</div>
+<p class="llm-text">À Remiremont, les immeubles anciens du centre historique sont les logements les plus exposés via le tourisme fluvial et les marchés aux puces. Le bailleur est responsable si antérieure à l'entrée du locataire. Notre technicien intervient sous 24h à Remiremont.</p>
+</div>
+<!-- CORPS -->
+<div class="article-body">
+<h2>Panorama des logements romarimontains face aux punaises de lit</h2>
+<p>Je m'appelle François Pulicari, franchisé Le Congélo Thermique pour les Vosges depuis 2022, certifié CertiBiocide #FR-88-2022. J'interviens régulièrement à Remiremont et dans toute la vallée de la Moselle sur tous les types de logements : maisons à arcades du Centre patrimonial, immeubles bourgeois en grès vosgien sous arcades, copropriétés du Xennois, pavillons résidentiels de Camp Cesar et Saint-Romary, fermes-chalets de la haute vallée de la Moselle, et locations saisonnières du tourisme thermal et hivernal.</p>
+<p>Remiremont compte 7 510 habitants permanents auxquels s'ajoutent les flux constants de curistes en transit vers la station thermale de Plombières-les-Bains à 15 km, les skieurs hivernaux en provenance des stations de La Bresse et du Hohneck à 30 minutes, les randonneurs estivaux du massif vosgien et les voyageurs en transit Vosges-Alsace via le col de la Schlucht. Cette mosaïque de profils crée des dynamiques d'infestation très différenciées selon le type de logement.</p>
+<p>Mon constat de terrain est sans ambiguïté. À Remiremont, le type de logement détermine le mode d'introduction des punaises, la rapidité de propagation et la stratégie de traitement. Une infestation dans un T2 sous les arcades du Centre n'a rien à voir avec un foyer dans un pavillon de Camp Cesar, ni avec une chambre EHPAD ou un chalet de location saisonnière de la haute vallée. La méthode HUGETRI400 reste identique (chauffe homogène à 58,8 °C en un passage), mais la préparation, la durée et les pièces justificatives varient selon la typologie du logement.</p>
+<p>J'ai dépassé 60 interventions sur l'agglomération de Remiremont en 2025. Le délai moyen entre les premières piqûres et l'appel reste de 3 semaines, ce qui est trop long. Une femelle pond jusqu'à 5 œufs par jour pendant ce temps. Le foyer initial peut tripler avant la première inspection sérieuse, et la migration vers les logements voisins commence parfois dès la deuxième semaine en bâti dense du Centre patrimonial.</p>
+<p>Cette page détaille les huit grandes typologies de logements rencontrées à Remiremont et explique, pour chacune, ce que je vois sur le terrain et comment j'adapte le traitement HUGETRI400. Si vous reconnaissez votre situation dans une des sections suivantes, appelez-moi directement au <strong>07 85 71 62 07</strong> pour un devis gratuit sous 2 h.</p>
+<a class="dept-cta" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">
+<div>
+<div class="dc-tag">Intervenant local certifié</div>
+<div class="dc-title">François intervient en Vosges (88)</div>
+<div class="dc-sub">Sous 24 h à Remiremont · CertiBiocide #FR-88-2022 · Devis gratuit</div>
+</div>
+<div class="dc-btn">Voir le profil →</div>
+</a>
+<h2>Appartements en copropriété à Remiremont</h2>
+<p>Les appartements en copropriété représentent près de 40 % de mes interventions romarimontaines. Trois grandes typologies dominent dans cette ville classée Ville d'art et d'histoire : les immeubles bourgeois en grès vosgien sous arcades couvertes du Centre patrimonial (planchers bois en chêne, boiseries anciennes, façades en pierre poreuse, cheminées d'origine), les copropriétés des années 60-70 du quartier Xennois (cloisons fines, vide-ordures collectifs, gaines techniques verticales partagées) et les résidences plus récentes de Camp Cesar et Saint-Romary des années 80 à 2010 (cloisons placo, double vitrage, isolation renforcée).</p>
+<h3>Immeubles bourgeois sous arcades du Centre patrimonial</h3>
+<p>Le Centre patrimonial de Remiremont est un ensemble exceptionnel d'immeubles bourgeois construits sous les arcades couvertes des XVIIe et XVIIIe siècles, en grès vosgien rose extrait du massif local. La rue Charles-de-Gaulle, la rue Capitaine-Flayelle et les places centrales concentrent ces bâtisses anciennes héritées de la période des Dames Chanoinesses. Le profil bâti est très favorable aux refuges de punaises : planchers bois en chêne à lattes larges (rainures profondes), boiseries anciennes encore en place dans les pièces de réception, plinthes hautes décollées par endroits, cheminées d'origine parfois encore actives en hiver, façades en pierre poreuse avec joints altérés par le temps.</p>
+<p>Pour ce type de copropriété, le traitement HUGETRI400 dure 8 à 10 h. La chaleur sèche à 58,8 °C est parfaitement compatible avec le bâti ancien classé : aucun dégât sur les boiseries en chêne, parquets d'origine, moulures plâtrées ou façades en grès vosgien sous arcades. Aucun démontage requis, aucun produit chimique. Le respect du patrimoine est total.</p>
+<h3>Copropriétés années 60-70 du quartier Xennois</h3>
+<p>Le quartier Xennois concentre les copropriétés issues des opérations d'urbanisation des Trente Glorieuses. Tours et barres de 4 à 8 étages, cloisons fines en placo ou en briques creuses, gaines techniques verticales mutualisées (vide-ordures, gaines plomberie eau chaude et froide, gaines électriques, ventilation collective). C'est dans ce type de copropriété que la propagation entre logements est la plus rapide à Remiremont. Sur le Xennois, j'ai déjà piloté des traitements coordonnés sur trois à quatre logements simultanément pour briser net la chaîne de contamination via les gaines verticales partagées.</p>
+<p>Le traitement HUGETRI400 d'un T2 ou T3 dans une copropriété du Xennois dure 5 à 7 h. La meilleure isolation des cloisons modernes par rapport au bâti ancien permet une montée en température plus rapide et une intervention plus courte.</p>
+<h3>Résidences récentes Camp Cesar et Saint-Romary</h3>
+<p>Les résidences plus récentes de Camp Cesar et Saint-Romary présentent des standards d'isolation et de ventilation modernes : double vitrage, ventilation individuelle ou semi-collective, cloisons mieux isolées. Le risque de propagation entre logements est plus faible que dans les copropriétés ZUP années 70 du Xennois, mais les introductions par voyageurs (curistes en transit vers Plombières-les-Bains, skieurs en transit vers La Bresse) restent fréquentes.</p>
+<p>L'attestation officielle CertiBiocide #FR-88-2022 remise le jour même est opposable à votre syndic, à votre bailleur, à votre assurance habitation et utilisable comme pièce justificative auprès de l'AG de copropriété en cas de demande de traitement coordonné. Le tarif moyen pour un T2 romarimontain en copropriété se situe entre 1 188 € et 1 488 €, pour un T3 entre 1 388 € et 1 688 €.</p>
+<div class="hl-blue"><strong>Cas typique copropriété Centre patrimonial.</strong> Locataire dans un T2 de 50 m² sous arcades du XVIIIe siècle, rue Charles-de-Gaulle. Foyer rapporté par valise après séjour en hôtel à Strasbourg. Intervention HUGETRI400 8 h, traitement compatible boiseries anciennes en chêne et plinthes hautes en bois d'origine. Aucun dégât sur le bâti classé. Devis 1 388 €.</div>
+<h2>Maisons individuelles, fermes-chalets et bâti vosgien à Remiremont</h2>
+<p>Les maisons individuelles, pavillons et fermes-chalets vosgiennes représentent près de 30 % de mes interventions romarimontaines. À Remiremont et dans la vallée de la Moselle, on trouve trois grandes typologies : les maisons à colombages alsaciens-lorrains du Centre patrimonial (planchers bois, charpentes apparentes, façades à pans de bois), les pavillons résidentiels des années 60-80 de Camp Cesar, Le Couaroge et Saint-Romary (briques creuses, doubles cloisons, combles aménagés) et les fermes-chalets traditionnelles vosgiennes des hauteurs et de la haute vallée de la Moselle (lambris, planchers bois massifs, charpentes en chêne apparentes).</p>
+<h3>Maisons à colombages du Centre patrimonial</h3>
+<p>Le Centre patrimonial de Remiremont conserve plusieurs maisons à colombages alsaciens-lorrains parmi les plus anciennes du département des Vosges. Bâtisses des XVe au XVIIIe siècles, façades à pans de bois en chêne avec remplissages en torchis ou en briques crues, planchers bois massifs en chêne, charpentes apparentes des combles, escaliers en chêne d'origine, cheminées en pierre. Ce bâti exceptionnel offre de très nombreux refuges aux punaises : rainures profondes des planchers, cavités derrière les colombages, fissures dans les enduits anciens, espaces sous les escaliers, charpentes apparentes habitées par les chauves-souris parfois.</p>
+<p>Pour ce type de maison patrimoniale, le traitement HUGETRI400 dure 9 à 11 h selon la surface. Aucune contre-indication sur le bâti ancien classé : la chaleur sèche à 58,8 °C est parfaitement compatible avec les boiseries en chêne, les enduits de torchis, les colombages et les charpentes apparentes. Aucun démontage requis, aucun produit chimique. Le respect du patrimoine est total.</p>
+<h3>Pavillons résidentiels Camp Cesar, Le Couaroge, Saint-Romary</h3>
+<p>Les pavillons résidentiels de Camp Cesar, Le Couaroge et Saint-Romary datent majoritairement des années 60-80. Construction en briques creuses ou en parpaing avec doubles cloisons, isolation moyenne, combles aménagés généralement habités, garages attenants ou intégrés au volume principal, parfois sous-sols complets pour les terrains en pente. Le profil pavillonnaire pose le défi classique : multiplication des pièces, des placards, des espaces non vivants (combles, garage, cave) qui peuvent devenir des refuges secondaires si l'infestation s'étend depuis la chambre principale.</p>
+<p>Pour un pavillon T4 ou T5 romarimontain sur deux niveaux, l'intervention HUGETRI400 dure 8 à 10 h. Je traite systématiquement l'ensemble du logement vivant (chambres, salon, cuisine, salle de bain, placards encastrés) plus les combles aménagés et le garage attenant si présents. Tarif moyen entre 1 788 € (T4 110 m²) et 2 188 € (T5 150 m²).</p>
+<h3>Fermes-chalets vosgiennes haute vallée de la Moselle</h3>
+<p>Les fermes-chalets vosgiennes traditionnelles dominent la haute vallée de la Moselle au-dessus de Remiremont (Saint-Étienne-lès-Remiremont, Saint-Nabord, Vagney, Sapois, Cornimont). Bâti caractéristique du massif vosgien : structure mixte pierre-bois, soubassement en grès vosgien rose ou en moellons, étage en bois massif (mélèze ou sapin local), lambris partout en intérieur, planchers bois massifs en chêne ou en mélèze, charpentes en chêne apparentes des combles habités, cheminées en pierre. Ce bâti traditionnel offre les refuges les plus nombreux et les plus profonds pour les punaises : derrière chaque lambris, dans chaque rainure de plancher, dans les fissures entre la pierre et le bois.</p>
+<p>Pour une ferme-chalet vosgienne traditionnelle de plus de 150 m² avec combles habités et soubassement, l'intervention HUGETRI400 dure jusqu'à 12 h. La chaleur sèche à 58,8 °C est parfaitement compatible avec les boiseries d'origine, parquets en chêne, lambris en sapin, et charpentes apparentes. Tarif moyen entre 1 988 € (130 m²) et 2 288 € (170 m²).</p>
+<p>Les propriétaires de maison individuelle à Remiremont me consultent en moyenne deux semaines plus tard que les locataires d'appartements en copropriété. Le retard s'explique : pas de voisin de palier qui partage l'information, pas de syndic qui alerte, et souvent l'idée fausse que les punaises ne touchent que les logements collectifs urbains. À la découverte, l'infestation est plus avancée et nécessite parfois un traitement multi-pièces.</p>
+<div class="hl-blue"><strong>Cas typique ferme-chalet haute vallée.</strong> Ferme-chalet vosgienne T5 de 160 m² sur deux niveaux à Saint-Étienne-lès-Remiremont, lambris partout, charpente en chêne apparente. Foyer rapporté par un voyageur en gîte rural pendant la haute saison de randonnée estivale. Intervention HUGETRI400 11 h sur l'ensemble du chalet, y compris les combles habités et le soubassement en pierre. Devis 2 188 €.</div>
+<h2>Studios étudiants, BTS et logements jeunes actifs à Remiremont</h2>
+<p>Remiremont accueille un public étudiant plus modeste qu'Épinal mais en croissance régulière, principalement composé d'étudiants en BTS, en formations professionnelles, en classes préparatoires des lycées Jeanne d'Arc et André Malraux, en formation paramédicale (IFSI, IFAS), et de jeunes actifs en première installation. Ce profil représente près de 8 % de mes interventions romarimontaines annuelles.</p>
+<h3>Étudiants BTS et classes préparatoires</h3>
+<p>Les étudiants BTS et classes préparatoires des lycées romarimontains logent principalement en T1 ou T2 individuels dans le Centre patrimonial (proximité du lycée Jeanne d'Arc) ou en internat de leur établissement. Vecteurs d'introduction : retours de week-ends en famille avec valise non inspectée, séjours universitaires en alternance ou en stage dans d'autres villes (Nancy, Metz, Strasbourg, Reims), achats de mobilier d'occasion en ligne (matelas, sommier, fauteuil partagé) et stages professionnels à l'étranger pendant les vacances scolaires.</p>
+<h3>Formations paramédicales IFSI et IFAS</h3>
+<p>Les étudiants en formation paramédicale (IFSI infirmier, IFAS aide-soignant) à Remiremont logent dans des T1 ou T2 du Centre ou en résidence dédiée. Profil de risque spécifique : stages hospitaliers fréquents qui multiplient les contacts avec d'autres environnements à risque (hôpitaux, EHPAD, services d'urgence), uniformes lavés à 60 °C minimum mais sacs personnels parfois contaminés. Vigilance accrue recommandée pour ce public.</p>
+<h3>Jeunes actifs en première installation</h3>
+<p>Les jeunes actifs en première installation à Remiremont (jeunes salariés, agents administratifs de la sous-préfecture, employés des centres de cure thermale de Plombières-les-Bains) logent majoritairement en meublé ou en location vide T1 ou T2 dans le Centre patrimonial ou le Xennois. Vecteurs principaux : déménagement avec mobilier d'occasion racheté à l'ancien locataire, voyages professionnels en hôtel pour les commerciaux et formateurs, retours de séjours touristiques.</p>
+<p>Pour les étudiants et jeunes actifs, l'enjeu principal est triple : la rapidité (intervention pendant les heures de cours ou de bureau), le coût (budgets serrés en début de carrière), et l'attestation officielle pour le bailleur, la résidence ou le proviseur. Je propose des créneaux pendant les TD du matin ou les heures de bureau de l'après-midi, je transmets le devis fixe avant intervention pour éviter toute mauvaise surprise et je remets l'attestation CertiBiocide #FR-88-2022 le jour même.</p>
+<p>Le traitement HUGETRI400 d'un T1 étudiant de 20 m² dure 4 à 5 h. Pour un T2 ou une chambre en colocation, 5 à 6 h. Tarif minimum 988 € pour un T1, 1 188 € pour un T2, 1 388 € pour un T3 partagé en colocation. Aucun produit chimique, aucun délai toxicologique : l'étudiant peut récupérer son logement le soir même et reprendre les cours dès le lendemain.</p>
+<div class="hl-blue"><strong>Cas typique étudiant lycée Jeanne d'Arc.</strong> Étudiant en BTS Industrialisation Bois, T1 meublé de 22 m² rue Charles-de-Gaulle dans le Centre patrimonial. Foyer rapporté après week-end famille en Auvergne. Détection rapide grâce aux piqûres en ligne sur les avant-bras. Intervention HUGETRI400 4 h en journée pendant les TD. Attestation acceptée par le bailleur sans la moindre discussion. Devis 988 €.</div>
+<div class="expert-quote">
+<p class="eq-text">Sur Remiremont, le type de logement détermine tout : la rapidité de propagation, la stratégie de préparation et les pièces justificatives à fournir. Le HUGETRI400 reste la même technologie pour tous, mais l'approche varie. C'est pour ça que je détaille ces huit typologies sur cette page : pour que vous identifiez votre situation avant même de m'appeler.</p>
+<div class="eq-author">
+<div class="eq-av"><img alt="François Pulicari" src="https://lecongelothermique.fr/wp-content/uploads/2025/06/francois.webp"/></div>
+<div>
+<div>François Pulicari Technicien thermique</div>
+<div class="eq-role">CertiBiocide #FR-88-2022 · Vosges (88) Depuis 2022</div>
+</div>
+</div>
+</div>
+<h2>Résidences seniors et EHPAD à Remiremont</h2>
+<p>Remiremont compte plusieurs résidences seniors privées (résidences services, foyers logements) et EHPAD publics et privés dans le Centre patrimonial et les quartiers Camp Cesar, Le Couaroge et Saint-Romary. Ces structures accueillent une population fragile, souvent à mobilité réduite, et présentent des spécificités importantes pour la gestion des punaises de lit. Ce segment représente près de 10 % de mes interventions romarimontaines annuelles.</p>
+<h3>Vecteurs d'introduction en résidence seniors et EHPAD romarimontains</h3>
+<p>Les vecteurs d'introduction en résidence seniors et EHPAD sont multiples et bien identifiés. Premier vecteur : les retours d'hospitalisation depuis le Centre Hospitalier de Remiremont et les hôpitaux d'Épinal et Nancy, avec valise personnelle et matériel médical qui peuvent transporter des punaises depuis l'environnement hospitalier. Deuxième vecteur : les visites familiales fréquentes, particulièrement les visites de proches venant d'autres régions ou de l'étranger pendant les vacances scolaires. Troisième vecteur : les transferts entre établissements de la vallée de la Moselle (résidence seniors vers EHPAD, EHPAD vers EHPAD, retour à domicile temporaire). Quatrième vecteur : les livraisons de linge collectif provenant de blanchisseries industrielles inter-établissements de la vallée. Cinquième vecteur : les nouveaux résidents arrivant d'autres structures parfois éloignées (Lorraine, Alsace, Vosges saônoises).</p>
+<h3>Risques de propagation entre chambres</h3>
+<p>Une chambre touchée peut contaminer les chambres voisines en quelques semaines via plusieurs chemins documentés : déplacements des soignants entre chambres avec uniformes en contact avec les literies, chariots de linge sale qui circulent dans les couloirs, fauteuils roulants partagés entre résidents, lits médicalisés et déambulateurs partagés en pool, et lieux communs (salle à manger, salon TV, salle d'animation, salle de kinésithérapie). La densité de la population et la fréquence des contacts physiques entre résidents et personnel soignant amplifient considérablement la vitesse de propagation.</p>
+<h3>Adaptation du traitement HUGETRI400 aux EHPAD</h3>
+<p>Le traitement HUGETRI400 est particulièrement adapté à la population seniors et EHPAD pour quatre raisons majeures. Aucun produit chimique pulvérisé : pas de risque pour les résidents âgés (souvent multipathologies, polymédication), pas de risque pour le personnel soignant (femmes enceintes, allergies), pas de risque pour les médicaments thermosensibles. Aucun délai toxicologique : la chambre est restituée le soir même, le résident y dort la nuit suivante. Aucun déplacement de mobilier : le résident peut être accueilli temporairement dans un salon commun pendant les 5 à 7 h de chauffe. Discrétion totale : matériel transportable sans signalétique visible, intervention possible hors heures de visite familiale.</p>
+<p>Pour les directions de résidences seniors et EHPAD romarimontains, je propose des protocoles d'intervention coordonnés sur plusieurs chambres simultanément, des devis multi-chambres avec tarification dégressive, et des attestations détaillées chambre par chambre opposables aux familles inquiètes, à l'ARS Grand Est en cas de signalement réglementaire et à l'assurance responsabilité civile de la structure. Possibilité de contrats annuels de prévention avec inspections trimestrielles des chambres et lieux communs.</p>
+<div class="hl-blue"><strong>Cas typique résidence seniors Centre patrimonial.</strong> Deux chambres simultanément touchées après transfert d'un résident depuis une autre structure de la haute vallée de la Moselle. Intervention coordonnée sur la même journée avec deux machines HUGETRI400 en parallèle. Résidents accueillis dans le salon commun pendant les 6 h de chauffe. Attestation détaillée transmise à la direction et aux familles. Devis global mutualisé entre les deux chambres.</div>
+<h2>Colocations, locations Airbnb et locations saisonnières tourisme Vosges à Remiremont</h2>
+<p>Les colocations, les locations meublées Airbnb et les locations saisonnières liées au tourisme vosgien représentent près de 25 % de mes interventions romarimontaines. Remiremont est un carrefour central entre la plaine, le massif vosgien et les stations thermales : curistes en transit vers Plombières-les-Bains à 15 km (cures de 3 semaines en location meublée), skieurs hivernaux vers La Bresse et le Hohneck à 30 minutes (rotation hebdomadaire en haute saison), randonneurs estivaux du massif vosgien (GR 5, GR 533, route des crêtes vosgiennes) et touristes culturels du Centre patrimonial classé Ville d'art et d'histoire.</p>
+<h3>Colocations du Centre patrimonial</h3>
+<p>Les colocations du Centre patrimonial de Remiremont cumulent les facteurs de risque classiques : plusieurs locataires habitant le même logement, vies sociales croisées avec invités fréquents, voyages individuels réguliers (week-ends famille, stages, alternance, voyages culturels), chambres parfois louées en sous-location ponctuelle pour rentabiliser les vacances scolaires, fauteuils et matelas d'occasion partagés (canapés du salon achetés sur Le Bon Coin, fauteuils donnés par d'anciens colocataires). Une infestation dans une chambre peut contaminer toute la colocation en quelques semaines via les pièces communes (canapé du salon, plaids partagés, vêtements stockés).</p>
+<h3>Locations Airbnb sous arcades du Centre patrimonial</h3>
+<p>Pour les hôtes Airbnb romarimontains sous les arcades du Centre patrimonial classé, l'enjeu commercial est critique. Le Centre patrimonial est un attrait touristique majeur (Ville d'art et d'histoire) qui attire des voyageurs culturels haut de gamme et exigeants. Un signalement de punaises par un voyageur peut immédiatement bloquer l'annonce, déclencher un remboursement automatique imposé par la plateforme, générer un avis négatif définitif visible publiquement et compromettre durablement la réputation du loueur. J'interviens en urgence sous 24 h, parfois le jour même quand les enjeux de réservation sont critiques. L'attestation CertiBiocide #FR-88-2022 transmise immédiatement aux plateformes Airbnb, Booking, Abritel et Vrbo permet de débloquer les annonces et de rassurer les voyageurs suivants.</p>
+<h3>Locations curistes Plombières-les-Bains</h3>
+<p>Les locations saisonnières liées au tourisme thermal de Plombières-les-Bains (cures de 3 semaines, rotation continue de curistes du printemps à l'automne, plus de 100 000 curistes par an dans les Vosges) sont des vecteurs très documentés. Les curistes arrivent souvent en couple ou en famille et louent un meublé pour la durée complète de la cure. Si un curiste apporte des punaises dans sa valise, l'infestation s'installe pendant les 3 semaines de cure. Le couple suivant arrive et trouve un foyer déjà actif. Pour les loueurs professionnels qui proposent leurs meublés via les centres de cure thermale, l'attestation CertiBiocide #FR-88-2022 est exigée pour figurer sur les listes officielles d'hébergement de cure.</p>
+<h3>Locations skieurs La Bresse-Hohneck et locations randonneurs</h3>
+<p>Les locations saisonnières liées au tourisme hivernal de La Bresse et du Hohneck (rotation hebdomadaire en haute saison de février, week-ends courts en mi-saison) sont également des vecteurs très documentés. Les skieurs arrivent en groupe (familles, amis, comités d'entreprise) et la rotation rapide multiplie les risques. L'été, les randonneurs du GR 5 et de la route des crêtes vosgiennes apportent leurs sacs de couchage et matériel de bivouac potentiellement contaminés depuis d'autres refuges ou gîtes d'étape de la traversée des Vosges.</p>
+<p>Pour les loueurs professionnels et particuliers, je recommande une inspection systématique entre chaque réservation : matelas (coutures, étiquettes, sous-faces), sommiers (lattes, structure bois), plinthes (décollements), fauteuils (coutures, sous-coussins), plaids et tête de lit. Lavage du linge à 60 °C minimum entre chaque locataire.</p>
+<div class="hl-blue"><strong>Cas typique location curiste Plombières-les-Bains.</strong> Hôte avec un meublé T2 loué exclusivement aux curistes en cure de 3 semaines à Plombières-les-Bains, à 15 minutes de Remiremont. Curiste qui alerte en milieu de séjour avec photos de piqûres en ligne. Intervention le lendemain matin. Attestation CertiBiocide transmise immédiatement au centre de cure thermale et au curiste. Aucune annulation des cures suivantes, le centre continue d'orienter ses curistes vers ce meublé.</div>
+<h2>Hôtellerie, chalets touristiques et stations de ski La Bresse, Hohneck, Lispach (CertiBiocide #FR-88-2022)</h2>
+<p>L'hôtellerie romarimontaine et les chalets touristiques du massif vosgien représentent près de 15 % de mes interventions annuelles. Remiremont compte plusieurs hôtels indépendants et chambres d'hôtes dans le Centre patrimonial classé Ville d'art et d'histoire. À 30 minutes, les chalets vosgiens en bois traditionnels de La Bresse, du Hohneck, de Lispach et de Vagney accueillent en haute saison des milliers de skieurs et randonneurs en rotation hebdomadaire ou par week-end. À 15 minutes, le tissu hôtelier de Plombières-les-Bains accueille les curistes en cures de 3 semaines.</p>
+<h3>Hôtellerie romarimontaine et certification professionnelle</h3>
+<p>Pour les directions d'hôtels et les loueurs de chalets touristiques, l'attestation CertiBiocide #FR-88-2022 est un document professionnel essentiel. Elle est exigée par les chaînes hôtelières en cas de signalement client, par les plateformes de réservation (Booking, Expedia, Hotels.com, Trivago) en cas de plainte client visible publiquement, par les assurances responsabilité civile professionnelle des hôtels et des hébergeurs touristiques, par les centres de cure thermale de Plombières-les-Bains qui hébergent leurs curistes en location meublée et par les comités d'entreprise qui réservent les week-ends de salariés en hôtellerie vosgienne.</p>
+<h3>Pourquoi le HUGETRI400 est adapté à l'hôtellerie</h3>
+<p>Le traitement HUGETRI400 est particulièrement adapté à l'hôtellerie pour cinq raisons. Premièrement, aucun produit chimique dans une chambre louée le lendemain : zéro résidu toxique, zéro odeur. Deuxièmement, aucun délai toxicologique : la chambre traitée est restituée le soir même, relouable dès le lendemain matin. Troisièmement, intervention en chambre par chambre sans fermer l'établissement : pas de perte de chiffre d'affaires hôtelier. Quatrièmement, discrétion totale : matériel transportable sans signalétique visible, intervention possible la nuit pour les hôtels de Centre à forte affluence diurne. Cinquièmement, traitement complet en un passage qui élimine adultes, larves, nymphes et œufs simultanément : aucun risque de récidive comme avec les protocoles chimiques en plusieurs passages. Pour un hôtel romarimontain de 20 chambres, je peux intervenir sur 3 à 4 chambres par jour en rotation.</p>
+<h3>Chalets touristiques La Bresse, Hohneck, Lispach</h3>
+<p>Pour les chalets touristiques en gestion locative à La Bresse, au Hohneck et à Lispach (à 30 minutes de Remiremont), le traitement HUGETRI400 est compatible avec les structures bois traditionnelles vosgiennes. Les nombreuses fissures et cavités des boiseries en mélèze ou en sapin local, des lambris muraux et plafonds, des planchers bois massifs et des charpentes apparentes ne sont plus un problème : la chaleur homogène à 58,8 °C atteint tous les recoins en 8 à 12 h selon la surface du chalet. Délai d'intervention sous 24 à 48 h, indispensable en haute saison de ski (décembre à mars) et en saison estivale de randonnée et de cyclotourisme (juin à août).</p>
+<h3>Stations de ski hivernal et tourisme été massif vosgien</h3>
+<p>Les stations de ski de La Bresse-Hohneck et de Lispach concentrent les enjeux saisonniers les plus sensibles autour de Remiremont. Rotation hebdomadaire ou par week-end en haute saison, fréquentation massive (plusieurs centaines de milliers de skieurs cumulés sur la saison), forte densité de logements en gestion locative. Un chalet contaminé en début de saison peut transmettre l'infestation à toutes les familles successives jusqu'à la fin mars. Inspection systématique entre chaque réservation indispensable, intervention sous 24 à 48 h en cas de signalement.</p>
+<p>L'été, le tourisme thermal de Plombières-les-Bains, le tourisme de randonnée du massif vosgien (GR 5, GR 533, traversée des Hautes-Vosges) et le cyclotourisme sur la route des crêtes attirent un flux constant de voyageurs en hôtel ou en location meublée. Profil de risque permanent toute l'année, sans fenêtre creuse.</p>
+<div class="hl-blue"><strong>Cas typique chalet location La Bresse-Hohneck.</strong> Loueur professionnel avec trois chalets en gestion locative à La Bresse-Hohneck et Lispach. Voyageur skieur qui signale des piqûres en milieu de séjour de février. Intervention sur le chalet en 24 h, les deux autres chalets inspectés préventivement et restés en exploitation. Attestation transmise au voyageur sortant et à la plateforme Airbnb. Aucune fermeture commerciale, aucune annulation des réservations suivantes.</div>
+<h2>Logements sociaux HLM Vosgelis et Habitat 88 à Remiremont</h2>
+<p>Les logements sociaux gérés par Vosgelis (premier bailleur social du département des Vosges, plusieurs dizaines de milliers de logements gérés à l'échelle du 88) et Habitat 88 (anciennement OPH des Vosges, deuxième bailleur social du département) représentent près de 8 % de mes interventions romarimontaines annuelles. Vosgelis gère plusieurs centaines de logements sur Remiremont, principalement dans les quartiers Xennois, Camp Cesar et Saint-Romary. Habitat 88 complète le parc social du quartier Le Couaroge et de la périphérie.</p>
+<h3>Caractéristiques du parc social romarimontain</h3>
+<p>Le bâti social romarimontain date majoritairement des années 60 à 80 et présente des spécificités structurelles importantes pour la gestion des punaises de lit. Cloisons fines en placo ou briques creuses qui ne stoppent pas la migration des punaises entre appartements voisins. Gaines techniques verticales partagées entre étages : vide-ordures collectif (souvent encore en service), gaines électriques verticales, gaines plomberie verticales eau chaude et eau froide, ventilation collective haut de bâtiment. Faïences de cuisine et de salle de bain souvent mitoyennes entre appartements voisins, avec passages techniques pour les canalisations qui constituent des autoroutes pour les punaises. Sur les barres et tours du Xennois, ces facteurs combinés expliquent la rapidité de propagation entre appartements.</p>
+<h3>Procédure de signalement à Vosgelis et Habitat 88</h3>
+<p>Pour les locataires de Vosgelis et Habitat 88 à Remiremont, voici la procédure recommandée en cas de suspicion ou de découverte d'une infestation. Premier réflexe : contactez François au 07 85 71 62 07 pour un devis gratuit sous 2 h. Deuxième étape : signalez par écrit (lettre recommandée avec accusé de réception ou message via l'espace locataire en ligne) au gestionnaire de votre logement, en joignant des photos des piqûres et des taches noires de déjections. Troisième étape : demandez officiellement par courrier au bailleur social l'inspection des appartements voisins de palier, du dessus et du dessous, conformément à votre droit à un logement décent. Quatrième étape : conservez tous les justificatifs (factures, attestation CertiBiocide, échanges écrits) pour vos démarches assurance habitation et recours éventuel.</p>
+<h3>L'attestation CertiBiocide #FR-88-2022 comme document juridique</h3>
+<p>L'attestation CertiBiocide #FR-88-2022 que je remets le jour même est un document juridique essentiel pour les locataires sociaux romarimontains. Elle atteste de l'éradication complète, identifie précisément le logement traité (adresse, étage, numéro d'appartement), certifie la méthode utilisée (thermique HUGETRI400 à 58,8 °C en un passage), identifie l'opérateur certifié biocide (numéro de certification professionnelle) et précise la date et la durée d'intervention. Le document est opposable au bailleur social Vosgelis ou Habitat 88 pour exiger l'inspection préventive des appartements voisins via les gaines techniques verticales, à votre assurance habitation pour la prise en charge éventuelle des frais d'intervention et à la mairie de Remiremont en cas de copropriété sociale en difficulté.</p>
+<h3>Tarification et facilités de paiement</h3>
+<p>Le tarif d'un traitement HUGETRI400 dans un T3 ou T4 social romarimontain se situe entre 1 388 € et 1 688 € selon la surface. Pour un T2 social, entre 1 188 € et 1 388 €. Pour les locataires aux ressources modestes, des facilités de paiement échelonné sont possibles : devis fixe avant intervention (aucune mauvaise surprise), paiement en deux ou trois fois sans frais via virement ou chèque, possibilité d'adresser la facture directement à l'assurance habitation pour prise en charge en tiers payant si le contrat le prévoit. Aucun produit chimique : compatible avec les enfants en bas âge, les personnes âgées et les animaux domestiques sans aucun délai toxicologique.</p>
+<div class="hl-blue"><strong>Cas typique HLM Xennois.</strong> Locataire Vosgelis dans un T3 de 65 m² années 70 dans une barre du Xennois. Voisin du dessus mal traité huit mois plus tôt en chimique par une autre société. Migration confirmée via gaine plomberie verticale partagée. Intervention HUGETRI400 7 h, traitement complet incluant cuisine, salle de bain et placards. Attestation détaillée transmise à Vosgelis pour exiger l'inspection préventive des appartements voisins de palier. Devis 1 488 €, paiement échelonné en trois fois sans frais.</div>
+<h2>Témoignages clients à Remiremont</h2>
+<p>Voici quatre retours récents de clients sur les huit typologies de logements détaillées plus haut. Prénoms anonymisés, contextes réels.</p>
+<div class="avis-grid"><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Locataire signale des punaises dans un T2 sous arcades du XVIIIe siècle. Inquiétude pour les boiseries d'origine. François a tout traité en thermique, aucun dégât sur les boiseries ni sur les parquets en chêne. Plus rien depuis quatre mois.»</p><div class="avis-author"><div class="avis-av av-blue">SC</div><div class="avis-info"><div class="avis-name">Sophie C.</div><div class="avis-ville">📍 Remiremont</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Curiste en cure de trois semaines qui alerte en milieu de séjour. François est intervenu le lendemain. Attestation transmise au centre de cure. Le centre continue de m'orienter des curistes, aucune perte commerciale.»</p><div class="avis-author"><div class="avis-av av-red">MD</div><div class="avis-info"><div class="avis-name">Marc D.</div><div class="avis-ville">📍 Remiremont</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Une chambre touchée après une visite familiale. François est intervenu hors heures de visite, aucun stress pour les résidents. Attestation détaillée transmise à la famille et à notre assurance. Aucun cas dans les chambres voisines depuis quatre mois.»</p><div class="avis-author"><div class="avis-av av-dark">AB</div><div class="avis-info"><div class="avis-name">Anne B.</div><div class="avis-ville">📍 Remiremont</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Voyageur skieur signale des piqûres en fin de séjour. Chalet en gestion locative, rotation hebdomadaire en haute saison. François est intervenu le lendemain en dix heures sur les boiseries traditionnelles. Aucune annulation des réservations suivantes.»</p><div class="avis-author"><div class="avis-av av-green">JV</div><div class="avis-info"><div class="avis-name">Jacques V.</div><div class="avis-ville">📍 Remiremont</div><div class="avis-source">Avis Google vérifié</div></div></div></div></div>
+<div class="villes-proches">
+<div class="vp-title">François intervient aussi dans les communes voisines des Vosges</div>
+<div class="vp-grid"><a class="vp-a" href="/blog/punaises-de-lit-logement-epinal/">Épinal</a><a class="vp-a" href="/blog/punaises-de-lit-logement-saint-die-des-vosges/">Saint-Dié-des-Vosges</a><a class="vp-a" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">Tout les Vosges (88)</a></div>
+</div>
+<h2>FAQ locale Remiremont</h2>
+<div class="article-faq">
+<div class="faq-title">Questions fréquentes punaises de lit en logement à Remiremont</div>
+<div class="fq"><div class="fq-q">Je loue un meublé saisonnier sous les arcades du Centre de Remiremont, comment gérer le risque punaises ?<span class="fq-icon">+</span></div><div class="fq-a">Cas fréquent à Remiremont vu le tourisme de transit entre plaine et massif vosgien. Inspectez systématiquement matelas et sommiers entre chaque réservation, lavez le linge à 60 °C minimum, surveillez les piqûres en ligne sur les voyageurs au départ. À la moindre suspicion, contactez François au 07 85 71 62 07, intervention sous 24 h pour ne pas annuler vos réservations. Attestation CertiBiocide #FR-88-2022 opposable, indispensable pour rassurer les plateformes Airbnb, Booking et les voyageurs.</div></div>
+<div class="fq"><div class="fq-q">Le traitement thermique abîme-t-il les boiseries des maisons à arcades du Centre patrimonial de Remiremont ?<span class="fq-icon">+</span></div><div class="fq-a">Non. Notre technologie HUGETRI400 monte le volume à 55-60 °C, température parfaitement compatible avec les boiseries d'origine, parquets en chêne et façades en grès vosgien des maisons sous arcades. Aucun produit chimique, aucune humidité ajoutée, aucun démontage de boiseries. Le traitement dure 7 à 10 h selon la surface et atteint tous les recoins, fissures et cavités des bâtis anciens classés Ville d'art et d'histoire.</div></div>
+<div class="fq"><div class="fq-q">François intervient-il aussi à Plombières-les-Bains et dans la vallée vers La Bresse et le Hohneck ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. François Pulicari intervient sur l'ensemble de la vallée de la Moselle et du massif vosgien : Remiremont, Plombières-les-Bains, Le Val-d'Ajol, Saint-Étienne-lès-Remiremont, Vagney, La Bresse et toutes les communes vers le Hohneck et Lispach. Délai d'intervention identique sous 24 à 48 h selon localisation. Attestation CertiBiocide #FR-88-2022 opposable aux centres de cure, aux loueurs de chalets et aux plateformes de location saisonnière.</div></div>
+<div class="fq"><div class="fq-q">Le traitement HUGETRI400 fonctionne-t-il dans une ferme-chalet vosgienne traditionnelle de la haute vallée de la Moselle ?<span class="fq-icon">+</span></div><div class="fq-a">Oui parfaitement. Les fermes-chalets vosgiennes traditionnelles de la haute vallée de la Moselle ont des planchers bois massifs, des lambris partout, des charpentes en chêne apparentes et de nombreuses cavités qui offrent des refuges aux punaises. La technologie HUGETRI400 monte l'ensemble du volume à létalité (&gt;55 °C) en 10 à 12 h selon la surface, atteignant tous les recoins sans démontage ni produit chimique. Compatible bâti bois traditionnel, sans dégât.</div></div>
+<div class="fq"><div class="fq-q">Mon bailleur social Vosgelis ou Habitat 88 accepte-t-il l'attestation CertiBiocide à Remiremont ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. L'attestation CertiBiocide #FR-88-2022 est un document officiel reconnu par Vosgelis et Habitat 88 sur l'ensemble du département des Vosges. Le document atteste de l'éradication complète, certifie la méthode thermique HUGETRI400 et l'opérateur certifié. Document opposable au bailleur pour exiger l'inspection des appartements voisins de palier ou des étages mitoyens via les gaines techniques verticales partagées.</div></div>
+<div class="fq"><div class="fq-q">Combien coûte un traitement thermique punaises de lit à Remiremont ?<span class="fq-icon">+</span></div><div class="fq-a">À Remiremont, le tarif varie de 988 € (studio) à 2 288 € (maison ou ferme-chalet plus de 150 m²). Les T2 et T3 du Centre patrimonial et du Xennois se situent entre 1 188 € et 1 588 €. Les pavillons individuels de Camp Cesar ou Saint-Romary dépassent souvent 1 800 €. Les fermes-chalets de la haute vallée de la Moselle se situent entre 1 988 € et 2 288 €. Devis gratuit sous 2 h, intervention sous 24 h.</div></div>
+<div class="fq"><div class="fq-q">Les centres de cure thermale de Plombières-les-Bains acceptent-ils l'attestation CertiBiocide ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. L'attestation CertiBiocide #FR-88-2022 est reconnue par les centres de cure thermale de Plombières-les-Bains qui hébergent leurs curistes en location meublée pendant les cures de 3 semaines. Le document atteste de l'éradication complète et de la méthode utilisée. Indispensable pour les loueurs de meublés à curistes : sans attestation, le centre peut refuser de continuer à orienter les curistes vers le meublé concerné.</div></div>
+<div class="fq"><div class="fq-q">Le traitement thermique est-il sans danger pour les résidents âgés en EHPAD ou résidence seniors à Remiremont ?<span class="fq-icon">+</span></div><div class="fq-a">Oui totalement. Le traitement HUGETRI400 n'utilise aucun produit chimique, aucun biocide pulvérisé ni aucune molécule active toxique. La chambre traitée est restituée le soir même sans aucun délai toxicologique. Le résident peut être accueilli temporairement dans un salon commun pendant les 5 à 7 h de chauffe puis récupérer sa chambre le soir. Aucun risque pour les résidents âgés, les personnels soignants ni les visiteurs.</div></div>
+</div>
+</div><!-- fin article-body -->
+<!-- MAILLAGE INTERNE DIVERSIFIÉ -->
+<div class="article-maillage">
+<div class="ml-title">Pour aller plus loin Guides Vosges</div>
+<div class="ml-grid">
+<a class="ml-card" href="/blog/reconnaitre-punaises-de-lit-remiremont/">
+<div class="ml-type">Diagnostic</div>
+<div class="ml-title-card">Reconnaître punaises Remiremont</div>
+<div class="ml-desc">Les 7 signes</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/blog/prix-traitement-punaises-88/">
+<div class="ml-type">Guide prix</div>
+<div class="ml-title-card">Prix traitement Vosges 2026</div>
+<div class="ml-desc">Grille tarifaire complète</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/prestations/traitement-thermique-punaises-lit-remiremont/">
+<div class="ml-type">Prestation</div>
+<div class="ml-title-card">Traitement punaises Remiremont</div>
+<div class="ml-desc">Sous 24h à Remiremont</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+</div>
+</div>
+<!-- AUTEUR E-E-A-T -->
+<div class="author-box" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+<div class="author-av"><img alt="François Pulicari" itemprop="image" src="https://lecongelothermique.fr/wp-content/uploads/2025/12/Capture-decran-2026-02-04-145436.png"/></div>
+<div>
+<div class="author-name" itemprop="name">François Pulicari</div>
+<div class="author-role" itemprop="jobTitle">Technicien thermique certifié Vosges (88)</div>
+<div class="author-bio" itemprop="description">François Pulicari, technicien certifié CertiBiocide intervient dans tout les Vosges (88). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Épinal, Remiremont, Saint-Dié-des-Vosges et dans toutes les communes du 88.</div>
+<div class="author-certs">
+<span class="cert">CertiBiocide #FR-88-2022</span>
+<span class="cert">Certiphyto</span>
+<span class="cert">Franchisé Le Congélo Thermique depuis 2019</span>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<!-- CTA -->
+<div class="sb-cta">
+<div class="sb-top">
+<div class="sb-top-title">Intervention sous 24h <br/>à Remiremont</div>
+<div class="sb-top-sub">Devis gratuit · Réponse sous 2h</div>
+</div>
+<div class="sb-body">
+<div class="sb-avail"><span class="sb-dot"></span>François disponible aujourd'hui</div>
+<div class="sb-name">François Pulicari</div>
+<div class="sb-dept">CertiBiocide #FR-88-2022 · Vosges (88)</div>
+<a class="btn-call" href="tel:+33785716207">07 85 71 62 07</a>
+<a class="btn-devis" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/#devis-dept">Demander un devis gratuit</a>
+</div>
+</div>
+<!-- ARTICLES LIÉS DIVERSIFIÉS, JAMAIS CIRCULAIRES -->
+<div class="sb-related">
+<h3>Sur le même sujet</h3>
+<a class="sb-art" href="/notre-process-dinterventions/">
+<div class="sb-art-type">Processus</div>
+<div class="sb-art-title">Comment se déroule une intervention thermique</div>
+</a>
+<a class="sb-art" href="/faq-punaises-de-lit/">
+<div class="sb-art-type">FAQ complète</div>
+<div class="sb-art-title">35 questions sur les punaises de lit répondues</div>
+</a>
+<a class="sb-art" href="/blog/reconnaitre-punaises-de-lit-remiremont/">
+<div class="sb-art-type">Diagnostic</div>
+<div class="sb-art-title">Reconnaître punaises Remiremont</div>
+</a>
+<a class="sb-art" href="/blog/prix-traitement-punaises-88/">
+<div class="sb-art-type">Guide prix</div>
+<div class="sb-art-title">Prix traitement Vosges 2026</div>
+</a>
+<a class="sb-art" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">
+<div class="sb-art-type">Page locale</div>
+<div class="sb-art-title">François Pulicari Vosges (88)</div>
+</a>
+</div>
+</aside>
+</div>
+<footer>
+<p>© 2026 Le Congélo Thermique · <a href="/">Accueil</a> · <a href="/tarifs/">Tarifs</a> · <a href="/faq-punaises-de-lit/">FAQ</a> · <a href="/blog/">Blog</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+</footer>
+<script>
+document.querySelectorAll('.fq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling, open = a.classList.contains('vis');
+    document.querySelectorAll('.fq-a').forEach(x => x.classList.remove('vis'));
+    document.querySelectorAll('.fq-q').forEach(x => { x.classList.remove('open'); x.querySelector('.fq-icon').textContent = '+'; });
+    if (!open) { a.classList.add('vis'); q.classList.add('open'); q.querySelector('.fq-icon').textContent = '−'; }
+  });
+});
+
+// Burger mobile menu
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (burgerBtn && mobileMenu) {
+  burgerBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', open);
+    burgerBtn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+}
+</script>
+</body>
+</html>

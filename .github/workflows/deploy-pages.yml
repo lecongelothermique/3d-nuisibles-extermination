@@ -1,0 +1,66 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Construire le site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Reconstruire l'arborescence d'URLs
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+
+          # Accueil -> /
+          cp pages/accueil.html _site/index.html
+
+          # pages/<slug>.html -> /<slug>/index.html
+          for f in pages/*.html; do
+            slug="$(basename "$f" .html)"
+            [ "$slug" = "accueil" ] && continue
+            mkdir -p "_site/$slug"
+            cp "$f" "_site/$slug/index.html"
+          done
+
+          # prestations/<slug>.html -> /prestations/<slug>/index.html
+          for f in prestations/*.html; do
+            slug="$(basename "$f" .html)"
+            mkdir -p "_site/prestations/$slug"
+            cp "$f" "_site/prestations/$slug/index.html"
+          done
+
+          cp _index.csv _site/_index.csv
+          touch _site/.nojekyll
+
+          echo "Pages generees : $(find _site -name index.html | wc -l)"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Publier
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

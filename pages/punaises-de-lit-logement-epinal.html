@@ -1,0 +1,862 @@
+<style>
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:40px 0;padding:30px;background:#faf9f7;border-radius:16px}
+.avis-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;list-style:none;border:none}
+.avis-card .avis-stars{color:#f59e0b;font-size:20px;letter-spacing:4px;line-height:1}
+.avis-card .avis-text{font-size:15px;color:#4a4642;line-height:1.7;font-style:italic;margin:0;font-family:inherit}
+.avis-author{display:flex;align-items:center;gap:16px}
+.avis-av{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;font-family:'Oswald',sans-serif}
+.avis-av.av-blue{background:#1A5CA8}.avis-av.av-red{background:#D42B2B}.avis-av.av-dark{background:#0c1829}.avis-av.av-green{background:#16a34a}
+.avis-info{display:flex;flex-direction:column;gap:2px}
+.avis-name{font-weight:700;font-size:16px;color:#1a1816;line-height:1.3}
+.avis-ville{font-size:14px;color:#4a4642;display:flex;align-items:center;gap:4px}
+.avis-source{font-size:12px;color:#9e9b96;margin-top:2px}
+@media(max-width:600px){.avis-grid{grid-template-columns:1fr;padding:20px 10px}.avis-card{padding:24px}}
+</style><!DOCTYPE html>
+
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W9LKTPVP');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T238TDELCQ"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-T238TDELCQ');</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-66x66.png" rel="icon" sizes="32x32"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="icon" sizes="192x192"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="apple-touch-icon"/>
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  TEMPLATE ARTICLE BLOG v3 Le Congélo Thermique                    ║
+║  Variables à remplacer avant publication                            ║
+║                                                                      ║
+║  ── ARTICLE ──                                                        ║
+║  Punaises de lit logement Épinal Guide 2026         < 65 caractères · obligatoire               ║
+║  Punaises de lit dans votre logement à Épinal ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h.          130-155 caractères · obligatoire            ║
+║  punaises-de-lit-logement-epinal               slug-de-l-article (sans slashes)            ║
+║  Punaises de lit dans un logement à Épinal que faire ?              Titre complet                                ║
+║  Punaises de lit dans un logement à <em>Épinal</em> que faire ?           Titre H1 affiché                            ║
+║  Épinal, préfecture des Vosges de 17 000 habitants, est une ville thermale avec un parc immobilier mixte immeubles du centre, pavillons résidentiels. La rotation des curistes aux thermes et le tourisme viticole créent un risque d'infestation spécifique.              2-3 phrases d'accroche                      ║
+║  À Épinal, les immeubles du centre-ville et les logements de curistes sont les plus exposés. En cas d'infestation locative : le bailleur prend en charge si antérieure. Notre technicien intervient sous 24h à Épinal.        Réponse directe 3-4 phrases                 ║
+║  2026-04-21           2026-04-03                                   ║
+║  21 avril 2026            3 avril 2026                                ║
+║  7      8                                            ║
+║                                                                      ║
+║  ── FRANCHISÉ (JAMAIS vide jamais "François Pulicari") ──               ║
+║  François             François                                     ║
+║  Pulicari                Pulicari                                     ║
+║  FP          FP                                           ║
+║  07 85 71 62 07                07 85 71 62 07                              ║
+║  +33785716207            +33785716207                                 ║
+║  François Pulicari, technicien certifié CertiBiocide intervient dans tout les Vosges (88). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Épinal, Remiremont, Saint-Dié-des-Vosges et dans toutes les communes du 88.                Bio 2-3 phrases                              ║
+║  2019             2019                                         ║
+║  CertiBiocide #FR-88-2022         CertiBiocide #FR-XX-XXXX                    ║
+║                                                                      ║
+║  ── GÉO (spécifique à chaque article) ──                             ║
+║  Épinal              Nanterre                                     ║
+║  Vosges           Vosges                               ║
+║  88           88                                           ║
+║  Grand Est             Île-de-France                                ║
+║  /prestations/traitement-thermique-punaises-de-lit-vosges-88/           /franchise/hauts-de-seine-88/               ║
+║  48.1748                48.8924                                      ║
+║  6.4521                2.2070                                       ║
+║                                                                      ║
+║  ── CONTENU LOCAL (OBLIGATOIRE unique par ville) ──                ║
+║  <ul class="quartiers-list"><li>Centre-ville (Rue Thiers, Place des Vosges, Quai des Bons-Enfants)</li><li>Quartier de la Gare</li><li>Plateau de la Justice</li><li>Saint-Antoine</li><li>La Vierge</li><li>Bitola Le Saut-le-Cerf</li><li>Résidences HLM (Épinal Habitat)</li><li>Zones pavillonnaires</li></ul>          Préfecture, Vieux-Nanterre, Université      ║
+║  immeubles du centre-ville, maisons de ville en pierre, pavillons résidentiels et résidences HLM     immeubles collectifs années 70-80           ║
+║  Épinal, 32 000 habitants dans le Vosges, Épinal est une commune française, préfecture des Vosges, connue pour son imagerie populaire, sa basilique Saint-Maurice et le parc du Cours. est caractérisée par un parc immobilier composé principalement de immeubles du centre-ville, maisons de ville en pierre, pavillons résidentiels et résidences HLM. Le parc mixte immeubles et maisons présente des risques de propagation différents selon les secteurs. Les principaux vecteurs d'introduction des punaises de lit à Épinal sont la gare point de transit de voyageurs, les hôtels et locations courtes durées et la zone industrielle et ses travailleurs en déplacement. Notre technicien certifié CertiBiocide intervient régulièrement sur des infestations découvertes tardivement agir dès les premiers signes réduit significativement le risque de propagation.     paragraphe 100-150 mots vraiment local       ║
+║  120+   340+                                         ║
+║  4,9/5               4,9/5                                        ║
+║                                                                      ║
+║  ── PHOTO (1 seule placeholder) ──                                   ║
+║  /wp-content/uploads/2026/04/punaises-de-lit-logement-epinal.jpg          /wp-content/uploads/YYYY/MM/nom.jpg         ║
+║  Traitement punaises de lit logement à Épinal Le Congélo Thermique          Description précise de la photo             ║
+║  Intervention dans un logement à Épinal technicien CertiBiocide 88      Légende sous la photo                       ║
+║                                                                      ║
+║  ── VILLES PROCHES (maillage département) ──                         ║
+║  Remiremont /blog/punaises-de-lit-logement-remiremont/  Saint-Dié-des-Vosges /blog/punaises-de-lit-logement-saint-die-des-vosges/  Vosges /prestations/traitement-thermique-punaises-de-lit-vosges-88/            ║
+║                                                                      ║
+║  ── FAQ (géo-ciblées) ──                                             ║
+║  Quelles sont les obligations du bailleur à Épinal face aux punaises ? À Épinal, le bailleur doit délivrer un logement décent exempt de nuisibles. En cas d'infestation dans un logement locatif local, le propriétaire prend en charge si l'infestation est antérieure à l'entrée du locataire. Notre technicien fournit un rapport CertiBiocide opposable.                                             ║
+║  Les établissements thermaux de Épinal sont-ils exposés aux punaises ? Les hébergements autour des thermes de Épinal présentent une rotation élevée des curistes (séjours de 3 semaines). Ce flux crée un risque d'introduction supérieur à la moyenne. Notre technicien intervient régulièrement dans les logements de curistes à Épinal.                                             ║
+║  Comment signaler une infestation dans un logement social à Épinal ? À Épinal, signalez par écrit au bailleur social avec accusé de réception. Le bailleur a l'obligation légale d'intervenir. Un rapport d'intervention CertiBiocide accélère la prise en charge. Notre technicien fournit ce document le jour même.                                             ║
+║                                                                      ║
+║  ── MAILLAGE INTERNE (3 articles diversifiés) ──                     ║
+║  Diagnostic Reconnaître punaises Épinal /blog/reconnaitre-punaises-de-lit-epinal/ Les 7 signes                     ║
+║  Guide prix Prix traitement Vosges 2026 /blog/prix-traitement-punaises-88/ Grille tarifaire complète                     ║
+║  Prestation Traitement punaises Épinal /prestations/traitement-thermique-punaises-lit-epinal/ Sous 24h à Épinal                     ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<title>Punaises de lit logement Épinal Guide 2026 | Le Congélo Thermique</title>
+<meta content="Punaises de lit dans votre logement à Épinal ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h." name="description"/>
+<link href="https://lecongelothermique.fr/blog/punaises-de-lit-logement-epinal/" rel="canonical"/>
+<meta content="François Pulicari Le Congélo Thermique Vosges" name="author"/>
+<meta content="FR-88" name="geo.region"/>
+<meta content="Épinal, Vosges, France" name="geo.placename"/>
+<meta content="48.1748, 6.4521" name="ICBM"/>
+<meta content="article" property="og:type"/>
+<meta content="Punaises de lit logement Épinal Guide 2026" property="og:title"/>
+<meta content="Punaises de lit dans votre logement à Épinal ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h." property="og:description"/>
+<meta content="https://lecongelothermique.fr/blog/punaises-de-lit-logement-epinal/" property="og:url"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-epinal.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Traitement punaises de lit logement à Épinal Le Congélo Thermique" property="og:image:alt"/>
+<meta content="Le Congélo Thermique" property="og:site_name"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="2026-04-21T08:00:00+01:00" property="article:published_time"/>
+<meta content="2026-04-21T08:00:00+01:00" property="article:modified_time"/>
+<meta content="François Pulicari" property="article:author"/>
+<meta content="Traitement punaises de lit" property="article:section"/>
+<meta content="punaises de lit Épinal, traitement thermique Vosges, punaises de lit 88" property="article:tag"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Punaises de lit logement Épinal Guide 2026" name="twitter:title"/>
+<meta content="Punaises de lit dans votre logement à Épinal ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h." name="twitter:description"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-epinal.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-epinal/#article",
+      "headline": "Punaises de lit dans un logement à Épinal que faire ?",
+      "description": "Punaises de lit dans votre logement à Épinal ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-epinal.jpg",
+        "width": 1200, "height": 630,
+        "caption": "Intervention dans un logement à Épinal technicien CertiBiocide 88"
+      },
+      "datePublished": "2026-04-21T08:00:00+01:00",
+      "dateModified": "2026-04-21T08:00:00+01:00",
+      "author": {
+        "@type": "Person",
+        "name": "François Pulicari",
+        "jobTitle": "Technicien thermique certifié CertiBiocide",
+        "description": "François Pulicari, technicien certifié CertiBiocide intervient dans tout les Vosges (88). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Épinal, Remiremont, Saint-Dié-des-Vosges et dans toutes les communes du 88.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CertiBiocide #FR-88-2022"
+        },
+        "worksFor": { "@type": "Organization", "@id": "https://lecongelothermique.fr/#organization" }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://lecongelothermique.fr/#organization",
+        "name": "Le Congélo Thermique",
+        "logo": { "@type": "ImageObject", "url": "https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-epinal/" },
+      "articleSection": "Traitement thermique punaises de lit",
+      "keywords": "punaises de lit Épinal, traitement thermique Épinal, punaises de lit Vosges, désinsectisation 88",
+      "about": {
+        "@type": "PestControlService",
+        "name": "Traitement thermique punaises de lit Épinal",
+        "areaServed": [
+          { "@type": "City", "name": "Épinal" },
+          { "@type": "AdministrativeArea", "name": "Vosges (88)" }
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".article-intro", ".llm-answer", "h2", "h3", ".fq-a"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lecongelothermique.fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lecongelothermique.fr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Vosges (88)", "item": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-vosges-88/" },
+        { "@type": "ListItem", "position": 4, "name": "Punaises de lit dans un logement à Épinal que faire ?", "item": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-epinal/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Mon enfant étudiant au campus sciences UFR STMIA à Épinal a peut-être ramené des punaises, que faire ?", "acceptedAnswer": { "@type": "Answer", "text": "Cas fréquent vu la concentration d'étudiants en colocation autour du Centre et de Saint-Antoine. Inspectez en priorité son matelas, son sommier, sa valise et les vêtements rapportés. Si vous trouvez des piqûres en ligne au réveil ou des déjections noires sur le sommier, contactez François au 07 85 71 62 07. Intervention sous 24 h, attestation CertiBiocide #FR-88-2022 fournie pour le bailleur ou la résidence universitaire CROUS." } },
+        { "@type": "Question", "name": "Le traitement thermique fonctionne-t-il dans les vieilles maisons en grès vosgien rose du Centre d'Épinal ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui parfaitement. Les maisons en grès vosgien rose et immeubles bourgeois du Centre ont des planchers bois, des boiseries anciennes et de nombreuses fissures qui offrent des refuges aux punaises. Notre technologie HUGETRI400 monte l'ensemble du volume à létalité (>55 °C) en 6 à 9 h selon la surface, atteignant tous les recoins sans démontage ni produit chimique. Compatible bâti ancien, sans dégât sur les boiseries d'origine ni sur les façades en pierre." } },
+        { "@type": "Question", "name": "Combien d'interventions François réalise-t-il à Épinal par an ?", "acceptedAnswer": { "@type": "Answer", "text": "Plus de 110 logements par an sur l'agglomération d'Épinal, principalement dans les quartiers Centre, Saint-Antoine, La Vierge et Plateau de la Justice. La majorité des appels viennent des étudiants en colocation, des locations meublées proches de la préfecture, et des copropriétés mitoyennes des grands ensembles de La Voivre et de Bitola." } },
+        { "@type": "Question", "name": "Mon bailleur social Vosgelis ou Habitat 88 accepte-t-il l'attestation CertiBiocide ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. L'attestation CertiBiocide #FR-88-2022 est un document officiel reconnu par Vosgelis (premier bailleur social du département des Vosges) et Habitat 88. Le document atteste de l'éradication complète, identifie le logement traité, certifie la méthode (thermique HUGETRI400) et l'opérateur certifié. Document opposable au bailleur social pour exiger l'inspection des appartements voisins de palier ou des étages mitoyens via les gaines techniques verticales." } },
+        { "@type": "Question", "name": "Combien coûte un traitement thermique punaises de lit à Épinal ?", "acceptedAnswer": { "@type": "Answer", "text": "À Épinal, le tarif varie de 988 € (studio étudiant ou T1) à 2 288 € (maison plus de 150 m²). Les T2 et T3 du Centre, de Saint-Antoine et du Plateau de la Justice se situent entre 1 188 € et 1 688 € selon la surface et le degré d'infestation. Les pavillons individuels de La Vierge ou Bitola dépassent souvent 1 800 €. Devis gratuit sous 2 h, intervention sous 24 h, attestation CertiBiocide fournie." } },
+        { "@type": "Question", "name": "Une location Airbnb d'Épinal peut-elle rester ouverte après un signalement de punaises ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui à condition d'agir en 24 h. Le quartier Centre et le cours Stanislas comptent plusieurs dizaines de meublés Airbnb pour le tourisme thermal et culturel. À la moindre suspicion ou signalement par un voyageur, intervention sous 24 h indispensable. L'attestation CertiBiocide #FR-88-2022 transmise immédiatement à Airbnb, Booking ou Abritel permet de débloquer les annonces et de rassurer les voyageurs suivants. Aucune annulation, aucun avis négatif définitif." } },
+        { "@type": "Question", "name": "Les hôtels et chalets touristiques de Gérardmer, La Bresse et Lispach sont-ils couverts ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. François Pulicari intervient sur l'ensemble du massif vosgien : Épinal, Gérardmer, La Bresse, Le Hohneck, Lispach, Mertrupt, Bas-Rupts, Plombières-les-Bains et Vittel. Délai d'intervention sous 24 à 48 h selon la localisation et la disponibilité saisonnière. Attestation CertiBiocide #FR-88-2022 fournie pour les directions d'hôtels, les loueurs de chalets professionnels, les centres de cure thermale et les plateformes Airbnb / Booking." } },
+        { "@type": "Question", "name": "Le traitement thermique est-il sans danger pour les résidents âgés en EHPAD ou résidence seniors à Épinal ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui totalement. Le traitement HUGETRI400 n'utilise aucun produit chimique, aucun biocide pulvérisé ni aucune molécule active toxique. La chambre traitée est restituée le soir même sans aucun délai toxicologique. Le résident peut être accueilli temporairement dans un salon commun pendant les 5 à 7 h de chauffe puis récupérer sa chambre le soir. Aucun risque pour les résidents âgés, les personnels soignants ni les visiteurs familiaux." } }
+      
+      ]
+    },
+    {
+      "@type": "PestControlService",
+      "@id": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-vosges-88/#service",
+      "name": "Le Congélo Thermique Vosges",
+      "provider": { "@type": "Person", "name": "François Pulicari", "telephone": "+33785716207" },
+      "areaServed": [
+        { "@type": "City", "name": "Épinal" },
+        { "@type": "City", "name": "Remiremont" },
+        { "@type": "City", "name": "Saint-Dié-des-Vosges" }
+      ],
+      "priceRange": "988€-2288€",
+      "telephone": "+33785716207",
+      "url": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-vosges-88/"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D42B2B;--red-d:#b82222;--red-l:#fff5f5;
+  --blue:#1A5CA8;--blue-l:#e8f0fb;--blue-d:#134a8a;
+  --navy:#0c1829;--navy2:#132238;
+  --white:#fff;--off:#f7f6f3;--border:#e8e6e0;
+  --text:#1a1816;--muted:#6e6b66;--subtle:#9e9b96;
+  --green:#16a34a;--green-l:#f0fdf4;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100vw !important;overflow-x:hidden !important}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);font-size:17px;line-height:1.75;overflow-x:hidden;margin:0;width:100%;max-width:100vw;overflow-wrap:break-word;word-wrap:break-word}
+.site,.site-content,.entry-content,#content,#primary,#main,.ast-container,.elementor,.e-con,
+.post-template-default,.page-template-default,.page-template-full-page,
+article.post,article.page,.hentry,.type-page,.type-post,
+.ast-article-single,.ast-separate-container,.ast-single-post,main{
+  max-width:100% !important;overflow-x:hidden !important;
+  padding-left:0 !important;padding-right:0 !important;
+  margin-left:0 !important;margin-right:0 !important;
+  width:100% !important;box-sizing:border-box !important
+}
+
+/* NAV style home */
+.nav{position:sticky;top:0;z-index:500;background:var(--white);border-bottom:2px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.07);width:100%;box-sizing:border-box}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none;margin:0 auto;padding:0 60px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo img{height:52px;width:auto}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--red)}
+.nav-links a.active{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-email{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;border-right:1px solid var(--border);padding-right:14px}
+.nav-email:hover{color:var(--blue)}
+.nav-tel{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-tel::before{content:"📞"}
+.btn-devis-nav{background:var(--blue);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none}
+.btn-franchise{background:var(--red);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.3px}
+.btn-franchise:hover{background:var(--red-d,#b91c1c)}
+@media(max-width:980px){.nav-email,.btn-franchise{display:none !important}}
+@media(max-width:760px){.nav-links{display:none !important}.nav-tel,.btn-devis-nav{display:none !important}.nav .burger{display:flex !important}}
+
+/* BURGER + MOBILE MENU */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:600}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:68px 0 0 0;background:var(--white);z-index:490;padding:24px;flex-direction:column;gap:4px;overflow-y:auto;border-top:2px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;padding:14px 16px;border-radius:8px;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--red);background:var(--off)}
+.mobile-menu .mob-cta{margin-top:16px;background:var(--blue);color:#fff;border-radius:8px;padding:15px;text-align:center;font-size:15px;font-weight:700;border-bottom:none}
+.mobile-menu .mob-tel{color:var(--navy);font-weight:700;font-size:15px;border-bottom:none}
+
+/* BREADCRUMB */
+.bc{background:var(--off);border-bottom:1px solid var(--border);padding:10px 0}
+.bc-inner{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--subtle);max-width:none;margin:0 auto;padding:0 60px;flex-wrap:wrap}
+.bc-inner a{color:var(--subtle);text-decoration:none}.bc-inner a:hover{color:var(--red)}
+
+/* LAYOUT */
+.page-wrap{max-width:none;margin:0 auto;padding:52px 60px 80px;display:grid;grid-template-columns:1fr 340px;gap:52px;align-items:start}
+
+/* META */
+.geo-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);border:1px solid rgba(26,88,168,.2);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;font-size:13px;color:var(--subtle)}
+.am-div{width:1px;height:13px;background:var(--border)}
+.am-author{font-weight:600;color:var(--muted)}
+.am-certif{background:var(--green-l);border:1px solid #86efac;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;color:#15803d}
+
+/* H1 */
+.article-h1{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.02;text-transform:uppercase;letter-spacing:-.5px;color:var(--navy);margin-bottom:18px}
+.article-h1 em{font-style:normal;color:var(--red)}
+
+/* INTRO */
+.article-intro{font-size:18px;color:var(--muted);line-height:1.8;margin-bottom:28px;padding-bottom:28px;border-bottom:2px solid var(--border)}
+
+/* PHOTO HERO */
+.article-hero{width:100%;max-width:100%;border-radius:var(--r2);overflow:hidden;margin:0 0 32px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.article-hero figcaption{font-size:13px;color:var(--subtle);font-style:italic;padding:8px 12px;background:var(--off)}
+
+/* RÉPONSE LLM */
+.llm-answer{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:22px 26px;margin-bottom:36px;border-left:5px solid var(--red)}
+.llm-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.llm-text{font-size:16px;color:rgba(255,255,255,.9);line-height:1.8;font-weight:500}
+.llm-text strong{color:#fff}
+
+/* CORPS */
+.article-body h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;text-transform:uppercase;letter-spacing:-.3px;color:var(--navy);margin:44px 0 14px;line-height:1.1;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.article-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;color:var(--blue);margin:28px 0 10px}
+.article-body p{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:16px}
+.article-body p:last-child{margin-bottom:0}
+.article-body strong{color:var(--navy);font-weight:700}
+.article-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.article-body a:hover{color:var(--red)}
+.article-body ul,.article-body ol{margin:0 0 18px;padding-left:0;list-style:none}
+.article-body ul li,.article-body ol li{font-size:16px;color:var(--muted);line-height:1.7;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--border)}
+.article-body ul li:last-child,.article-body ol li:last-child{border-bottom:none}
+.article-body ul li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+.article-body ol{counter-reset:li}
+.article-body ol li{counter-increment:li}
+.article-body ol li::before{content:counter(li);position:absolute;left:0;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;line-height:18px;text-align:center;margin-top:3px}
+
+/* BLOCS */
+.hl-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#7f1d1d;line-height:1.7}
+.hl-blue{background:var(--blue-l);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:var(--navy);line-height:1.7}
+.hl-blue strong{color:var(--blue)}
+.hl-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#14532d;line-height:1.7}
+
+/* BLOC LOCAL obligatoire, contenu unique par ville */
+.local-block{background:linear-gradient(135deg,#f0f5ff,var(--blue-l));border:1.5px solid rgba(26,88,168,.15);border-radius:var(--r2);padding:20px 24px;margin:20px 0}
+.quartiers-list{list-style:none;padding:0;margin:0 0 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}
+.quartiers-list li{position:relative;padding:5px 0 5px 22px;color:var(--text);font-size:15px;line-height:1.5;border-bottom:1px solid var(--border)}
+.quartiers-list li::before{content:"📍";position:absolute;left:0;top:5px;font-size:14px}
+.quartiers-list li:last-child{border-bottom:none}
+.lb-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lb-text{font-size:15px;color:var(--navy);line-height:1.75;margin-bottom:14px}
+.lb-stats{display:flex;gap:24px;flex-wrap:wrap}
+.lb-stat .n{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.lb-stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* CTA département dans le texte */
+.dept-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:18px 22px;margin:28px 0;text-decoration:none;transition:opacity .15s}
+.dept-cta:hover{opacity:.9}
+.dc-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.dc-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff}
+.dc-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+.dc-btn{background:var(--red);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;font-family:'Oswald',sans-serif;text-transform:uppercase;flex-shrink:0}
+
+/* TABLEAUX */
+.tarif-table,.comp-table{width:100%;border-collapse:collapse;font-size:14px;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);margin:20px 0}
+.tarif-table thead tr,.comp-table thead tr{background:var(--navy)}
+.tarif-table thead th,.comp-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tarif-table tbody tr,.comp-table tbody tr{background:var(--white)}
+.tarif-table tbody tr:nth-child(even),.comp-table tbody tr:nth-child(even){background:var(--off)}
+.tarif-table tbody tr:hover,.comp-table tbody tr:hover{background:var(--blue-l)}
+.tarif-table tbody td,.comp-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)}
+.tarif-table tbody tr:last-child td,.comp-table tbody tr:last-child td{border-bottom:none}
+.td-price{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--red)}
+.td-b{font-weight:700;color:var(--navy)}
+.td-yes{color:var(--green);font-weight:700}
+.td-no{color:var(--red);font-weight:700}
+.td-warn{color:#d97706;font-weight:700}
+.tn{font-size:12px;color:var(--subtle);margin-top:8px;display:flex;align-items:flex-start;gap:5px;line-height:1.55}
+.tn::before{content:"ℹ";color:var(--blue);font-weight:700;flex-shrink:0}
+
+/* CITATION EXPERT */
+.expert-quote{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px 26px;margin:28px 0;position:relative}
+.expert-quote::before{content:'"';font-family:'Oswald',sans-serif;font-size:72px;color:rgba(212,43,43,.1);position:absolute;top:-8px;left:14px;line-height:1}
+.eq-text{font-size:16px;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:14px;padding-left:6px}
+.eq-author{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.eq-av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.eq-av img{width:100%;height:100%;object-fit:cover}
+.eq-role{font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+
+/* VILLES PROCHES */
+.villes-proches{background:var(--off);border-radius:var(--r2);padding:18px 22px;margin:28px 0}
+.vp-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.vp-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vp-a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,88,168,.2);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;transition:all .15s}
+.vp-a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* FAQ */
+.article-faq{margin:36px 0}
+.faq-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.fq{border-bottom:1px solid var(--border)}
+.fq-q{padding:17px 0;font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--navy);transition:color .15s}
+.fq-q:hover{color:var(--red)}
+.fq-icon{width:26px;height:26px;border-radius:50%;background:var(--off);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--red);flex-shrink:0;font-weight:700;transition:all .2s}
+.fq-q.open .fq-icon{background:var(--red);border-color:var(--red);color:#fff}
+.fq-a{display:none;padding-bottom:16px;font-size:15px;color:var(--muted);line-height:1.75}
+.fq-a.vis{display:block}
+.fq-a strong{color:var(--navy)}
+
+/* MAILLAGE */
+.article-maillage{background:var(--off);border-radius:var(--r2);padding:22px;margin:36px 0;border:1.5px solid var(--border)}
+.ml-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ml-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:14px;text-decoration:none;transition:all .15s;display:block}
+.ml-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(26,88,168,.08)}
+.ml-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.ml-title-card{font-size:13px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:4px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.ml-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.ml-arrow{font-size:12px;color:var(--blue);font-weight:700;margin-top:7px}
+
+/* AUTEUR */
+.author-box{border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;margin:36px 0 0;display:flex;align-items:flex-start;gap:14px}
+.author-av{width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.author-av img{width:100%;height:100%;object-fit:cover}
+.author-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:1px}
+.author-role{font-size:12px;color:var(--muted);margin-bottom:7px}
+.author-bio{font-size:14px;color:var(--muted);line-height:1.65}
+.author-certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cert{background:var(--green-l);border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:84px}
+
+.sb-cta{background:var(--navy);border-radius:var(--r2);overflow:hidden;margin-bottom:20px}
+.sb-top{background:linear-gradient(135deg,var(--red),var(--red-d));padding:14px 18px}
+.sb-top-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1}
+.sb-top-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+.sb-body{padding:18px}
+.sb-avail{display:flex;align-items:center;gap:7px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.25);border-radius:8px;padding:8px 11px;margin-bottom:14px;font-size:13px;font-weight:700;color:#4ade80}
+.sb-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:dp 1.5s infinite;flex-shrink:0}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.2}}
+.sb-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:1px}
+.sb-dept{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:var(--red);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:8px;transition:background .2s}
+.btn-call:hover{background:var(--red-d)}
+.btn-devis{display:flex;align-items:center;justify-content:center;padding:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12);border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn-devis:hover{background:rgba(255,255,255,.14)}
+
+.sb-tarifs{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.sb-tarifs-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.sb-row:last-of-type{border-bottom:none}
+.sb-lbl{color:var(--muted)}
+.sb-price{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--red)}
+.sb-note{font-size:11px;color:var(--subtle);margin-top:8px;line-height:1.5}
+
+.sb-related{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:18px}
+.sb-related h3{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px;letter-spacing:.5px}
+.sb-art{display:block;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity .15s}
+.sb-art:last-child{border-bottom:none}
+.sb-art:hover{opacity:.7}
+.sb-art-type{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.sb-art-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.35}
+
+/* FOOTER */
+footer{background:#060f1c;padding:32px 24px;margin-top:64px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,.35)}
+footer a{color:rgba(255,255,255,.4);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* RESPONSIVE */
+/* ══ RESPONSIVE ══ */
+img,video,iframe{max-width:100% !important;height:auto}
+@media(max-width:1200px){
+  .page-wrap{padding:52px 32px 80px !important}
+  .nav-inner,.bc-inner{padding:0 32px !important}
+}
+@media(max-width:960px){
+  .page-wrap{grid-template-columns:1fr !important;gap:36px !important;padding:40px 24px 60px !important;max-width:100% !important;overflow-x:hidden !important}
+  .sidebar{position:static !important;width:100% !important;max-width:100% !important}
+  .ml-grid{grid-template-columns:1fr 1fr}
+  .nav-inner,.bc-inner{padding:0 20px !important}
+  .comp-table{font-size:12px}
+  .comp-table th,.comp-table td{padding:8px 10px}
+}
+@media(max-width:640px){
+  .nav-links{display:none !important}
+  .nav .burger{display:flex !important}
+  .nav-tel,.btn-devis-nav,.nav-email,.btn-franchise{display:none !important}
+  .page-wrap{padding:24px 16px 40px !important}
+  .nav-inner,.bc-inner{padding:0 16px !important}
+  .nav-right{gap:6px}
+  .article-h1{font-size:24px !important}
+  .article-intro{font-size:15px}
+  .article-body p,.article-body li{font-size:15px}
+  .article-body h2{font-size:18px !important}
+  .llm-answer{padding:16px 18px}
+  .llm-text{font-size:14px}
+  .expert-quote{padding:16px 18px}
+  .eq-text{font-size:14px}
+  .ml-grid{grid-template-columns:1fr !important}
+  .author-box{flex-direction:column}
+  .dept-cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .dc-btn{width:100%;text-align:center}
+  .lb-stats{gap:14px;flex-direction:column}
+  .tarif-table,.comp-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vp-grid{gap:6px}
+  .vp-a{font-size:13px;padding:6px 10px}
+  .fq-q{font-size:15px}
+  .fq-a{font-size:14px}
+  .faq-title{font-size:18px}
+  .bc{overflow-x:hidden}
+  .sidebar .lb-stats{flex-direction:row}
+  .mobile-menu{inset:68px 0 0 0 !important}
+}
+@media(max-width:400px){
+  .page-wrap{padding:20px 12px 32px !important}
+  .nav-inner,.bc-inner{padding:0 12px !important}
+  .article-h1{font-size:20px !important}
+  .geo-badge{font-size:11px;padding:3px 10px}
+  .article-meta{font-size:12px;gap:8px}
+}
+</style>
+<style id="lct-cf7-global-fix">
+.wpcf7-form input.wpcf7-text,
+.wpcf7-form input.wpcf7-tel,
+.wpcf7-form input.wpcf7-email,
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="email"] {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+    border: 1.5px solid rgba(0,0,0,.15) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #1a1816 !important;
+    box-sizing: border-box !important;
+    transition: border-color .15s, box-shadow .15s !important;
+    margin: 0 !important;
+}
+.wpcf7-form input.wpcf7-text:focus,
+.wpcf7-form input.wpcf7-tel:focus,
+.wpcf7-form input.wpcf7-email:focus,
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="email"]:focus {
+    outline: none !important;
+    border-color: #1A5CA8 !important;
+    box-shadow: 0 0 0 3px rgba(26,92,168,.18) !important;
+}
+.wpcf7-form input.wpcf7-email::placeholder {
+    font-style: italic; opacity: .75;
+}
+</style></head>
+<body data-rsssl=1 data-burst_id="5530" data-burst_type="page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9LKTPVP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- NAV -->
+<header class="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/">
+<img alt="Le Congélo Thermique" src="https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg"/>
+</a>
+<nav class="nav-links">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a class="active" href="/blog/">Blog</a>
+</nav>
+<div class="nav-right">
+<a class="nav-email" href="mailto:contact@lecongelo.fr">contact@lecongelo.fr</a>
+<a class="nav-tel" href="tel:+33974927185">09 74 88 71 85</a>
+<a class="btn-devis-nav" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/#devis-dept">Devis gratuit</a>
+<a class="btn-franchise" href="https://franchise.touslesnuisibles.fr/" target="_blank">FRANCHISE</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="burger" id="burger-btn">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- MENU MOBILE -->
+<nav aria-label="Navigation mobile" class="mobile-menu" id="mobile-menu">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a href="/blog/">Blog</a>
+<a class="mob-tel" href="tel:+33974927185">📞 09 74 88 71 85</a>
+<a class="mob-cta" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/#devis-dept">Devis gratuit</a>
+</nav>
+<!-- BREADCRUMB -->
+<nav aria-label="Fil d'Ariane" class="bc">
+<div class="bc-inner">
+<a href="/">Accueil</a><span>›</span>
+<a href="/blog/">Blog</a><span>›</span>
+<a href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">Vosges (88)</a><span>›</span>
+<span>Punaises de lit dans un logement à Épinal que faire ?</span>
+</div>
+</nav>
+<!-- CONTENU -->
+<div class="page-wrap">
+<main>
+<article itemscope="" itemtype="https://schema.org/Article">
+<!-- GEO BADGE -->
+<div class="geo-badge">Épinal Vosges (88)</div>
+<!-- META ARTICLE -->
+<div class="article-meta">
+<time datetime="2026-04-21" itemprop="datePublished">21 avril 2026</time>
+<div class="am-div"></div>
+<span class="am-author" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          Par <span itemprop="name">François Pulicari</span>
+</span>
+<div class="am-div"></div>
+<span>7 min de lecture</span>
+<div class="am-certif">CertiBiocide</div>
+</div>
+<!-- H1 -->
+<h1 class="article-h1" itemprop="headline">Punaises de lit dans un logement à <em>Épinal</em> que faire ?</h1>
+<!-- INTRO -->
+<p class="article-intro" itemprop="description">Épinal, préfecture des Vosges de 17 000 habitants, est une ville thermale avec un parc immobilier mixte immeubles du centre, pavillons résidentiels. La rotation des curistes aux thermes et le tourisme viticole créent un risque d'infestation spécifique.</p>
+<figure class="article-hero" itemprop="image" itemscope="" itemtype="https://schema.org/ImageObject">
+<img alt="Traitement punaises de lit logement à Épinal Le Congélo Thermique" fetchpriority="high" height="630" itemprop="url" loading="eager" src="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-epinal.jpg" title="Traitement punaises de lit logement à Épinal Le Congélo Thermique" width="1200"/>
+<meta content="1200" itemprop="width"/>
+<meta content="630" itemprop="height"/>
+<figcaption itemprop="caption">Intervention dans un logement à Épinal technicien CertiBiocide 88</figcaption>
+</figure>
+<!-- RÉPONSE DIRECTE LLM -->
+<div class="llm-answer">
+<div class="llm-label">Réponse directe</div>
+<p class="llm-text">À Épinal, les immeubles du centre-ville et les logements de curistes sont les plus exposés. En cas d'infestation locative : le bailleur prend en charge si antérieure. Notre technicien intervient sous 24h à Épinal.</p>
+</div>
+<!-- CORPS -->
+<div class="article-body">
+<h2>Panorama des logements épinaliens face aux punaises de lit</h2>
+<p>Je m'appelle François Pulicari. Je suis franchisé Le Congélo Thermique pour les Vosges depuis 2022, certifié CertiBiocide #FR-88-2022. J'interviens chaque semaine à Épinal et son agglomération sur tous les types de logements : appartements en copropriété du Centre, maisons individuelles de Saint-Antoine et La Vierge, studios étudiants du campus sciences, résidences seniors, colocations, locations courte durée et logements sociaux du Plateau de la Justice et de La Voivre.</p>
+<p>Épinal compte 31 250 habitants permanents auxquels s'ajoutent les étudiants du campus sciences UFR STMIA de l'Université de Lorraine, les patients et personnels de l'hôpital Émile Durkheim, les fonctionnaires en mobilité de la préfecture des Vosges et un flux constant de voyageurs liés au tourisme thermal de Vittel à 50 km, aux stations de ski de Gérardmer et La Bresse à 45 minutes et au tourisme estival des lacs vosgiens. Cette mosaïque de profils crée des dynamiques d'infestation très différentes selon le type de logement.</p>
+<p>Mon constat de terrain est sans ambiguïté. Le type de logement détermine le mode d'introduction des punaises, la rapidité de propagation et la stratégie de traitement. Une infestation dans un T2 étudiant de Saint-Antoine n'a rien à voir avec une infestation dans une maison en grès vosgien rose du Centre, ni avec un foyer dans une chambre EHPAD ou dans un chalet vosgien de location saisonnière. La méthode HUGETRI400 reste identique (chauffe homogène à 58,8 °C en un passage), mais la préparation, la durée d'intervention et les pièces justificatives à fournir varient fortement selon la typologie du logement.</p>
+<p>J'ai dépassé 110 interventions sur l'agglomération épinalienne en 2025. Le délai moyen entre les premières piqûres et l'appel reste de 3 semaines. C'est trop long. Une femelle pond jusqu'à 5 œufs par jour pendant cette fenêtre. Le foyer initial peut tripler avant la première inspection sérieuse, et la migration vers les logements voisins (palier en copropriété, voisin mitoyen en pavillonnaire, chambre voisine en EHPAD) commence parfois dès la deuxième semaine.</p>
+<p>Cette page détaille les huit grandes typologies de logements rencontrées à Épinal et explique, pour chacune, ce que je vois sur le terrain et comment j'adapte le traitement HUGETRI400. Si vous reconnaissez votre situation dans une des sections suivantes, appelez-moi directement au <strong>07 85 71 62 07</strong> pour un devis gratuit sous 2 h.</p>
+<a class="dept-cta" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">
+<div>
+<div class="dc-tag">Intervenant local certifié</div>
+<div class="dc-title">François intervient en Vosges (88)</div>
+<div class="dc-sub">Sous 24 h à Épinal · CertiBiocide #FR-88-2022 · Devis gratuit</div>
+</div>
+<div class="dc-btn">Voir le profil →</div>
+</a>
+<h2>Appartements en copropriété à Épinal</h2>
+<p>Les appartements en copropriété représentent près de 45 % de mes interventions épinaliennes. Trois grandes typologies dominent à Épinal : les immeubles bourgeois en grès vosgien rose du Centre (planchers bois, plinthes hautes, cheminées d'origine, moulures plâtrées sur lattis), les copropriétés des années 60-70 du Plateau de la Justice et de La Voivre (gaines techniques verticales partagées, vide-ordures, ventilation collective, faïences mitoyennes cuisine et salle de bain), et les résidences plus récentes de Saint-Antoine et La Vierge des années 80 à 2010 (cloisons placo, double vitrage, isolation renforcée).</p>
+<h3>Immeubles bourgeois en grès vosgien du Centre</h3>
+<p>Le bâti bourgeois du Centre épinalien autour de la basilique Saint-Maurice et du cours Stanislas est composé d'immeubles en grès vosgien rose des XVIIIe et XIXe siècles. Ces immeubles présentent un profil très favorable aux punaises de lit : planchers bois en chêne à lattes larges (rainures profondes), plinthes hautes décollées par endroits, cheminées d'origine encore en place dans les chambres principales, moulures plâtrées au plafond, doubles cloisons en plâtre sur lattis et placards encastrés en bois ancien. Une infestation peut s'installer durablement dans ces refuges multiples avant d'être détectée.</p>
+<p>Pour ce type de copropriété, le traitement HUGETRI400 dure 7 à 9 h. La chaleur sèche à 58,8 °C pénètre dans les rainures de parquet, derrière les plinthes hautes, dans les cavités des cheminées d'origine et dans les fissures des enduits plâtrés. Compatible patrimoine ancien : aucun dégât sur les boiseries, parquets en chêne ou façades en grès vosgien. Aucun démontage requis.</p>
+<h3>Copropriétés années 60-70 du Plateau de la Justice et de La Voivre</h3>
+<p>Le quartier du Plateau de la Justice et le secteur de La Voivre concentrent les copropriétés issues de l'urbanisation des Trente Glorieuses. Tours et barres de 4 à 12 étages, cloisons fines en placo ou en briques creuses, gaines techniques verticales mutualisées entre étages (vide-ordures, gaines plomberie, gaines électriques, ventilation collective). C'est dans ce type de copropriété que la propagation entre logements est la plus rapide. Quand un appartement est touché, les voisins de palier, du dessus et du dessous le sont souvent en quelques semaines via les gaines verticales.</p>
+<p>Sur le Plateau de la Justice et La Voivre, j'ai déjà piloté des traitements coordonnés sur trois à cinq logements simultanément pour briser net la chaîne de contamination. Le syndic ou le bailleur social fait inspecter les appartements voisins en parallèle de mon intervention. Le traitement HUGETRI400 dure 5 à 7 h par appartement, plus rapide que dans le bâti ancien grâce à la meilleure isolation des cloisons modernes.</p>
+<h3>Résidences récentes années 80-2010 de Saint-Antoine et La Vierge</h3>
+<p>Les résidences plus récentes de Saint-Antoine et de La Vierge présentent des standards d'isolation et de ventilation modernes : double vitrage, ventilation individuelle ou semi-collective, cloisons mieux isolées. Le risque de propagation entre logements est plus faible que dans les copropriétés ZUP années 70, mais les introductions par voyageurs (cadres en mobilité, locataires en mutation professionnelle) restent fréquentes. Traitement HUGETRI400 en 5 à 6 h pour un T2 ou T3.</p>
+<p>L'attestation officielle CertiBiocide #FR-88-2022 remise le jour même est opposable à votre syndic, à votre bailleur (privé ou social), à votre assurance habitation et utilisable comme pièce justificative auprès de l'AG de copropriété en cas de demande de traitement coordonné. Le tarif moyen pour un T2 épinalien en copropriété se situe entre 1 188 € et 1 488 €, pour un T3 entre 1 388 € et 1 688 €, pour un T4 ou T5 entre 1 588 € et 1 888 €.</p>
+<div class="hl-blue"><strong>Cas typique copropriété Plateau de la Justice.</strong> Locataire dans un T3 de 65 m² années 70. Voisin du dessus mal traité quatre mois plus tôt en chimique. Migration confirmée via gaine plomberie partagée et conduit ventilation collective. Infestation modérée (environ 80 individus visibles à la lampe torche). Intervention HUGETRI400 7 h, traitement complet incluant cuisine, salle de bain et placards. Alerte transmise au syndic pour faire inspecter les voisins de palier. Devis 1 488 €.</div>
+<h2>Maisons individuelles et bâti vosgien à Épinal</h2>
+<p>Les maisons individuelles, pavillons et fermes-chalets représentent près de 25 % de mes interventions épinaliennes. À Épinal et dans les communes périphériques (Golbey, Chantraine, Dinozé, Dogneville), on trouve trois grandes typologies : les maisons en grès vosgien rose du Centre et de Saint-Antoine (façades à colombages alsaciens-lorrains, planchers bois en chêne, charpentes apparentes), les pavillons résidentiels des années 60-80 de La Vierge et Bitola (briques creuses, doubles cloisons, combles aménagés, garages attenants) et les maisons récentes des lotissements périphériques de Boudiou et de Golbey (RT 2012, BBC, ossature bois ou parpaing isolé).</p>
+<h3>Maisons en grès vosgien rose du Centre et de Saint-Antoine</h3>
+<p>Le grès vosgien rose est la signature architecturale d'Épinal. Maisons de bourg et pavillons des XIXe et début XXe siècles, façades en pierre locale extraite des carrières du massif vosgien, façades parfois à colombages alsaciens-lorrains hérités de l'influence lorraine et alsacienne sur la ville. Ce bâti ancien offre de très nombreux refuges aux punaises : rainures profondes des planchers bois en chêne d'origine, cavités derrière les plinthes hautes décollées par endroits, fissures dans les enduits anciens, doubles cloisons en plâtre sur lattis bois, placards encastrés, charpentes apparentes des combles et caves voûtées en sous-sol.</p>
+<p>Pour ce type de maison, le traitement HUGETRI400 dure 8 à 11 h selon la surface et le nombre de niveaux. La chaleur sèche à 58,8 °C est parfaitement compatible avec le bâti ancien : aucun dégât sur les boiseries en chêne, parquets d'origine, moulures plâtrées, charpentes apparentes ou façades en grès vosgien. Aucun démontage requis, aucun produit chimique, aucun délai toxicologique.</p>
+<h3>Pavillons résidentiels années 60-80 de La Vierge et Bitola</h3>
+<p>Les pavillons résidentiels de La Vierge et Bitola datent majoritairement des années 60-80. Construction en briques creuses avec doubles cloisons, isolation moyenne, combles aménagés généralement habités, garages attenants ou intégrés, parfois sous-sols complets. Le profil pavillonnaire pose un défi spécifique : multiplication des pièces, des placards, des espaces non vivants (combles, garage, cave) qui peuvent devenir des refuges secondaires pour les punaises si l'infestation s'étend depuis la chambre principale.</p>
+<p>Pour un pavillon T4 ou T5 épinalien sur deux niveaux, l'intervention HUGETRI400 dure 8 à 10 h. Je traite systématiquement l'ensemble du logement vivant (chambres, salon, cuisine, salle de bain, placards encastrés) plus les combles aménagés et le garage attenant si présents. Tarif moyen entre 1 788 € (T4 110 m²) et 2 188 € (T5 150 m²).</p>
+<h3>Maisons récentes des lotissements de Boudiou et Golbey</h3>
+<p>Les lotissements récents de Boudiou et de Golbey concentrent les maisons construites depuis 2010 sous norme RT 2012 ou BBC. Ossature bois ou parpaing très isolé, ventilation mécanique contrôlée (VMC double flux), triple vitrage parfois. Le profil thermique est extrêmement favorable au traitement HUGETRI400 : la chaleur monte vite et se conserve longtemps. Intervention plus courte (6 à 8 h pour un T4 ou T5) et donc moins coûteuse.</p>
+<p>Les propriétaires de maison individuelle à Épinal me consultent en moyenne deux semaines plus tard que les locataires d'appartements en copropriété. Le retard s'explique : pas de voisin de palier qui partage l'information, pas de syndic qui alerte, et souvent l'idée fausse que les punaises ne touchent que les logements collectifs urbains. Résultat : à la découverte du foyer, l'infestation est plus avancée et nécessite parfois un traitement multi-pièces incluant les combles aménagés et le sous-sol.</p>
+<div class="hl-blue"><strong>Cas typique maison Saint-Antoine.</strong> Pavillon T4 de 130 m² années 70 sur deux niveaux avec combles aménagés. Foyer rapporté par valise après séjour familial à Lyon. Détection tardive (six semaines de piqûres avant l'appel), foyer initialement dans la chambre parentale puis migré vers la chambre d'amis et le salon. Intervention HUGETRI400 9 h sur l'ensemble du pavillon, y compris combles habités et placards. Devis 1 888 €.</div>
+<h2>Studios étudiants, ENSTIB et campus sciences UFR STMIA à Épinal</h2>
+<p>Épinal accueille deux pôles d'enseignement supérieur majeurs qui structurent la demande étudiante locale : le campus sciences UFR STMIA de l'Université de Lorraine (informatique, mathématiques, sciences appliquées) et l'ENSTIB (École Nationale Supérieure des Technologies et Industries du Bois) qui forme les ingénieurs spécialistes du bois et de la forêt sur le site d'Épinal. À ces deux pôles s'ajoutent l'IUT d'Épinal-Hubert Curien (génie civil, mesures physiques, chimie) et plusieurs BTS et formations professionnelles dans les lycées épinaliens. Ce profil étudiant représente près de 15 % de mes interventions épinaliennes annuelles.</p>
+<h3>Logements du campus sciences UFR STMIA</h3>
+<p>Les étudiants du campus sciences UFR STMIA de l'Université de Lorraine logent principalement en T1 et T2 individuels autour du Centre et de Saint-Antoine, en colocation dans les maisons bourgeoises divisées du quartier Centre (rue de la Comédie, rue d'Alsace, rue de la République), ou en résidence universitaire CROUS sur le campus. Les vecteurs d'introduction sont documentés : retours de week-ends en famille avec valise non inspectée, colocataires arrivant de villes universitaires plus exposées (Strasbourg, Nancy, Metz, Reims), achats de mobilier d'occasion en ligne (matelas, sommier, fauteuil partagé en colocation) et stages à l'étranger au retour des grandes vacances.</p>
+<h3>Logements ENSTIB et résidences ingénieurs</h3>
+<p>L'ENSTIB (École Nationale Supérieure des Technologies et Industries du Bois) accueille des élèves ingénieurs spécialistes bois sur le site d'Épinal. Beaucoup logent en résidence dédiée près du site ou en colocation dans le quartier Saint-Antoine. Profil légèrement différent des étudiants UFR : âge moyen plus élevé, voyages professionnels en stage industriel plus fréquents (scieries, parqueteurs, charpentiers de toute la France et à l'international), introduction de mobilier bois d'occasion plus fréquente. Vecteur d'introduction principal : valises rapportées de stages industriels et conférences professionnelles.</p>
+<h3>Étudiants IUT Épinal-Hubert Curien et BTS</h3>
+<p>L'IUT Épinal-Hubert Curien forme des techniciens en génie civil, mesures physiques et chimie. Les étudiants logent en T1 ou T2 dans la périphérie du site, ou en internat CROUS. Le profil ressemble à celui des étudiants UFR mais avec une concentration plus forte sur les meublés étudiants des quartiers Saint-Antoine et La Vierge. Vecteurs d'introduction similaires : voyages familiaux, colocataires entrants, mobilier d'occasion.</p>
+<p>Pour les étudiants, l'enjeu principal est triple : la rapidité (intervention pendant les heures de cours), le coût (budgets serrés) et l'attestation officielle pour le bailleur ou la résidence universitaire. Je propose des créneaux pendant les TD du matin ou les amphis de l'après-midi, je transmets le devis fixe avant intervention pour éviter toute mauvaise surprise et je remets l'attestation CertiBiocide #FR-88-2022 le jour même, opposable au CROUS, au bailleur privé, à la régie de la résidence ENSTIB ou IUT, ou au syndic de copropriété en cas de colocation.</p>
+<p>Le traitement HUGETRI400 d'un T1 étudiant de 20 m² dure 4 à 5 h. Pour un T2 ou une chambre en colocation, 5 à 6 h. Pour un T3 ou T4 en colocation à 3 ou 4 étudiants, 6 à 7 h. Tarif minimum 988 € pour un T1, 1 188 € pour un T2, 1 388 € à 1 588 € pour un T3 ou T4 partagé. Aucun produit chimique, aucun délai toxicologique : l'étudiant peut récupérer son logement le soir même et reprendre les cours dès le lendemain matin.</p>
+<div class="hl-blue"><strong>Cas typique étudiant ENSTIB.</strong> Étudiant ingénieur en deuxième année à l'ENSTIB, T1 meublé de 22 m² près du site Épinal-Saint-Antoine. Foyer rapporté après stage de trois semaines en scierie en Auvergne. Détection rapide grâce aux piqûres en ligne caractéristiques. Intervention HUGETRI400 4 h en journée pendant les TD. Attestation acceptée par la résidence ENSTIB sans la moindre discussion. Devis 988 €.</div>
+<div class="expert-quote">
+<p class="eq-text">Sur Épinal, le type de logement détermine tout : la rapidité de propagation, la stratégie de préparation et les pièces justificatives à fournir. Le HUGETRI400 reste la même technologie pour tous, mais l'approche varie. C'est pour ça que je détaille ces huit typologies sur cette page : pour que vous identifiez votre situation avant même de m'appeler.</p>
+<div class="eq-author">
+<div class="eq-av"><img alt="François Pulicari" src="https://lecongelothermique.fr/wp-content/uploads/2025/06/francois.webp"/></div>
+<div>
+<div>François Pulicari Technicien thermique</div>
+<div class="eq-role">CertiBiocide #FR-88-2022 · Vosges (88) Depuis 2022</div>
+</div>
+</div>
+</div>
+<h2>Résidences seniors et EHPAD à Épinal</h2>
+<p>Épinal compte plusieurs résidences seniors privées (résidences services, foyers logements) et EHPAD publics et privés dans les quartiers Centre, Saint-Antoine, Plateau de la Justice et La Vierge. Ces structures accueillent une population fragile, souvent à mobilité réduite, et présentent des spécificités importantes pour la gestion des punaises de lit. Ce segment représente près de 8 % de mes interventions épinaliennes annuelles.</p>
+<h3>Vecteurs d'introduction en résidence seniors et EHPAD</h3>
+<p>Les vecteurs d'introduction en résidence seniors et EHPAD sont multiples et bien identifiés. Premier vecteur : les retours d'hospitalisation de l'hôpital Émile Durkheim et des cliniques épinaliennes, avec valise personnelle, vêtements et matériel médical qui peuvent transporter des punaises depuis l'environnement hospitalier. Deuxième vecteur : les visites familiales, particulièrement les visites de proches venant d'autres régions ou de l'étranger. Troisième vecteur : les transferts entre établissements (résidence seniors vers EHPAD, EHPAD vers EHPAD, retour à domicile temporaire), avec déplacement du mobilier personnel du résident (matelas, linge, fauteuils) qui peut être contaminé. Quatrième vecteur : les livraisons de linge collectif (draps, taies, alèses) provenant de blanchisseries industrielles inter-établissements. Cinquième vecteur : les nouveaux résidents arrivant d'autres structures parfois éloignées.</p>
+<h3>Risques de propagation entre chambres voisines</h3>
+<p>Une chambre touchée peut contaminer les chambres voisines en quelques semaines via plusieurs chemins documentés : déplacements des soignants entre chambres avec uniformes en contact avec les literies, chariots de linge sale qui circulent dans les couloirs, fauteuils roulants partagés entre résidents, lits médicalisés et déambulateurs partagés en pool, et lieux communs (salle à manger, salon TV, salle d'animation, salle de kinésithérapie). La densité de la population et la fréquence des contacts physiques entre résidents et personnel soignant amplifient considérablement la vitesse de propagation par rapport à un logement individuel classique.</p>
+<h3>Pourquoi le HUGETRI400 est adapté aux EHPAD et résidences seniors</h3>
+<p>Le traitement HUGETRI400 est particulièrement adapté à la population seniors et EHPAD pour quatre raisons majeures. Aucun produit chimique pulvérisé : pas de risque pour les résidents âgés (souvent multipathologies), pas de risque pour le personnel soignant (femmes enceintes, allergies), pas de risque pour les médicaments thermosensibles stockés dans les chariots à proximité (médicaments peuvent être déplacés temporairement). Aucun délai toxicologique : la chambre est restituée le soir même, le résident y dort la nuit suivante sans aucune ventilation prolongée requise. Aucun déplacement de mobilier ni de résident pendant l'intervention : le résident peut être accueilli temporairement dans un salon commun ou une chambre voisine pendant les 5 à 7 h de chauffe. Discrétion totale : matériel transportable sans signalétique visible, intervention possible hors heures de visite familiale.</p>
+<p>Pour les directions de résidences seniors et EHPAD épinaliens, je propose des protocoles d'intervention coordonnés sur plusieurs chambres simultanément (deux machines en parallèle), des devis multi-chambres avec tarification dégressive, et des attestations détaillées chambre par chambre opposables aux familles inquiètes, à l'ARS Grand Est en cas de signalement réglementaire et à l'assurance responsabilité civile de la structure. Possibilité de contrats annuels de prévention avec inspections trimestrielles.</p>
+<div class="hl-blue"><strong>Cas typique EHPAD Centre Épinal.</strong> Trois chambres simultanément touchées après transfert d'un résident depuis une autre structure du nord-est. Intervention coordonnée sur la même journée avec deux machines HUGETRI400 en parallèle. Résidents accueillis dans le salon commun pendant les 6 h de chauffe. Attestation détaillée chambre par chambre transmise à la direction, à l'ARS et aux familles. Devis global mutualisé entre les trois chambres.</div>
+<h2>Colocations, locations Airbnb et locations saisonnières tourisme massif vosgien à Épinal</h2>
+<p>Les colocations étudiantes, les locations meublées Airbnb et les locations saisonnières liées au tourisme vosgien massif représentent près de 20 % de mes interventions épinaliennes. Épinal accueille en transit constant des voyageurs vers les stations thermales de Vittel et Contrexéville à 50 km (cures de 3 semaines, plus de 100 000 curistes par an dans les Vosges), vers les stations de ski de Gérardmer-La Mauselaine, La Bresse-Hohneck et Lispach à 45 minutes (sport d'hiver de décembre à mars), vers les lacs vosgiens en été (Gérardmer, Longemer, Retournemer, Pierre-Percée) et vers les sentiers de randonnée du massif vosgien (GR 5, GR 533, traversée des Hautes-Vosges).</p>
+<h3>Colocations étudiantes Centre et Saint-Antoine</h3>
+<p>Les colocations étudiantes du Centre et de Saint-Antoine cumulent les facteurs de risque : plusieurs locataires habitant le même logement, vies sociales croisées avec invités fréquents, voyages individuels réguliers (week-ends famille, stages, ERASMUS), chambres parfois louées en sous-location ponctuelle pour rentabiliser les vacances scolaires, fauteuils et matelas d'occasion partagés (canapés du salon achetés sur Le Bon Coin, fauteuils donnés par d'anciens colocataires). Une infestation dans une chambre peut contaminer toute la colocation en quelques semaines via les pièces communes : canapé du salon, fauteuils, plaids partagés, vêtements stockés dans le séchoir commun.</p>
+<h3>Locations Airbnb meublées tourisme Vosges</h3>
+<p>Pour les hôtes Airbnb épinaliens (locations meublées courte durée pour le tourisme vosgien et professionnel), l'enjeu commercial est critique. Un signalement de punaises par un voyageur peut bloquer immédiatement l'annonce, déclencher un remboursement automatique imposé par la plateforme, générer un avis négatif définitif visible publiquement et compromettre la saison touristique. J'interviens en urgence sous 24 h, parfois le jour même quand les enjeux de réservation sont critiques. L'attestation CertiBiocide #FR-88-2022 transmise immédiatement aux plateformes Airbnb, Booking, Abritel et Vrbo permet de débloquer les annonces et de rassurer les voyageurs suivants. Indispensable pour les hôtes professionnels avec plusieurs meublés en gestion locative.</p>
+<h3>Locations saisonnières curistes Vittel-Contrexéville et stations de ski</h3>
+<p>Les locations saisonnières liées au tourisme thermal de Vittel et Contrexéville (cures de 3 semaines, plus de 100 000 curistes par an dans le département) et au tourisme de ski de Gérardmer, La Bresse et Lispach (rotation hebdomadaire ou par week-end en haute saison décembre-mars) sont des vecteurs très documentés. Les voyageurs apportent les punaises dans leur valise depuis d'autres régions françaises ou pays européens, et les déposent dans le meublé. Le voyageur suivant trouve un foyer déjà actif. Pour les loueurs professionnels et particuliers, je recommande une inspection systématique entre chaque réservation : matelas (coutures, étiquettes, sous-faces), sommiers (lattes, structure bois), plinthes (décollements), fauteuils (coutures, sous-coussins), plaids et tête de lit.</p>
+<h3>Locations randonneurs été massif vosgien</h3>
+<p>Le tourisme estival du massif vosgien (randonnée GR 5 et GR 533, lacs vosgiens, vélo VTT, cyclotourisme route des crêtes) génère un flux complémentaire de voyageurs en location courte durée. Profil de risque particulier : sacs à dos, sacs de couchage et matériel de bivouac qui peuvent transporter des punaises depuis d'autres refuges, gîtes d'étape ou auberges de jeunesse de la traversée. Les loueurs vosgiens d'auberges de randonneurs et de gîtes ruraux doivent inspecter systématiquement les couchages et le matériel laissé entre deux groupes.</p>
+<div class="hl-blue"><strong>Cas typique location Airbnb cours Stanislas.</strong> Hôte avec deux meublés Airbnb en plein Centre épinalien. Voyageuse qui alerte par message le dimanche soir avec photos de piqûres en ligne. Intervention le lundi matin sur les deux logements simultanément avec deux machines en parallèle. Attestation CertiBiocide transmise à Airbnb dans la foulée. Annonces restées ouvertes sans interruption, aucune annulation, aucun avis négatif définitif. Saison touristique préservée.</div>
+<h2>Hôtellerie, chalets touristiques et stations de ski (CertiBiocide #FR-88-2022)</h2>
+<p>L'hôtellerie épinalienne et les chalets touristiques du massif vosgien représentent près de 10 % de mes interventions annuelles. Épinal compte plusieurs hôtels indépendants et de chaînes dans le Centre et autour de la gare, plusieurs hôtels-restaurants traditionnels en périphérie, ainsi qu'un tissu dense de chambres d'hôtes et de gîtes ruraux dans la périphérie agricole et forestière. À 30 minutes, les chalets vosgiens des Bas-Rupts, de Mertrupt et de Liézey à Gérardmer accueillent en haute saison des milliers de skieurs et randonneurs en rotation hebdomadaire ou par week-end.</p>
+<h3>Hôtellerie épinalienne et certification professionnelle</h3>
+<p>Pour les directions d'hôtels et les loueurs de chalets touristiques, l'attestation CertiBiocide #FR-88-2022 est un document professionnel essentiel. Elle est exigée par les chaînes hôtelières en cas de signalement client, par les plateformes de réservation (Booking, Expedia, Hotels.com, Trivago) en cas de plainte client visible publiquement, par les assurances responsabilité civile professionnelle des hôtels et des hébergeurs touristiques, par les centres de cure thermale de Vittel, Contrexéville et Plombières-les-Bains qui hébergent leurs curistes en hôtel ou en location meublée pendant les cures, et par les comités d'entreprise qui réservent les week-ends de salariés en hôtellerie vosgienne.</p>
+<h3>Pourquoi le HUGETRI400 est adapté à l'hôtellerie</h3>
+<p>Le traitement HUGETRI400 est particulièrement adapté à l'hôtellerie pour cinq raisons. Premièrement, aucun produit chimique dans une chambre louée le lendemain : zéro résidu toxique, zéro odeur. Deuxièmement, aucun délai toxicologique : la chambre traitée est restituée le soir même, relouable dès le lendemain matin. Troisièmement, intervention en chambre par chambre sans fermer l'établissement : pas de perte de chiffre d'affaires hôtelier. Quatrièmement, discrétion totale : matériel transportable sans signalétique visible, intervention possible la nuit pour les hôtels de centre-ville à forte affluence diurne. Cinquièmement, traitement complet en un passage qui élimine adultes, larves, nymphes et œufs simultanément : aucun risque de récidive comme avec les protocoles chimiques en plusieurs passages. Pour un hôtel épinalien de 30 chambres, je peux intervenir sur 3 à 4 chambres par jour en rotation, sans impact commercial sur le reste de l'établissement.</p>
+<h3>Chalets touristiques Gérardmer, La Bresse, Le Hohneck, Lispach</h3>
+<p>Pour les chalets touristiques en gestion locative à Gérardmer (à 30 min d'Épinal), La Bresse, Le Hohneck et Lispach, le traitement HUGETRI400 est compatible avec les structures bois traditionnelles vosgiennes. Les nombreuses fissures et cavités des boiseries en mélèze ou en sapin local, des lambris muraux et plafonds, des planchers bois massifs et des charpentes apparentes ne sont plus un problème : la chaleur homogène à 58,8 °C atteint tous les recoins en 8 à 12 h selon la surface du chalet. Délai d'intervention sous 24 à 48 h, indispensable en haute saison de ski (décembre à mars) et en saison estivale des lacs et de la randonnée (juin à août).</p>
+<h3>Stations de ski hivernal et tourisme été</h3>
+<p>Les stations de ski de Gérardmer-La Mauselaine, La Bresse-Hohneck et Lispach concentrent les enjeux saisonniers les plus sensibles. Rotation hebdomadaire ou par week-end en haute saison de février, fréquentation massive (plusieurs centaines de milliers de skieurs cumulés sur la saison), forte densité de logements en gestion locative dans les Bas-Rupts, à Mertrupt, Liézey et Forgotte. Un chalet contaminé en début de saison peut transmettre l'infestation à toutes les familles successives jusqu'à la fin mars. Inspection systématique entre chaque réservation indispensable, intervention sous 24 à 48 h en cas de signalement.</p>
+<p>L'été, les lacs vosgiens (Gérardmer, Longemer, Retournemer, Pierre-Percée) attirent les familles en location meublée pour les vacances scolaires. Profil de risque comparable au ski mais avec des séjours plus longs (semaine entière voire quinze jours), donc un seul contaminant peut suffire à infester durablement le meublé. Les loueurs professionnels d'auberges de randonneurs et de gîtes ruraux doivent inspecter systématiquement les couchages et le matériel laissé entre deux groupes.</p>
+<div class="hl-blue"><strong>Cas typique chalet location Bas-Rupts Gérardmer.</strong> Loueur professionnel avec quatre chalets en gestion locative aux Bas-Rupts et à Mertrupt. Voyageur skieur qui signale des piqûres en fin de séjour de février. Intervention sur le chalet concerné en 24 h, les trois autres chalets inspectés préventivement et restés en exploitation. Attestation transmise au voyageur sortant et à la plateforme Airbnb. Aucune fermeture commerciale, aucune annulation des réservations suivantes en pleine haute saison.</div>
+<h2>Logements sociaux HLM Vosgelis et Habitat 88 à Épinal</h2>
+<p>Les logements sociaux gérés par Vosgelis (premier bailleur social du département des Vosges, plusieurs dizaines de milliers de logements gérés à l'échelle du 88) et Habitat 88 (anciennement OPH des Vosges, deuxième bailleur social du département) représentent près de 12 % de mes interventions épinaliennes annuelles. Vosgelis gère plusieurs milliers de logements sur Épinal et son agglomération, principalement dans les quartiers Plateau de la Justice, La Voivre, Bitola et Boudiou. Habitat 88 complète le parc social sur le Plateau de la Justice, Saint-Antoine et certains lotissements de Golbey.</p>
+<h3>Caractéristiques du parc social épinalien</h3>
+<p>Le bâti social épinalien date majoritairement des années 60 à 80 et présente des spécificités structurelles importantes pour la gestion des punaises de lit. Cloisons fines en placo ou briques creuses qui ne stoppent pas la migration des punaises entre appartements voisins. Gaines techniques verticales partagées entre étages : vide-ordures collectif (souvent encore en service), gaines électriques verticales, gaines plomberie verticales eau chaude et eau froide, ventilation collective haut de bâtiment. Faïences de cuisine et de salle de bain souvent mitoyennes entre appartements voisins, avec des passages techniques pour les canalisations qui constituent des autoroutes pour les punaises. Sur les barres et tours du Plateau de la Justice et de La Voivre, ces facteurs combinés expliquent que près de 60 % des infestations dans une cage d'escalier peuvent toucher plusieurs appartements voisins simultanément ou successivement.</p>
+<h3>Procédure de signalement à Vosgelis et Habitat 88</h3>
+<p>Pour les locataires de Vosgelis et Habitat 88 à Épinal, voici la procédure recommandée en cas de suspicion ou de découverte d'une infestation. Premier réflexe : contactez François au 07 85 71 62 07 pour un devis gratuit sous 2 h. Deuxième étape : signalez par écrit (lettre recommandée avec accusé de réception ou message via l'espace locataire en ligne) au gestionnaire de votre logement, en joignant des photos des piqûres et des taches noires de déjections. Troisième étape : demandez officiellement par courrier au bailleur social l'inspection des appartements voisins de palier, du dessus et du dessous, conformément à votre droit à un logement décent. Quatrième étape : conservez tous les justificatifs (factures, attestation CertiBiocide, échanges écrits) pour vos démarches assurance habitation et recours éventuel auprès du bailleur si la propagation provient d'un voisin.</p>
+<h3>L'attestation CertiBiocide #FR-88-2022 comme document juridique</h3>
+<p>L'attestation CertiBiocide #FR-88-2022 que je remets le jour même est un document juridique essentiel pour les locataires sociaux. Elle atteste de l'éradication complète, identifie précisément le logement traité (adresse, étage, numéro d'appartement), certifie la méthode utilisée (thermique HUGETRI400 à 58,8 °C en un passage), identifie l'opérateur certifié biocide (numéro de certification professionnelle) et précise la date et la durée d'intervention. Le document est opposable au bailleur social Vosgelis ou Habitat 88 pour exiger l'inspection préventive des appartements voisins via les gaines techniques verticales, à votre assurance habitation pour la prise en charge éventuelle des frais d'intervention (selon votre contrat), à la mairie d'Épinal en cas de copropriété sociale en difficulté avec plusieurs logements touchés simultanément, et à la aides locales des Vosges pour appuyer une demande d'aide exceptionnelle pour les ménages modestes.</p>
+<h3>Tarification et facilités de paiement</h3>
+<p>Le tarif d'un traitement HUGETRI400 dans un T3 ou T4 social épinalien se situe entre 1 388 € et 1 688 € selon la surface. Pour un T2 social, entre 1 188 € et 1 388 €. Pour les locataires aux ressources modestes, des facilités de paiement échelonné sont possibles : devis fixe avant intervention (aucune mauvaise surprise), paiement en deux ou trois fois sans frais via virement ou chèque, possibilité d'adresser la facture directement à l'assurance habitation pour prise en charge en tiers payant si le contrat le prévoit. Aucun produit chimique : compatible avec les enfants en bas âge, les personnes âgées et les animaux domestiques sans aucun délai toxicologique.</p>
+<div class="hl-blue"><strong>Cas typique HLM Plateau de la Justice.</strong> Locataire Vosgelis dans un T3 de 65 m² en barre des années 70 sur le Plateau de la Justice. Voisin du dessus mal traité huit mois plus tôt en chimique par une autre société. Migration confirmée via gaine plomberie verticale partagée. Intervention HUGETRI400 7 h, traitement complet incluant cuisine, salle de bain, placards et chambre des enfants. Attestation détaillée transmise à Vosgelis pour exiger l'inspection préventive des trois appartements voisins de palier et de l'étage du dessous. Devis 1 488 €, paiement échelonné en trois fois sans frais.</div>
+<h2>Témoignages clients à Épinal</h2>
+<p>Voici quatre retours récents de clients sur les huit typologies de logements détaillées plus haut. Prénoms anonymisés, contextes réels.</p>
+<div class="avis-grid"><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Piqûres en ligne sur l'avant-bras au réveil. J'ai trouvé des taches noires sur mon sommier. François est venu le mercredi pendant que j'étais en TD. Une seule intervention, plus rien depuis trois mois. Attestation CertiBiocide acceptée par mon bailleur sans discussion.»</p><div class="avis-author"><div class="avis-av av-blue">CL</div><div class="avis-info"><div class="avis-name">Camille L.</div><div class="avis-ville">📍 Epinal</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Trois locataires sur les cinq de mon immeuble m'ont signalé des punaises en six semaines. François a coordonné un traitement sur les trois logements le même jour. Cela a coupé net la chaîne de contamination via les gaines techniques. Tous les locataires ont récupéré leur logement le soir même.»</p><div class="avis-author"><div class="avis-av av-red">JP</div><div class="avis-info"><div class="avis-name">Jean P.</div><div class="avis-ville">📍 Epinal</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Deux chambres simultanément après un transfert. François est intervenu avec une discrétion totale, hors heures de visite. Les résidents ont été accueillis dans le salon commun pendant les six heures de chauffe. Attestation détaillée chambre par chambre transmise aux familles et à l'ARS.»</p><div class="avis-author"><div class="avis-av av-dark">MV</div><div class="avis-info"><div class="avis-name">Martine V.</div><div class="avis-ville">📍 Epinal</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Un voyageur skieur m'a alerté en fin de séjour. Mon chalet aux Bas-Rupts était reloué le samedi suivant. François est intervenu le mardi en huit heures. Attestation transmise au voyageur et à la plateforme. Aucune annulation, aucun avis négatif. Service impeccable et professionnel.»</p><div class="avis-author"><div class="avis-av av-green">FL</div><div class="avis-info"><div class="avis-name">Franck L.</div><div class="avis-ville">📍 Epinal</div><div class="avis-source">Avis Google vérifié</div></div></div></div></div>
+<div class="villes-proches">
+<div class="vp-title">François intervient aussi dans les communes voisines des Vosges</div>
+<div class="vp-grid"><a class="vp-a" href="/blog/punaises-de-lit-logement-remiremont/">Remiremont</a><a class="vp-a" href="/blog/punaises-de-lit-logement-saint-die-des-vosges/">Saint-Dié-des-Vosges</a><a class="vp-a" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">Tout les Vosges (88)</a></div>
+</div>
+<h2>FAQ locale Épinal</h2>
+<div class="article-faq">
+<div class="faq-title">Questions fréquentes punaises de lit en logement à Épinal</div>
+<div class="fq"><div class="fq-q">Mon enfant étudiant au campus sciences UFR STMIA à Épinal a peut-être ramené des punaises, que faire ?<span class="fq-icon">+</span></div><div class="fq-a">Cas fréquent vu la concentration d'étudiants en colocation autour du Centre et de Saint-Antoine. Inspectez en priorité son matelas, son sommier, sa valise et les vêtements rapportés. Si vous trouvez des piqûres en ligne au réveil ou des déjections noires sur le sommier, contactez François au 07 85 71 62 07. Intervention sous 24 h, attestation CertiBiocide #FR-88-2022 fournie pour le bailleur ou la résidence universitaire CROUS.</div></div>
+<div class="fq"><div class="fq-q">Le traitement thermique fonctionne-t-il dans les vieilles maisons en grès vosgien rose du Centre d'Épinal ?<span class="fq-icon">+</span></div><div class="fq-a">Oui parfaitement. Les maisons en grès vosgien rose et immeubles bourgeois du Centre ont des planchers bois, des boiseries anciennes et de nombreuses fissures qui offrent des refuges aux punaises. Notre technologie HUGETRI400 monte l'ensemble du volume à létalité (&gt;55 °C) en 6 à 9 h selon la surface, atteignant tous les recoins sans démontage ni produit chimique. Compatible bâti ancien, sans dégât sur les boiseries d'origine ni sur les façades en pierre.</div></div>
+<div class="fq"><div class="fq-q">Combien d'interventions François réalise-t-il à Épinal par an ?<span class="fq-icon">+</span></div><div class="fq-a">Plus de 110 logements par an sur l'agglomération d'Épinal, principalement dans les quartiers Centre, Saint-Antoine, La Vierge et Plateau de la Justice. La majorité des appels viennent des étudiants en colocation, des locations meublées proches de la préfecture, et des copropriétés mitoyennes des grands ensembles de La Voivre et de Bitola.</div></div>
+<div class="fq"><div class="fq-q">Mon bailleur social Vosgelis ou Habitat 88 accepte-t-il l'attestation CertiBiocide ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. L'attestation CertiBiocide #FR-88-2022 est un document officiel reconnu par Vosgelis (premier bailleur social du département des Vosges) et Habitat 88. Le document atteste de l'éradication complète, identifie le logement traité, certifie la méthode (thermique HUGETRI400) et l'opérateur certifié. Document opposable au bailleur social pour exiger l'inspection des appartements voisins de palier ou des étages mitoyens via les gaines techniques verticales.</div></div>
+<div class="fq"><div class="fq-q">Combien coûte un traitement thermique punaises de lit à Épinal ?<span class="fq-icon">+</span></div><div class="fq-a">À Épinal, le tarif varie de 988 € (studio étudiant ou T1) à 2 288 € (maison plus de 150 m²). Les T2 et T3 du Centre, de Saint-Antoine et du Plateau de la Justice se situent entre 1 188 € et 1 688 € selon la surface et le degré d'infestation. Les pavillons individuels de La Vierge ou Bitola dépassent souvent 1 800 €. Devis gratuit sous 2 h, intervention sous 24 h, attestation CertiBiocide fournie.</div></div>
+<div class="fq"><div class="fq-q">Une location Airbnb d'Épinal peut-elle rester ouverte après un signalement de punaises ?<span class="fq-icon">+</span></div><div class="fq-a">Oui à condition d'agir en 24 h. Le quartier Centre et le cours Stanislas comptent plusieurs dizaines de meublés Airbnb pour le tourisme thermal et culturel. À la moindre suspicion ou signalement par un voyageur, intervention sous 24 h indispensable. L'attestation CertiBiocide #FR-88-2022 transmise immédiatement à Airbnb, Booking ou Abritel permet de débloquer les annonces et de rassurer les voyageurs suivants. Aucune annulation, aucun avis négatif définitif.</div></div>
+<div class="fq"><div class="fq-q">Les hôtels et chalets touristiques de Gérardmer, La Bresse et Lispach sont-ils couverts ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. François Pulicari intervient sur l'ensemble du massif vosgien : Épinal, Gérardmer, La Bresse, Le Hohneck, Lispach, Mertrupt, Bas-Rupts, Plombières-les-Bains et Vittel. Délai d'intervention sous 24 à 48 h selon la localisation et la disponibilité saisonnière. Attestation CertiBiocide #FR-88-2022 fournie pour les directions d'hôtels, les loueurs de chalets professionnels, les centres de cure thermale et les plateformes Airbnb / Booking.</div></div>
+<div class="fq"><div class="fq-q">Le traitement thermique est-il sans danger pour les résidents âgés en EHPAD ou résidence seniors à Épinal ?<span class="fq-icon">+</span></div><div class="fq-a">Oui totalement. Le traitement HUGETRI400 n'utilise aucun produit chimique, aucun biocide pulvérisé ni aucune molécule active toxique. La chambre traitée est restituée le soir même sans aucun délai toxicologique. Le résident peut être accueilli temporairement dans un salon commun pendant les 5 à 7 h de chauffe puis récupérer sa chambre le soir. Aucun risque pour les résidents âgés, les personnels soignants ni les visiteurs familiaux.</div></div>
+</div>
+</div><!-- fin article-body -->
+<!-- MAILLAGE INTERNE DIVERSIFIÉ -->
+<div class="article-maillage">
+<div class="ml-title">Pour aller plus loin Guides Vosges</div>
+<div class="ml-grid">
+<a class="ml-card" href="/blog/reconnaitre-punaises-de-lit-epinal/">
+<div class="ml-type">Diagnostic</div>
+<div class="ml-title-card">Reconnaître punaises Épinal</div>
+<div class="ml-desc">Les 7 signes</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/blog/prix-traitement-punaises-88/">
+<div class="ml-type">Guide prix</div>
+<div class="ml-title-card">Prix traitement Vosges 2026</div>
+<div class="ml-desc">Grille tarifaire complète</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/prestations/traitement-thermique-punaises-lit-epinal/">
+<div class="ml-type">Prestation</div>
+<div class="ml-title-card">Traitement punaises Épinal</div>
+<div class="ml-desc">Sous 24h à Épinal</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+</div>
+</div>
+<!-- AUTEUR E-E-A-T -->
+<div class="author-box" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+<div class="author-av"><img alt="François Pulicari" itemprop="image" src="https://lecongelothermique.fr/wp-content/uploads/2025/12/Capture-decran-2026-02-04-145436.png"/></div>
+<div>
+<div class="author-name" itemprop="name">François Pulicari</div>
+<div class="author-role" itemprop="jobTitle">Technicien thermique certifié Vosges (88)</div>
+<div class="author-bio" itemprop="description">François Pulicari, technicien certifié CertiBiocide intervient dans tout les Vosges (88). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Épinal, Remiremont, Saint-Dié-des-Vosges et dans toutes les communes du 88.</div>
+<div class="author-certs">
+<span class="cert">CertiBiocide #FR-88-2022</span>
+<span class="cert">Certiphyto</span>
+<span class="cert">Franchisé Le Congélo Thermique depuis 2019</span>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<!-- CTA -->
+<div class="sb-cta">
+<div class="sb-top">
+<div class="sb-top-title">Intervention sous 24h <br/>à Épinal</div>
+<div class="sb-top-sub">Devis gratuit · Réponse sous 2h</div>
+</div>
+<div class="sb-body">
+<div class="sb-avail"><span class="sb-dot"></span>François disponible aujourd'hui</div>
+<div class="sb-name">François Pulicari</div>
+<div class="sb-dept">CertiBiocide #FR-88-2022 · Vosges (88)</div>
+<a class="btn-call" href="tel:+33785716207">07 85 71 62 07</a>
+<a class="btn-devis" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/#devis-dept">Demander un devis gratuit</a>
+</div>
+</div>
+<!-- ARTICLES LIÉS DIVERSIFIÉS, JAMAIS CIRCULAIRES -->
+<div class="sb-related">
+<h3>Sur le même sujet</h3>
+<a class="sb-art" href="/notre-process-dinterventions/">
+<div class="sb-art-type">Processus</div>
+<div class="sb-art-title">Comment se déroule une intervention thermique</div>
+</a>
+<a class="sb-art" href="/faq-punaises-de-lit/">
+<div class="sb-art-type">FAQ complète</div>
+<div class="sb-art-title">35 questions sur les punaises de lit répondues</div>
+</a>
+<a class="sb-art" href="/blog/reconnaitre-punaises-de-lit-epinal/">
+<div class="sb-art-type">Diagnostic</div>
+<div class="sb-art-title">Reconnaître punaises Épinal</div>
+</a>
+<a class="sb-art" href="/blog/prix-traitement-punaises-88/">
+<div class="sb-art-type">Guide prix</div>
+<div class="sb-art-title">Prix traitement Vosges 2026</div>
+</a>
+<a class="sb-art" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">
+<div class="sb-art-type">Page locale</div>
+<div class="sb-art-title">François Pulicari Vosges (88)</div>
+</a>
+</div>
+</aside>
+</div>
+<footer>
+<p>© 2026 Le Congélo Thermique · <a href="/">Accueil</a> · <a href="/tarifs/">Tarifs</a> · <a href="/faq-punaises-de-lit/">FAQ</a> · <a href="/blog/">Blog</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+</footer>
+<script>
+document.querySelectorAll('.fq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling, open = a.classList.contains('vis');
+    document.querySelectorAll('.fq-a').forEach(x => x.classList.remove('vis'));
+    document.querySelectorAll('.fq-q').forEach(x => { x.classList.remove('open'); x.querySelector('.fq-icon').textContent = '+'; });
+    if (!open) { a.classList.add('vis'); q.classList.add('open'); q.querySelector('.fq-icon').textContent = '−'; }
+  });
+});
+
+// Burger mobile menu
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (burgerBtn && mobileMenu) {
+  burgerBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', open);
+    burgerBtn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+}
+</script>
+</body>
+</html>

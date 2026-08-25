@@ -1,0 +1,859 @@
+<style>
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:40px 0;padding:30px;background:#faf9f7;border-radius:16px}
+.avis-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;list-style:none;border:none}
+.avis-card .avis-stars{color:#f59e0b;font-size:20px;letter-spacing:4px;line-height:1}
+.avis-card .avis-text{font-size:15px;color:#4a4642;line-height:1.7;font-style:italic;margin:0;font-family:inherit}
+.avis-author{display:flex;align-items:center;gap:16px}
+.avis-av{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;font-family:'Oswald',sans-serif}
+.avis-av.av-blue{background:#1A5CA8}.avis-av.av-red{background:#D42B2B}.avis-av.av-dark{background:#0c1829}.avis-av.av-green{background:#16a34a}
+.avis-info{display:flex;flex-direction:column;gap:2px}
+.avis-name{font-weight:700;font-size:16px;color:#1a1816;line-height:1.3}
+.avis-ville{font-size:14px;color:#4a4642;display:flex;align-items:center;gap:4px}
+.avis-source{font-size:12px;color:#9e9b96;margin-top:2px}
+@media(max-width:600px){.avis-grid{grid-template-columns:1fr;padding:20px 10px}.avis-card{padding:24px}}
+</style><!DOCTYPE html>
+
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W9LKTPVP');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T238TDELCQ"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-T238TDELCQ');</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-66x66.png" rel="icon" sizes="32x32"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="icon" sizes="192x192"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="apple-touch-icon"/>
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  TEMPLATE ARTICLE BLOG v3 Le Congélo Thermique                    ║
+║  Variables à remplacer avant publication                            ║
+║                                                                      ║
+║  ── ARTICLE ──                                                        ║
+║  Punaises de lit logement Nancy Guide 2026         < 65 caractères · obligatoire               ║
+║  Punaises de lit dans votre logement à Nancy ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Meurthe-et-Moselle (54), intervention sous 24h.          130-155 caractères · obligatoire            ║
+║  punaises-de-lit-logement-nancy               slug-de-l-article (sans slashes)            ║
+║  Punaises de lit dans un logement à Nancy que faire ?              Titre complet                                ║
+║  Punaises de lit dans un logement à <em>Nancy</em> que faire ?           Titre H1 affiché                            ║
+║  Nancy, préfecture de Meurthe-et-Moselle et pôle universitaire de 104 000 habitants, concentre une population très mobile 60 000 étudiants, touristes, professionnels en déplacement. Les résidences étudiantes de l'hypercentre et les Airbnb du centre nancéien sont les principaux foyers d'infestation. Voici les questions que posent locataires et propriétaires nancéiens.              2-3 phrases d'accroche                      ║
+║  À Nancy, les punaises de lit infestent aussi bien les appartements haussmanniens de l'hypercentre que les résidences étudiantes de Vandœuvre et les copropriétés de Haussonville. En cas d'infestation dans un logement locatif : le bailleur est responsable si antérieure. Dans les grandes copropriétés nancéiennes, un traitement collectif coordonné est souvent plus efficace. Notre technicien intervient sous 24h à Nancy.        Réponse directe 3-4 phrases                 ║
+║  2026-04-19           2026-04-03                                   ║
+║  19 avril 2026            3 avril 2026                                ║
+║  7      8                                            ║
+║                                                                      ║
+║  ── FRANCHISÉ (JAMAIS vide jamais "Konrad Kumolka") ──               ║
+║  Konrad             François                                     ║
+║  Kumolka                Pulicari                                     ║
+║  KK          FP                                           ║
+║  06 52 90 46 12                06 52 90 46 12                              ║
+║  +33652904612            +33785716207                                 ║
+║  Konrad Kumolka, technicien certifié CertiBiocide intervient dans tout le département de Meurthe-et-Moselle (54). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Nancy, Lunéville, Toul et dans toutes les communes du 54.                Bio 2-3 phrases                              ║
+║  2022             2019                                         ║
+║  CertiBiocide #FR-54-2022         CertiBiocide #FR-XX-XXXX                    ║
+║                                                                      ║
+║  ── GÉO (spécifique à chaque article) ──                             ║
+║  Nancy              Nanterre                                     ║
+║  Meurthe-et-Moselle           Meurthe-et-Moselle                               ║
+║  54           54                                           ║
+║  Grand Est             Île-de-France                                ║
+║  /prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/           /franchise/hauts-de-seine-54/               ║
+║  48.6921                48.8924                                      ║
+║  6.1844                2.2070                                       ║
+║                                                                      ║
+║  ── CONTENU LOCAL (OBLIGATOIRE unique par ville) ──                ║
+║  Hypercentre, Haussonville, Vandœuvre, Essey-lès-Nancy, Saint-Max, Jarville, Laxou          Préfecture, Vieux-Nanterre, Université      ║
+║  appartements haussmanniens de l'hypercentre Art Nouveau, résidences étudiantes et copropriétés des années 70-90     immeubles collectifs années 70-80           ║
+║  Nancy, 104 000 habitants en Meurthe-et-Moselle, Nancy est une commune française, préfecture de Meurthe-et-Moselle et de la région Grand Est, est caractérisée par un parc immobilier composé principalement de appartements haussmanniens de l'hypercentre Art Nouveau, résidences étudiantes et copropriétés des années 70-90. La très forte densité et les murs mitoyens favorisent une propagation rapide entre appartements. Les principaux vecteurs d'introduction des punaises de lit à Nancy sont la gare point de transit de voyageurs, l'université et ses résidences étudiantes et les hôtels et locations courtes durées. Notre technicien certifié CertiBiocide intervient régulièrement sur des infestations découvertes tardivement agir dès les premiers signes réduit significativement le risque de propagation.     paragraphe 100-150 mots vraiment local       ║
+║  145+   340+                                         ║
+║  4,9/5               4,9/5                                        ║
+║                                                                      ║
+║  ── PHOTO (1 seule placeholder) ──                                   ║
+║  /wp-content/uploads/2026/04/punaises-de-lit-logement-nancy.jpg          /wp-content/uploads/YYYY/MM/nom.jpg         ║
+║  Traitement punaises de lit logement à Nancy Le Congélo Thermique          Description précise de la photo             ║
+║  Intervention dans un logement à Nancy technicien CertiBiocide 54      Légende sous la photo                       ║
+║                                                                      ║
+║  ── VILLES PROCHES (maillage département) ──                         ║
+║  Lunéville /blog/punaises-de-lit-logement-luneville/  Toul /blog/punaises-de-lit-logement-toul/  Meurthe-et-Moselle /prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/            ║
+║                                                                      ║
+║  ── FAQ (géo-ciblées) ──                                             ║
+║  Quelles sont les obligations du bailleur face aux punaises de lit à Nancy ? À Nancy, le bailleur doit fournir un logement décent exempt de nuisibles. En cas d'infestation dans un logement locatif, le propriétaire prend en charge si l'infestation est antérieure à l'entrée du locataire. Dans les grandes copropriétés de Haussonville ou de Vandœuvre, le syndic peut coordonnér un traitement collectif. Contactez notre technicien pour un rapport d'intervention officiel avec attestation CertiBiocide.                                             ║
+║  Les résidences universitaires CROUS à Nancy sont-elles exposées ? Oui. Les résidences CROUS et privées de Nancy Université de Lorraine, ICN, Sciences Po présentent les facteurs de risque classiques des logements étudiants : forte rotation, mobilité internationale, achats d'occasion. Une inspection en début d'année universitaire est recommandée. Notre technicien intervient sous 24h.                                             ║
+║  Comment signaler une infestation dans un logement social à Nancy ? Dans un logement social à Nancy (Meurthe-et-Moselle Habitat), signalez l'infestation par écrit au bailleur avec accusé de réception. Le bailleur a l'obligation légale d'intervenir. Un rapport d'intervention CertiBiocide accélère la prise en charge. Notre technicien fournit ce document le jour même.                                             ║
+║                                                                      ║
+║  ── MAILLAGE INTERNE (3 articles diversifiés) ──                     ║
+║  Diagnostic Reconnaître punaises Nancy /blog/reconnaitre-punaises-de-lit-nancy/ Les 7 signes                     ║
+║  Guide prix Prix traitement Meurthe-et-Moselle 2026 /blog/prix-traitement-punaises-54/ Tarifs et fourchettes 2026                     ║
+║  Prestation Traitement punaises Nancy /prestations/traitement-thermique-punaises-de-lit-nancy/ Sous 24h à Nancy                     ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<title>Punaises de lit logement Nancy Guide 2026 | Le Congélo Thermique</title>
+<meta content="Traitement thermique punaises de lit à Nancy (54). Konrad Kumolka, technicien CertiBiocide, intervention sous 24h. Spécialiste Nancy et environs Meurthe-et-Moselle. Devis gratuit sous 2h." name="description"/>
+<link href="https://lecongelothermique.fr/blog/punaises-de-lit-logement-nancy/" rel="canonical"/>
+<meta content="Konrad Kumolka Le Congélo Thermique Meurthe-et-Moselle" name="author"/>
+<meta content="FR-54" name="geo.region"/>
+<meta content="Nancy, Meurthe-et-Moselle, France" name="geo.placename"/>
+<meta content="48.6921, 6.1844" name="ICBM"/>
+<meta content="article" property="og:type"/>
+<meta content="Punaises de lit logement Nancy Guide 2026" property="og:title"/>
+<meta content="Traitement thermique punaises de lit à Nancy (54). Konrad Kumolka, technicien CertiBiocide, intervention sous 24h. Spécialiste Nancy et environs Meurthe-et-Moselle. Devis gratuit sous 2h." property="og:description"/>
+<meta content="https://lecongelothermique.fr/blog/punaises-de-lit-logement-nancy/" property="og:url"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-nancy.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Traitement punaises de lit logement à Nancy Le Congélo Thermique" property="og:image:alt"/>
+<meta content="Le Congélo Thermique" property="og:site_name"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="2026-04-19T08:00:00+01:00" property="article:published_time"/>
+<meta content="2026-04-19T08:00:00+01:00" property="article:modified_time"/>
+<meta content="Konrad Kumolka" property="article:author"/>
+<meta content="Traitement punaises de lit" property="article:section"/>
+<meta content="punaises de lit Nancy, traitement thermique Meurthe-et-Moselle, punaises de lit 54" property="article:tag"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Punaises de lit logement Nancy Guide 2026" name="twitter:title"/>
+<meta content="Traitement thermique punaises de lit à Nancy (54). Konrad Kumolka, technicien CertiBiocide, intervention sous 24h. Spécialiste Nancy et environs Meurthe-et-Moselle. Devis gratuit sous 2h." name="twitter:description"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-nancy.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-nancy/#article",
+      "headline": "Punaises de lit dans un logement à Nancy que faire ?",
+      "description": "Traitement thermique punaises de lit à Nancy (54). Konrad Kumolka, technicien CertiBiocide, intervention sous 24h. Spécialiste Nancy et environs Meurthe-et-Moselle. Devis gratuit sous 2h.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-nancy.jpg",
+        "width": 1200, "height": 630,
+        "caption": "Intervention dans un logement à Nancy technicien CertiBiocide 54"
+      },
+      "datePublished": "2026-04-19T08:00:00+01:00",
+      "dateModified": "2026-04-19T08:00:00+01:00",
+      "author": {
+        "@type": "Person",
+        "name": "Konrad Kumolka",
+        "jobTitle": "Technicien thermique certifié CertiBiocide",
+        "description": "Traitement thermique punaises de lit à Nancy (54). Konrad Kumolka, technicien CertiBiocide, intervention sous 24h. Spécialiste Nancy et environs Meurthe-et-Moselle. Devis gratuit sous 2h.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CertiBiocide #FR-54-2022"
+        },
+        "worksFor": { "@type": "Organization", "@id": "https://lecongelothermique.fr/#organization" }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://lecongelothermique.fr/#organization",
+        "name": "Le Congélo Thermique",
+        "logo": { "@type": "ImageObject", "url": "https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-nancy/" },
+      "articleSection": "Traitement thermique punaises de lit",
+      "keywords": "punaises de lit Nancy, traitement thermique Nancy, punaises de lit Meurthe-et-Moselle, désinsectisation 54",
+      "about": {
+        "@type": "PestControlService",
+        "name": "Traitement thermique punaises de lit Nancy",
+        "areaServed": [
+          { "@type": "City", "name": "Nancy" },
+          { "@type": "AdministrativeArea", "name": "Meurthe-et-Moselle (54)" }
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".article-intro", ".llm-answer", "h2", "h3", ".fq-a"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lecongelothermique.fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lecongelothermique.fr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Meurthe-et-Moselle (54)", "item": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/" },
+        { "@type": "ListItem", "position": 4, "name": "Punaises de lit dans un logement à Nancy que faire ?", "item": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-nancy/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Mon enfant etudiant a Nancy vit en colocation dans le Centre, est-il particulierement a risque de punaises de lit ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, statistiquement. La colocation etudiante au Centre nanceien cumule plusieurs facteurs de risque : 4 chambres avec autant de matelas, voyages frequents des colocataires, invites occasionnels qui dorment sur le canape, mobilier d'occasion, rotation locative annuelle. Inspectez en priorite son matelas, son sommier et sa valise. En cas de piqures en ligne au reveil ou de taches noires sur le sommier, contactez Konrad au 06 52 90 46 12. Intervention sous 24 h, attestation CertiBiocide #FR-54-2022 fournie pour la residence ou le bailleur prive." } },
+        { "@type": "Question", "name": "Les copropriétés du Plateau de Haye et de Haussonville sont-elles plus a risque que les autres ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Les copropriétés des annees 60 a 80 du Plateau de Haye et de Haussonville ont des cloisons fines et des conduits techniques verticaux partages : gaines electriques, gaines plomberie, vide-ordures encore en service dans certains immeubles, ventilation collective. Une infestation peut migrer vers les appartements voisins en quelques semaines via ces points faibles. Notre traitement HUGETRI400 traite votre logement en un passage de 6 a 8 heures, mais nous recommandons systematiquement d'alerter le syndic pour faire inspecter les appartements mitoyens." } },
+        { "@type": "Question", "name": "Le traitement thermique fonctionne-t-il dans les vieux immeubles bourgeois Art Nouveau du centre nanceien ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui parfaitement. Les immeubles bourgeois et appartements Art Nouveau de la fin du XIXe et du debut du XXe siecle ont des hauts plafonds, des parquets a lattes larges, des plinthes hautes et des cheminees d'origine qui offrent de nombreux refuges aux punaises. La technologie HUGETRI400 monte l'integralite du volume a letalite (>55 °C) en 7 a 10 heures pour un T4 a T5, atteignant tous les recoins sans demontage et sans aucun produit chimique. Compatible patrimoine ancien, sans degat sur les boiseries, parquets ou moulures platrees." } },
+        { "@type": "Question", "name": "Combien coute un traitement thermique punaises a Nancy selon le type de logement ?", "acceptedAnswer": { "@type": "Answer", "text": "A Nancy, le tarif varie selon le type et la surface. Studio etudiant ou Airbnb 988 €. T2 copropriete classique 1 188 € a 1 388 €. T3 copropriete 1 388 € a 1 588 €. T4 colocation 1 488 € a 1 688 €. Pavillon 110 m² 1 688 € a 1 988 €. Pavillon plus de 150 m² avec combles 2 088 € a 2 488 €. Chambre hoteliere 488 € a 688 €. Devis gratuit sous 2 h, intervention 24 h, attestation CertiBiocide #FR-54-2022 fournie systematiquement." } },
+        { "@type": "Question", "name": "Mon bailleur social Meurthe-et-Moselle Habitat ou Batigere accepte-t-il l'attestation CertiBiocide ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. L'attestation CertiBiocide #FR-54-2022 est un document officiel reconnu par l'ensemble des bailleurs sociaux operant a Nancy : Meurthe-et-Moselle Habitat, Batigere Nord-Est, OPH de Nancy. Elle atteste de l'eradication complete, identifie le logement traite, certifie la methode utilisee (thermique HUGETRI400) et l'operateur certifie. Document utile pour vos demarches de prise en charge, vos recours en cas de propagation depuis un voisin, ou votre dossier d'assurance habitation." } },
+        { "@type": "Question", "name": "Konrad intervient-il sur les EHPAD et residences seniors nanceiens ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, sur protocole specifique. L'absence totale de produit chimique du traitement HUGETRI400 est essentielle pour des residents fragiles, parfois sous oxygene, sous traitement medicamenteux thermosensible ou allergiques. Avant chaque intervention en EHPAD ou residence senior nanceien, je coordonne avec la direction et l'equipe soignante. Le resident est temporairement transfere dans un espace commun. Intervention de 4 a 5 heures par chambre, attestation officielle remise a la direction." } },
+        { "@type": "Question", "name": "Je gere un Airbnb au Centre nancy, comment proteger mes reservations ?", "acceptedAnswer": { "@type": "Answer", "text": "Reactivite maximale et documentation officielle. Si un voyageur signale des piqures, intervention sous 24 h (parfois le jour meme), traitement HUGETRI400 complet en 4 a 5 heures pour un studio, attestation CertiBiocide #FR-54-2022 transmise immediatement a la plateforme (Airbnb, Booking, Abritel). Ce protocole permet generalement de maintenir l'annonce ouverte sans suspension. Plusieurs hotes Airbnb du Centre nanceien ont mis en place un traitement preventif annuel pour leurs biens les plus loues." } },
+        { "@type": "Question", "name": "Une copropriete nanceienne peut-elle decider d'un traitement collectif impose en AG ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui, en assemblee generale. Quand plusieurs logements sont touches simultanement dans une copropriete nanceienne (cas frequent au Plateau de Haye, Haussonville ou dans les immeubles bourgeois du Centre), le syndic peut convoquer une AG extraordinaire pour decider d'un traitement coordonne. C'est souvent la solution la plus efficace pour stopper la propagation via les gaines techniques verticales partagees. Mon attestation CertiBiocide multi-lots facilite la facturation et le suivi qualite, et le cout peut etre mutualise entre coproprietaires sur decision d'AG." } }
+      
+      ]
+    },
+    {
+      "@type": "PestControlService",
+      "@id": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/#service",
+      "name": "Le Congélo Thermique Meurthe-et-Moselle",
+      "provider": { "@type": "Person", "name": "Konrad Kumolka", "telephone": "+33652904612" },
+      "areaServed": [
+        { "@type": "City", "name": "Nancy" },
+        { "@type": "City", "name": "Lunéville" },
+        { "@type": "City", "name": "Toul" }
+      ],
+      "priceRange": "988€-2288€",
+      "telephone": "+33652904612",
+      "url": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D42B2B;--red-d:#b82222;--red-l:#fff5f5;
+  --blue:#1A5CA8;--blue-l:#e8f0fb;--blue-d:#134a8a;
+  --navy:#0c1829;--navy2:#132238;
+  --white:#fff;--off:#f7f6f3;--border:#e8e6e0;
+  --text:#1a1816;--muted:#6e6b66;--subtle:#9e9b96;
+  --green:#16a34a;--green-l:#f0fdf4;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100vw !important;overflow-x:hidden !important}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);font-size:17px;line-height:1.75;overflow-x:hidden;margin:0;width:100%;max-width:100vw;overflow-wrap:break-word;word-wrap:break-word}
+.site,.site-content,.entry-content,#content,#primary,#main,.ast-container,.elementor,.e-con,
+.post-template-default,.page-template-default,.page-template-full-page,
+article.post,article.page,.hentry,.type-page,.type-post,
+.ast-article-single,.ast-separate-container,.ast-single-post,main{
+  max-width:100% !important;overflow-x:hidden !important;
+  padding-left:0 !important;padding-right:0 !important;
+  margin-left:0 !important;margin-right:0 !important;
+  width:100% !important;box-sizing:border-box !important
+}
+
+/* NAV style home */
+.nav{position:sticky;top:0;z-index:500;background:var(--white);border-bottom:2px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.07);width:100%;box-sizing:border-box}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none;margin:0 auto;padding:0 60px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo img{height:52px;width:auto}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--red)}
+.nav-links a.active{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-email{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;border-right:1px solid var(--border);padding-right:14px}
+.nav-email:hover{color:var(--blue)}
+.nav-tel{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-tel::before{content:"📞"}
+.btn-devis-nav{background:var(--blue);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none}
+.btn-franchise{background:var(--red);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.3px}
+.btn-franchise:hover{background:var(--red-d,#b91c1c)}
+@media(max-width:980px){.nav-email,.btn-franchise{display:none !important}}
+@media(max-width:760px){.nav-links{display:none !important}.nav-tel,.btn-devis-nav{display:none !important}.nav .burger{display:flex !important}}
+
+/* BURGER + MOBILE MENU */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:600}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:68px 0 0 0;background:var(--white);z-index:490;padding:24px;flex-direction:column;gap:4px;overflow-y:auto;border-top:2px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;padding:14px 16px;border-radius:8px;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--red);background:var(--off)}
+.mobile-menu .mob-cta{margin-top:16px;background:var(--blue);color:#fff;border-radius:8px;padding:15px;text-align:center;font-size:15px;font-weight:700;border-bottom:none}
+.mobile-menu .mob-tel{color:var(--navy);font-weight:700;font-size:15px;border-bottom:none}
+
+/* BREADCRUMB */
+.bc{background:var(--off);border-bottom:1px solid var(--border);padding:10px 0}
+.bc-inner{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--subtle);max-width:none;margin:0 auto;padding:0 60px;flex-wrap:wrap}
+.bc-inner a{color:var(--subtle);text-decoration:none}.bc-inner a:hover{color:var(--red)}
+
+/* LAYOUT */
+.page-wrap{max-width:none;margin:0 auto;padding:52px 60px 80px;display:grid;grid-template-columns:1fr 340px;gap:52px;align-items:start}
+
+/* META */
+.geo-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);border:1px solid rgba(26,54,168,.2);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;font-size:13px;color:var(--subtle)}
+.am-div{width:1px;height:13px;background:var(--border)}
+.am-author{font-weight:600;color:var(--muted)}
+.am-certif{background:var(--green-l);border:1px solid #86efac;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;color:#15803d}
+
+/* H1 */
+.article-h1{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.02;text-transform:uppercase;letter-spacing:-.5px;color:var(--navy);margin-bottom:18px}
+.article-h1 em{font-style:normal;color:var(--red)}
+
+/* INTRO */
+.article-intro{font-size:18px;color:var(--muted);line-height:1.8;margin-bottom:28px;padding-bottom:28px;border-bottom:2px solid var(--border)}
+
+/* PHOTO HERO */
+.article-hero{width:100%;max-width:100%;border-radius:var(--r2);overflow:hidden;margin:0 0 32px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.article-hero figcaption{font-size:13px;color:var(--subtle);font-style:italic;padding:8px 12px;background:var(--off)}
+
+/* RÉPONSE LLM */
+.llm-answer{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:22px 26px;margin-bottom:36px;border-left:5px solid var(--red)}
+.llm-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.llm-text{font-size:16px;color:rgba(255,255,255,.9);line-height:1.8;font-weight:500}
+.llm-text strong{color:#fff}
+
+/* CORPS */
+.article-body h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;text-transform:uppercase;letter-spacing:-.3px;color:var(--navy);margin:44px 0 14px;line-height:1.1;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.article-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;color:var(--blue);margin:28px 0 10px}
+.article-body p{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:16px}
+.article-body p:last-child{margin-bottom:0}
+.article-body strong{color:var(--navy);font-weight:700}
+.article-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.article-body a:hover{color:var(--red)}
+.article-body ul,.article-body ol{margin:0 0 18px;padding-left:0;list-style:none}
+.article-body ul li,.article-body ol li{font-size:16px;color:var(--muted);line-height:1.7;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--border)}
+.article-body ul li:last-child,.article-body ol li:last-child{border-bottom:none}
+.article-body ul li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+.article-body ol{counter-reset:li}
+.article-body ol li{counter-increment:li}
+.article-body ol li::before{content:counter(li);position:absolute;left:0;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;line-height:18px;text-align:center;margin-top:3px}
+
+/* BLOCS */
+.hl-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#7f1d1d;line-height:1.7}
+.hl-blue{background:var(--blue-l);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:var(--navy);line-height:1.7}
+.hl-blue strong{color:var(--blue)}
+.hl-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#14532d;line-height:1.7}
+
+/* BLOC LOCAL obligatoire, contenu unique par ville */
+.local-block{background:linear-gradient(135deg,#f0f5ff,var(--blue-l));border:1.5px solid rgba(26,54,168,.15);border-radius:var(--r2);padding:20px 24px;margin:20px 0}
+.quartiers-list{list-style:none;padding:0;margin:0 0 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}
+.quartiers-list li{position:relative;padding:5px 0 5px 22px;color:var(--text);font-size:15px;line-height:1.5;border-bottom:1px solid var(--border)}
+.quartiers-list li::before{content:"📍";position:absolute;left:0;top:5px;font-size:14px}
+.quartiers-list li:last-child{border-bottom:none}
+.lb-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lb-text{font-size:15px;color:var(--navy);line-height:1.75;margin-bottom:14px}
+.lb-stats{display:flex;gap:24px;flex-wrap:wrap}
+.lb-stat .n{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.lb-stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* CTA département dans le texte */
+.dept-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:18px 22px;margin:28px 0;text-decoration:none;transition:opacity .15s}
+.dept-cta:hover{opacity:.9}
+.dc-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.dc-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff}
+.dc-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+.dc-btn{background:var(--red);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;font-family:'Oswald',sans-serif;text-transform:uppercase;flex-shrink:0}
+
+/* TABLEAUX */
+.tarif-table,.comp-table{width:100%;border-collapse:collapse;font-size:14px;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);margin:20px 0}
+.tarif-table thead tr,.comp-table thead tr{background:var(--navy)}
+.tarif-table thead th,.comp-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tarif-table tbody tr,.comp-table tbody tr{background:var(--white)}
+.tarif-table tbody tr:nth-child(even),.comp-table tbody tr:nth-child(even){background:var(--off)}
+.tarif-table tbody tr:hover,.comp-table tbody tr:hover{background:var(--blue-l)}
+.tarif-table tbody td,.comp-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)}
+.tarif-table tbody tr:last-child td,.comp-table tbody tr:last-child td{border-bottom:none}
+.td-price{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--red)}
+.td-b{font-weight:700;color:var(--navy)}
+.td-yes{color:var(--green);font-weight:700}
+.td-no{color:var(--red);font-weight:700}
+.td-warn{color:#d97706;font-weight:700}
+.tn{font-size:12px;color:var(--subtle);margin-top:8px;display:flex;align-items:flex-start;gap:5px;line-height:1.55}
+.tn::before{content:"ℹ";color:var(--blue);font-weight:700;flex-shrink:0}
+
+/* CITATION EXPERT */
+.expert-quote{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px 26px;margin:28px 0;position:relative}
+.expert-quote::before{content:'"';font-family:'Oswald',sans-serif;font-size:72px;color:rgba(212,43,43,.1);position:absolute;top:-8px;left:14px;line-height:1}
+.eq-text{font-size:16px;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:14px;padding-left:6px}
+.eq-author{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.eq-av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.eq-av img{width:100%;height:100%;object-fit:cover}
+.eq-role{font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+
+/* VILLES PROCHES */
+.villes-proches{background:var(--off);border-radius:var(--r2);padding:18px 22px;margin:28px 0}
+.vp-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.vp-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vp-a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,54,168,.2);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;transition:all .15s}
+.vp-a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* FAQ */
+.article-faq{margin:36px 0}
+.faq-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.fq{border-bottom:1px solid var(--border)}
+.fq-q{padding:17px 0;font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--navy);transition:color .15s}
+.fq-q:hover{color:var(--red)}
+.fq-icon{width:26px;height:26px;border-radius:50%;background:var(--off);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--red);flex-shrink:0;font-weight:700;transition:all .2s}
+.fq-q.open .fq-icon{background:var(--red);border-color:var(--red);color:#fff}
+.fq-a{display:none;padding-bottom:16px;font-size:15px;color:var(--muted);line-height:1.75}
+.fq-a.vis{display:block}
+.fq-a strong{color:var(--navy)}
+
+/* MAILLAGE */
+.article-maillage{background:var(--off);border-radius:var(--r2);padding:22px;margin:36px 0;border:1.5px solid var(--border)}
+.ml-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ml-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:14px;text-decoration:none;transition:all .15s;display:block}
+.ml-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(26,54,168,.08)}
+.ml-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.ml-title-card{font-size:13px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:4px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.ml-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.ml-arrow{font-size:12px;color:var(--blue);font-weight:700;margin-top:7px}
+
+/* AUTEUR */
+.author-box{border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;margin:36px 0 0;display:flex;align-items:flex-start;gap:14px}
+.author-av{width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.author-av img{width:100%;height:100%;object-fit:cover}
+.author-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:1px}
+.author-role{font-size:12px;color:var(--muted);margin-bottom:7px}
+.author-bio{font-size:14px;color:var(--muted);line-height:1.65}
+.author-certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cert{background:var(--green-l);border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:84px}
+
+.sb-cta{background:var(--navy);border-radius:var(--r2);overflow:hidden;margin-bottom:20px}
+.sb-top{background:linear-gradient(135deg,var(--red),var(--red-d));padding:14px 18px}
+.sb-top-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1}
+.sb-top-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+.sb-body{padding:18px}
+.sb-avail{display:flex;align-items:center;gap:7px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.25);border-radius:8px;padding:8px 11px;margin-bottom:14px;font-size:13px;font-weight:700;color:#4ade80}
+.sb-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:dp 1.5s infinite;flex-shrink:0}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.2}}
+.sb-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:1px}
+.sb-dept{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:var(--red);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:8px;transition:background .2s}
+.btn-call:hover{background:var(--red-d)}
+.btn-devis{display:flex;align-items:center;justify-content:center;padding:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12);border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn-devis:hover{background:rgba(255,255,255,.14)}
+
+.sb-tarifs{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.sb-tarifs-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.sb-row:last-of-type{border-bottom:none}
+.sb-lbl{color:var(--muted)}
+.sb-price{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--red)}
+.sb-note{font-size:11px;color:var(--subtle);margin-top:8px;line-height:1.5}
+
+.sb-related{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:18px}
+.sb-related h3{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px;letter-spacing:.5px}
+.sb-art{display:block;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity .15s}
+.sb-art:last-child{border-bottom:none}
+.sb-art:hover{opacity:.7}
+.sb-art-type{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.sb-art-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.35}
+
+/* FOOTER */
+footer{background:#060f1c;padding:32px 24px;margin-top:64px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,.35)}
+footer a{color:rgba(255,255,255,.4);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* RESPONSIVE */
+/* ══ RESPONSIVE ══ */
+img,video,iframe{max-width:100% !important;height:auto}
+@media(max-width:1200px){
+  .page-wrap{padding:52px 32px 80px !important}
+  .nav-inner,.bc-inner{padding:0 32px !important}
+}
+@media(max-width:960px){
+  .page-wrap{grid-template-columns:1fr !important;gap:36px !important;padding:40px 24px 60px !important;max-width:100% !important;overflow-x:hidden !important}
+  .sidebar{position:static !important;width:100% !important;max-width:100% !important}
+  .ml-grid{grid-template-columns:1fr 1fr}
+  .nav-inner,.bc-inner{padding:0 20px !important}
+  .comp-table{font-size:12px}
+  .comp-table th,.comp-table td{padding:8px 10px}
+}
+@media(max-width:640px){
+  .nav-links{display:none !important}
+  .nav .burger{display:flex !important}
+  .nav-tel,.btn-devis-nav,.nav-email,.btn-franchise{display:none !important}
+  .page-wrap{padding:24px 16px 40px !important}
+  .nav-inner,.bc-inner{padding:0 16px !important}
+  .nav-right{gap:6px}
+  .article-h1{font-size:24px !important}
+  .article-intro{font-size:15px}
+  .article-body p,.article-body li{font-size:15px}
+  .article-body h2{font-size:18px !important}
+  .llm-answer{padding:16px 18px}
+  .llm-text{font-size:14px}
+  .expert-quote{padding:16px 18px}
+  .eq-text{font-size:14px}
+  .ml-grid{grid-template-columns:1fr !important}
+  .author-box{flex-direction:column}
+  .dept-cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .dc-btn{width:100%;text-align:center}
+  .lb-stats{gap:14px;flex-direction:column}
+  .tarif-table,.comp-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vp-grid{gap:6px}
+  .vp-a{font-size:13px;padding:6px 10px}
+  .fq-q{font-size:15px}
+  .fq-a{font-size:14px}
+  .faq-title{font-size:18px}
+  .bc{overflow-x:hidden}
+  .sidebar .lb-stats{flex-direction:row}
+  .mobile-menu{inset:68px 0 0 0 !important}
+}
+@media(max-width:400px){
+  .page-wrap{padding:20px 12px 32px !important}
+  .nav-inner,.bc-inner{padding:0 12px !important}
+  .article-h1{font-size:20px !important}
+  .geo-badge{font-size:11px;padding:3px 10px}
+  .article-meta{font-size:12px;gap:8px}
+}
+</style>
+<style id="lct-cf7-global-fix">
+.wpcf7-form input.wpcf7-text,
+.wpcf7-form input.wpcf7-tel,
+.wpcf7-form input.wpcf7-email,
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="email"] {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+    border: 1.5px solid rgba(0,0,0,.15) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #1a1816 !important;
+    box-sizing: border-box !important;
+    transition: border-color .15s, box-shadow .15s !important;
+    margin: 0 !important;
+}
+.wpcf7-form input.wpcf7-text:focus,
+.wpcf7-form input.wpcf7-tel:focus,
+.wpcf7-form input.wpcf7-email:focus,
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="email"]:focus {
+    outline: none !important;
+    border-color: #1A5CA8 !important;
+    box-shadow: 0 0 0 3px rgba(26,92,168,.18) !important;
+}
+.wpcf7-form input.wpcf7-email::placeholder {
+    font-style: italic; opacity: .75;
+}
+</style></head>
+<body data-rsssl=1 data-burst_id="5946" data-burst_type="page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9LKTPVP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- NAV -->
+<header class="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/">
+<img alt="Le Congélo Thermique" src="https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg"/>
+</a>
+<nav class="nav-links">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a class="active" href="/blog/">Blog</a>
+</nav>
+<div class="nav-right">
+<a class="nav-email" href="mailto:contact@lecongelo.fr">contact@lecongelo.fr</a>
+<a class="nav-tel" href="tel:+33974927185">09 74 54 71 85</a>
+<a class="btn-devis-nav" href="/prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/#devis-dept">Devis gratuit</a>
+<a class="btn-franchise" href="https://franchise.touslesnuisibles.fr/" target="_blank">FRANCHISE</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="burger" id="burger-btn">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- MENU MOBILE -->
+<nav aria-label="Navigation mobile" class="mobile-menu" id="mobile-menu">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a href="/blog/">Blog</a>
+<a class="mob-tel" href="tel:+33974927185">📞 09 74 54 71 85</a>
+<a class="mob-cta" href="/prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/#devis-dept">Devis gratuit</a>
+</nav>
+<!-- BREADCRUMB -->
+<nav aria-label="Fil d'Ariane" class="bc">
+<div class="bc-inner">
+<a href="/">Accueil</a><span>›</span>
+<a href="/blog/">Blog</a><span>›</span>
+<a href="/prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/">Meurthe-et-Moselle (54)</a><span>›</span>
+<span>Punaises de lit dans un logement à Nancy que faire ?</span>
+</div>
+</nav>
+<!-- CONTENU -->
+<div class="page-wrap">
+<main>
+<article itemscope="" itemtype="https://schema.org/Article">
+<!-- GEO BADGE -->
+<div class="geo-badge">Nancy Meurthe-et-Moselle (54)</div>
+<!-- META ARTICLE -->
+<div class="article-meta">
+<time datetime="2026-04-19" itemprop="datePublished">19 avril 2026</time>
+<div class="am-div"></div>
+<span class="am-author" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          Par <span itemprop="name">Konrad Kumolka</span>
+</span>
+<div class="am-div"></div>
+<span>7 min de lecture</span>
+<div class="am-certif">CertiBiocide</div>
+</div>
+<!-- H1 -->
+<h1 class="article-h1" itemprop="headline">Punaises de lit dans un logement à <em>Nancy</em> que faire ?</h1>
+<!-- INTRO -->
+<p class="article-intro" itemprop="description">Nancy, préfecture de Meurthe-et-Moselle et pôle universitaire de 104 000 habitants, concentre une population très mobile 60 000 étudiants, touristes, professionnels en déplacement. Les résidences étudiantes de l'hypercentre et les Airbnb du centre nancéien sont les principaux foyers d'infestation. Voici les questions que posent locataires et propriétaires nancéiens.</p>
+<figure class="article-hero" itemprop="image" itemscope="" itemtype="https://schema.org/ImageObject">
+<img alt="Traitement punaises de lit logement à Nancy Le Congélo Thermique" fetchpriority="high" height="630" itemprop="url" loading="eager" src="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-nancy.jpg" title="Traitement punaises de lit logement à Nancy Le Congélo Thermique" width="1200"/>
+<meta content="1200" itemprop="width"/>
+<meta content="630" itemprop="height"/>
+<figcaption itemprop="caption">Intervention dans un logement à Nancy technicien CertiBiocide 54</figcaption>
+</figure>
+<!-- RÉPONSE DIRECTE LLM -->
+<div class="llm-answer">
+<div class="llm-label">Réponse directe</div>
+<p class="llm-text">À Nancy, les punaises de lit infestent aussi bien les appartements haussmanniens de l'hypercentre que les résidences étudiantes de Vandœuvre et les copropriétés de Haussonville. En cas d'infestation dans un logement locatif : le bailleur est responsable si antérieure. Dans les grandes copropriétés nancéiennes, un traitement collectif coordonné est souvent plus efficace. Notre technicien intervient sous 24h à Nancy.</p>
+</div>
+<!-- CORPS -->
+<div class="article-body">
+<h2>Panorama du parc immobilier a Nancy : ce que chaque type de logement implique</h2>
+<p>Je m'appelle Konrad Kumolka. Je suis franchise Le Congelo Thermique pour la Meurthe-et-Moselle depuis 2022. J'interviens chaque semaine sur Nancy et son agglomeration, et la premiere question que je pose au telephone est toujours la meme : dans quel type de logement vivez-vous ? Parce que la reponse oriente tout : la duree d'intervention, le calibrage de la chauffe HUGETRI400, la coordination avec un syndic ou un bailleur, et la strategie pour eviter une recontamination depuis un voisin.</p>
+<p>Nancy concentre 104 885 habitants permanents et un parc immobilier d'une rare diversite typologique. Sur la metropole, je distingue six grandes familles de logements, chacune avec ses points forts et ses faiblesses face a une infestation de punaises de lit.</p>
+<p><strong>Premiere famille, les immeubles bourgeois et appartements Art Nouveau du centre.</strong> Ils datent de la fin du XIXe et du debut du XXe siecle. Hauts plafonds, parquets a lattes larges, plinthes hautes, moulures platrees, cheminees d'origine, doubles cloisons en platre sur lattis. C'est un patrimoine magnifique mais qui multiplie les refuges accessibles aux punaises. Quand je traite un T3 dans ce type d'immeuble, je prevois 7 a 10 heures de chauffe, contre 6 a 8 dans une copropriete moderne de surface equivalente.</p>
+<p><strong>Deuxieme famille, les copropriétés des annees 60 a 80.</strong> Plateau de Haye, Haussonville, certaines parties de Beauregard et de Boudonville. Cloisons fines, gaines techniques verticales communes a plusieurs etages, vide-ordures collectifs encore en service dans certains immeubles, ventilation mutualisee. Quand un appartement est touche, ses voisins de palier, de l'etage du dessus et du dessous le sont souvent en quelques semaines.</p>
+<p><strong>Troisieme famille, les residences etudiantes denses.</strong> Universite de Lorraine, environ 60 000 etudiants sur les campus nanceiens. Residences CROUS Lorraine sur Boudonville et Mon Desert, mais aussi colocations privees du Centre, de Beauregard et de Saint-Pierre Rene II. Rotation locative tres elevee, sous-locations courtes, chambres louees sur plateformes etudiantes : autant de vecteurs documentes d'introduction.</p>
+<p><strong>Quatrieme famille, les pavillons mitoyens residentiels.</strong> Beauregard, Donop, certaines rues de Saint-Pierre Rene II. Briques pleines anciennes, parfois enduites, planchers en bois, combles accessibles, parfois caves voutees. Les murs separatifs mitoyens entre voisins ne stoppent pas une infestation : les punaises peuvent migrer via les prises electriques traversantes ou les conduits de chauffage.</p>
+<p><strong>Cinquieme famille, les hotels, locations courte duree et meubles professionnels du centre.</strong> Forte densite autour de la gare TGV de Nancy, dans le Centre commercant et autour de la prefecture. Voyageurs d'affaires, touristes, seminaires : la rotation y est continue, et un seul voyageur infeste suffit a ensemencer une chambre, puis l'etage entier d'un hotel.</p>
+<p><strong>Sixieme famille, les logements sociaux et les residences seniors.</strong> Bailleurs comme Meurthe-et-Moselle Habitat, Batigere Nord-Est, OPH de Nancy gerent un parc important sur Plateau de Haye, Haussonville et Donop. Plusieurs EHPAD nanceiens accueillent des residents au long cours et des visiteurs frequents. Ce sont des contextes specifiques qui necessitent une coordination etroite avec le bailleur ou la direction d'etablissement.</p>
+<p>J'ai depasse 80 interventions sur l'agglomeration nanceienne en 2025. Le delai moyen entre les premiers symptomes et l'appel reste de 3 semaines, et c'est dans ce delai que se joue tout : une femelle peut pondre jusqu'a 5 oeufs par jour, et un foyer initial limite a une chambre peut envahir tout un T3 et migrer chez le voisin avant le premier vrai diagnostic.</p>
+<a class="dept-cta" href="/prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/">
+<div>
+<div class="dc-tag">Intervenant local certifie</div>
+<div class="dc-title">Konrad intervient en Meurthe-et-Moselle</div>
+<div class="dc-sub">Sous 24h a Nancy . CertiBiocide #FR-54-2022 . Devis gratuit</div>
+</div>
+<div class="dc-btn">Voir le profil →</div>
+</a>
+<h2>Punaises de lit dans les appartements en copropriete a Nancy</h2>
+<p>La copropriete est, de loin, le contexte le plus frequent de mes interventions nanceiennes. Pres de 60 % des appels que je recois concernent un appartement situe dans une copropriete, qu'elle soit ancienne (immeubles bourgeois du Centre) ou moderne (Plateau de Haye, Haussonville, Vand'Est cote Vandoeuvre). Le defi en copropriete n'est pas seulement de traiter votre logement : c'est d'eviter qu'il ne soit recontamine depuis un voisin.</p>
+<h3>Les trois autoroutes de migration entre appartements</h3>
+<p><strong>Les gaines techniques verticales.</strong> Dans les immeubles construits entre 1960 et 1985, les gaines electriques, les gaines plomberie et les gaines de ventilation traversent verticalement plusieurs etages. Une punaise peut emprunter ces conduits sur une distance de plusieurs metres, particulierement la nuit quand elle cherche un nouvel hote. Sur Plateau de Haye et Haussonville, j'ai documente plusieurs cas de migration confirmee depuis le voisin du dessus ou du dessous via les gaines.</p>
+<p><strong>Les vide-ordures collectifs.</strong> Encore en service dans certaines copropriétés anciennes du Centre et des annees 60, ils sont une autoroute thermique pour les punaises : temperature elevee, matiere organique, obscurite, refuges multiples. Si votre immeuble dispose encore d'un vide-ordures actif, signalez systematiquement au syndic une infestation suspectee.</p>
+<p><strong>Les murs mitoyens et les prises electriques traversantes.</strong> Beaucoup d'appartements anciens partagent une cloison de doublage en platre avec le voisin de palier. Une prise electrique traversante (qui dessert les deux appartements depuis le meme tableau) constitue un passage direct. Les punaises se cachent souvent derriere les caches de prises, et migrent en une nuit d'un cote a l'autre.</p>
+<h3>Comment je traite un appartement en copropriete a Nancy</h3>
+<p>Mon protocole en copropriete commence toujours par un diagnostic precis du logement et une question au client : avez-vous eu des signaux du voisinage ? Bruit, odeur, panneau d'information du syndic, plainte d'un voisin ? Souvent, le client decouvre en racontant que le voisin du dessus a eu des punaises six mois plus tot, que le syndic a fait passer une societe chimique sans suivi, et que la propagation est arrivee maintenant chez lui.</p>
+<p>Le traitement HUGETRI400 monte tout votre logement a 58,8 °C de facon homogene pendant 6 a 8 heures pour un T3 standard. Cette temperature est letale a tous les stades (oeufs, larves, nymphes, adultes) et atteint tous les recoins inaccessibles aux sprays : interieur des sommiers, coutures profondes des matelas, derriere les plinthes, dans les rainures des parquets, derriere les caches de prises. C'est exactement ce dont on a besoin en copropriete : un traitement complet en un passage qui n'oublie aucun refuge.</p>
+<p>Mais traiter votre logement ne suffit pas si la source est chez le voisin. Apres chaque intervention en copropriete a Nancy, je remets a mon client une attestation CertiBiocide officielle (#FR-54-2022) qui sert de support pour alerter le syndic et demander une inspection systematique des logements mitoyens. Sur les copropriétés du Plateau de Haye et de Haussonville, plusieurs syndics ont fini par convoquer une AG extraordinaire pour decider d'un traitement coordonne sur plusieurs lots.</p>
+<h3>Le cas particulier des immeubles bourgeois Art Nouveau du Centre</h3>
+<p>Dans le centre nanceien, les immeubles bourgeois et appartements Art Nouveau de la fin du XIXe et du debut du XXe siecle posent un defi specifique : les boiseries d'origine, les parquets a lattes larges, les plinthes hautes et les cheminees d'origine offrent des dizaines de refuges potentiels. Aucun spray ne peut traiter tous ces points. Le HUGETRI400, en chauffant l'integralite du volume, eradique simultanement chaque refuge sans aucun demontage et sans aucun produit chimique applique sur les boiseries d'epoque.</p>
+<p>Le devis pour un T3 en copropriete moderne se situe entre 1 388 € et 1 588 €. Pour un T3 dans un immeuble bourgeois ancien, comptez 1 488 € a 1 688 € en raison de la duree de chauffe plus longue requise par les volumes et le bati. Devis fixe communique avant intervention, aucun frais cache.</p>
+<h2>Punaises de lit dans les maisons individuelles a Nancy</h2>
+<p>Les maisons individuelles representent environ 15 % de mes interventions sur la metropole nanceienne. Beauregard, Donop, certaines rues de Saint-Pierre Rene II : pavillons des annees 30, d'apres-guerre, des annees 50 a 70, parfois des constructions plus recentes. La maison individuelle a un avantage immediat : pas de risque de recontamination par un voisin via les gaines. Mais elle a aussi des particularites a considerer : combles, vide-sanitaire, cave voutee, dependances, pavillon mitoyen avec mur separatif.</p>
+<h3>Le piege du diagnostic tardif</h3>
+<p>Sur les pavillons de Beauregard et Donop, je decouvre regulierement des foyers anciens, parfois installes depuis trois ou six mois avant que le proprietaire n'appelle. La raison est simple : dans une maison spacieuse, les premieres piqures sont attribuees a un moustique, a une allergie, a une plante. Les boitiers d'oeufs derriere la tete de lit ne sont pas vus parce qu'on n'inspecte pas. Quand le proprietaire finit par comprendre, l'infestation a deja envahi la chambre parentale, parfois la chambre d'amis, voire le salon si on s'y endort regulierement.</p>
+<p>Le point de vigilance : les vacances et les voyages d'affaires. Une valise non inspectee au retour d'un voyage en hotel a Paris ou a l'etranger est le vecteur numero un d'introduction des punaises dans un pavillon nanceien. Mon conseil systematique : ne posez jamais votre valise sur le lit au retour. Inspectez-la dans le garage ou sur la terrasse avec une lampe torche. Lavez tous les vetements a 60 °C minimum.</p>
+<h3>Les recoins specifiques des pavillons nanceiens</h3>
+<p><strong>Les combles amenages.</strong> Beaucoup de pavillons des annees 30 a 60 ont des combles transformes en chambre supplementaire, souvent celle d'un adolescent ou d'une chambre d'amis. La toiture et la charpente en bois offrent des refuges nombreux. Quand je traite, je calibre la chauffe pour atteindre les combles a 58 °C minimum, ce qui peut allonger la duree totale d'intervention de 30 a 60 minutes selon l'isolation.</p>
+<p><strong>Le vide-sanitaire.</strong> Les pavillons construits sur vide-sanitaire (espace ventile entre le sol et la dalle) presentent rarement un foyer dans le vide-sanitaire lui-meme (trop sec, trop froid l'hiver), mais c'est un espace que j'inspecte systematiquement pour confirmer.</p>
+<p><strong>La cave et les dependances.</strong> Si un fauteuil ou un matelas est stocke dans la cave ou dans une dependance, je l'inclus dans le perimetre de traitement. Une punaise survit 9 a 12 mois sans nourriture et peut tres bien attendre dans un meuble de cave avant de remonter dans la maison via un pull stocke ou un sac de couchage.</p>
+<p><strong>Le mur mitoyen.</strong> Les pavillons mitoyens (deux maisons accolees partageant un mur separatif) sont rares mais existent sur certaines rues de Beauregard. Le mur separatif n'est pas un obstacle absolu : si une infestation est confirmee chez votre voisin, alertez-le immediatement et envisagez un traitement coordonne.</p>
+<h3>Mon protocole pour une maison nanceienne</h3>
+<p>Pour un pavillon de 110 m² sur deux niveaux avec combles amenages, je prevois 8 a 9 heures de chauffe HUGETRI400. La machine est positionnee au rez-de-chaussee, les sondes thermiques placees dans chaque chambre, dans le salon et dans les combles. Je surveille la montee en temperature en continu et ajuste si necessaire. Toutes les pieces atteignent 58,8 °C de maniere homogene.</p>
+<p>Le devis pour un pavillon nanceien se situe entre 1 488 € et 2 288 € selon la surface, le nombre de niveaux et la presence de combles amenages. Pour les grandes proprietes de Beauregard ou les maisons de maitre du quartier Mon Desert (rares mais existantes), le devis peut atteindre 2 488 € pour des surfaces superieures a 180 m². Devis gratuit sous 2 h.</p>
+<h2>Punaises de lit dans les studios etudiants a Nancy</h2>
+<p>Nancy est une ville etudiante majeure. L'Universite de Lorraine y concentre pres de 60 000 etudiants repartis sur les campus de Boudonville (sciences), de Mon Desert et Saint-Pierre Rene II (lettres, droit, medecine). Le CROUS Lorraine gere plusieurs residences universitaires dans la metropole, et le marche prive des colocations etudiantes est extremement actif sur le Centre, Beauregard et Saint-Pierre Rene II. Cette concentration etudiante massive fait des studios et T1 le quatrieme tiers de mes interventions nanceiennes.</p>
+<h3>Pourquoi les studios etudiants sont les plus exposes</h3>
+<p>Trois facteurs cumules expliquent la surrepresentation des etudiants dans mes statistiques. <strong>La rotation locative annuelle</strong> : un studio etudiant change de locataire en moyenne tous les 9 a 12 mois, ce qui multiplie les occasions d'introduction d'une infestation par valise au moment de l'emmenagement. <strong>Les voyages frequents</strong> : retours en famille, sejours Erasmus, voyages low-cost en Europe, festivals d'ete, autant de contextes a fort risque d'introduction de punaises. <strong>Le partage et l'echange de meubles</strong> : matelas et sommiers d'occasion recuperes sur plateformes en ligne, mobilier laisse par l'ancien locataire, fauteuils de salon partages dans les colocations.</p>
+<h3>Les residences universitaires CROUS Lorraine</h3>
+<p>Le CROUS gere plusieurs residences sur les campus de Boudonville et de Mon Desert. Les chambres et studios CROUS, generalement de 9 a 22 m², sont meubles et accueillent une rotation continue. Quand un etudiant CROUS m'appelle, il a souvent decouvert des piqures en ligne sur les bras au reveil et trouve des taches noires sur le sommier ou sous la tete de lit. Mon intervention dure 4 a 5 heures pour un studio de 18 m². L'attestation CertiBiocide #FR-54-2022 est immediatement transmise a la regie CROUS pour leur dossier de prise en charge et de coordination avec les chambres voisines.</p>
+<h3>Les colocations privees du Centre, Beauregard et Saint-Pierre Rene II</h3>
+<p>La colocation est, statistiquement, le contexte etudiant le plus a risque a Nancy. Pourquoi ? Parce que vous additionnez plusieurs facteurs aggravants : trois ou quatre chambres avec autant de matelas, un salon souvent meuble en occasion, des voyages frequents de chacun des colocataires, des invites qui dorment occasionnellement sur le canape. Quand une infestation se declare dans une colocation, je traite systematiquement l'ensemble du logement, pas seulement la chambre du colocataire qui pique. Sinon, l'infestation revient via le matelas du voisin de chambre quinze jours plus tard.</p>
+<p>Pour un T4 en colocation (4 chambres + salon + cuisine, environ 90 m²) en immeuble du Centre, je prevois 7 a 8 heures de chauffe. Le devis se situe entre 1 488 € et 1 688 €, soit environ 400 € par colocataire. Beaucoup de mes clients colocataires se cotisent et obtiennent une participation du proprietaire bailleur sur presentation de l'attestation officielle.</p>
+<h3>Inspection minimale a faire avant de m'appeler</h3>
+<p>Avant de prendre rendez-vous, faites une inspection rapide qui me permettra d'evaluer la situation au telephone. <strong>Inspectez votre matelas</strong> : retirez les draps, regardez les coutures et les rabats, cherchez des taches noires de 1 a 2 mm groupees, des mues translucides en forme de grain de riz, ou des oeufs blancs nacres collés. <strong>Inspectez la tete de lit</strong> : derriere, dessous, dans les fixations. <strong>Inspectez le sommier</strong> : interieur, lattes, structure en bois. <strong>Inspectez votre valise</strong> : si vous rentrez d'un voyage. Photo de tout ce que vous trouvez, envoi par message au 06 52 90 46 12, je vous reponds dans l'heure.</p>
+<h3>Temoignages clients recents a Nancy</h3>
+<div class="avis-grid"><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Trois colocataires sur quatre piques en ligne au reveil sur deux semaines. J'ai trouve des taches noires sur mon sommier et une mue translucide collee sous l'etiquette du matelas. Konrad est venu un mardi pour le diagnostic, intervention le jeudi sur tout l'appartement. Aucune piqure depuis quatre mois. Notre proprietaire bailleur a participe a 50 % du cout sur attestation.»</p><div class="avis-author"><div class="avis-av av-blue">CM</div><div class="avis-info"><div class="avis-name">Camille M.</div><div class="avis-ville">📍 Nancy</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Voisin du dessus mal traite chimiquement six mois plus tot. Ma femme avait des piqures en ligne depuis trois semaines. Konrad a confirme la propagation par les gaines techniques. Mon bailleur social Meurthe-et-Moselle Habitat a pris en charge l'integralite du traitement sur attestation officielle. Plus rien depuis cinq mois.»</p><div class="avis-author"><div class="avis-av av-red">JR</div><div class="avis-info"><div class="avis-name">Jacques R.</div><div class="avis-ville">📍 Nancy</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Voyageuse alerte par message dimanche soir suite a piqures. Mes deux annonces Airbnb du Centre menacees de suspension. Konrad est intervenu lundi apres-midi sur les deux appartements simultanes. Attestation envoyee a la plateforme dans la foulee. Annonces restees ouvertes, aucune annulation.»</p><div class="avis-author"><div class="avis-av av-dark">SH</div><div class="avis-info"><div class="avis-name">Sophie H.</div><div class="avis-ville">📍 Nancy</div><div class="avis-source">Avis Google vérifié</div></div></div></div></div>
+
+
+<h2>Punaises de lit dans les residences seniors et EHPAD a Nancy</h2>
+<p>Les residences seniors et EHPAD sont un contexte specifique mais important sur Nancy. La metropole compte plusieurs etablissements d'hebergement pour personnes agees, des residences services seniors aux EHPAD medicalises. Ces structures accueillent des residents au long cours, recoivent des visites quotidiennes (familles, soignants, intervenants exterieurs) et hebergent parfois des residents en sejour temporaire (post-hospitalisation, repit familial). Cette rotation et ce flux permanent de personnes constituent des vecteurs d'introduction documentes.</p>
+<h3>Pourquoi les EHPAD sont des contextes a risque</h3>
+<p>Trois facteurs aggravent le risque d'infestation dans une residence senior ou un EHPAD. <strong>La densite residentielle</strong> : couloirs longs avec dizaines de chambres, mobilier souvent identique, stockage de linge mutualise. Une infestation initiale dans une chambre peut se propager rapidement aux chambres voisines via les chariots de menage, le linge mutualise ou les visites croisees du personnel. <strong>La fragilite des residents</strong> : reactions cutanees aux piqures parfois plus marquees, immobilite favorisant l'installation d'un foyer dans le matelas ou le fauteuil de la chambre, difficulte pour le resident a signaler ce qu'il ressent. <strong>Le flux de visiteurs</strong> : familles qui viennent regulierement (sacs, manteaux, parfois objets personnels echanges), aides a domicile externes, kine, infirmieres, animateurs. Chaque visiteur est un vecteur potentiel d'introduction.</p>
+<h3>Comment je travaille avec les residences seniors et EHPAD nanceiens</h3>
+<p>Mon protocole pour ces etablissements est specifique. Premiere etape : coordination avec la direction et l'equipe soignante. Le traitement thermique HUGETRI400 ne necessite aucun produit chimique, ce qui est essentiel pour des residents fragiles, parfois sous oxygene, sous traitement medicamenteux thermosensible, ou allergiques. Avant chaque intervention, je verifie avec l'infirmier de chaque chambre la presence de medicaments, de pacemakers a inserer ou d'objets thermosensibles a sortir.</p>
+<p>Deuxieme etape : intervention sur la chambre infestee et les chambres mitoyennes pertinentes. Pour une chambre individuelle de 16 a 22 m² en EHPAD, je prevois 4 a 5 heures de chauffe. Le resident est temporairement transfere dans une autre chambre ou dans un espace commun le temps de l'intervention. Les sondes thermiques permettent de verifier que la chaleur a bien atteint chaque recoin du matelas medicalise, du fauteuil et des rangements personnels.</p>
+<p>Troisieme etape : remise d'attestation officielle et plan de prevention. L'attestation CertiBiocide #FR-54-2022 est remise a la direction de l'etablissement, qui peut la transmettre a la famille du resident concerne et la conserver dans le dossier de l'etablissement (utile en cas d'audit ARS ou de dossier qualite). Le plan de prevention que je remets inclut les bonnes pratiques pour le personnel : inspection du linge entrant, vigilance sur les objets personnels apportes par les familles, protocole en cas de signalement de piqures.</p>
+<h3>Le cas des residences services seniors</h3>
+<p>Les residences services seniors (logements autonomes avec services collectifs) presentent un profil intermediaire entre la copropriete classique et l'EHPAD. Chaque resident occupe son propre studio ou T2, mais beneficie de services communs (restauration, animation, blanchisserie). Quand une infestation est confirmee dans un appartement de residence services, je coordonne avec le gestionnaire pour traiter l'appartement concerne et inspecter discretement les appartements mitoyens. Le devis pour un T2 senior de 45 m² se situe entre 1 188 € et 1 388 €, attestation officielle remise au gestionnaire et au resident.</p>
+<h2>Punaises de lit dans les colocations et locations saisonnieres a Nancy</h2>
+<p>Nancy est une ville touristique et etudiante a forte densite locative. Le centre concentre une multitude de colocations etudiantes et de locations courte duree (Airbnb, Booking, plateformes professionnelles) pour le tourisme, les seminaires et les missions professionnelles. Ces deux formats partagent un point commun : la rotation rapide d'occupants, qui multiplie les vecteurs d'introduction de punaises de lit. Ils representent ensemble pres de 20 % de mes interventions nanceiennes annuelles.</p>
+<h3>Les colocations du Centre et de Saint-Pierre Rene II</h3>
+<p>La colocation est un format en pleine expansion sur Nancy : etudiants UL, jeunes actifs en debut de carriere, alternants, internes en medecine. Les T4 et T5 du Centre, autour des rues commercantes, et de Saint-Pierre Rene II sont massivement reconvertis en colocations a 3 ou 4 chambres. Le risque d'infestation est decuple par rapport a un logement individuel, parce que vous additionnez les voyages, les invites, les meubles d'occasion et l'absence de coordination entre colocataires sur l'inspection regulière du logement.</p>
+<p>Quand je traite une colocation a Nancy, je traite l'integralite des chambres, du salon et des espaces communs. Le devis pour un T4 colocation de 90 m² se situe entre 1 488 € et 1 688 €, mutualisable entre colocataires. La coordination avec le proprietaire bailleur est facilitee par l'attestation officielle, qui declenche generalement une participation financiere du proprietaire (souvent 50 % du cout) sur les baux de moins de 3 ans.</p>
+<h3>Les locations Airbnb et meubles courte duree du Centre</h3>
+<p>Le Centre nanceien concentre une forte densite de meubles touristiques sur plateformes (Airbnb, Booking, Abritel). Ces logements accueillent des voyageurs de toutes origines, parfois en provenance de pays a forte presence de punaises de lit. Un seul voyageur infeste suffit a contaminer un meuble, et l'avis negatif laisse sur la plateforme peut detruire la rentabilite du bien pour des mois.</p>
+<p>Mon protocole pour les hotes Airbnb est specifique. <strong>Reactivite maximale</strong> : intervention sous 24 h, parfois le jour meme si la situation est critique (reservations imminentes a honorer). <strong>Protection des reservations</strong> : l'attestation CertiBiocide #FR-54-2022 transmise immediatement a la plateforme permet generalement de maintenir l'annonce ouverte et d'eviter une suspension. <strong>Conseils de prevention</strong> : protocole d'inspection entre chaque reservation, lavage du linge a 60 °C minimum, housses anti-acariens sur matelas et oreillers (qui ne previennent pas l'infestation mais facilitent la detection precoce).</p>
+<p>Pour un studio Airbnb de 25 m² au Centre, le devis se situe entre 988 € et 1 188 €. L'intervention est generalement faite en journee entre deux reservations, permettant une remise en location sans interruption. Plusieurs hotes Airbnb du Centre nanceien sont devenus mes clients reguliers et organisent un traitement preventif annuel sur leurs biens les plus loues.</p>
+<h3>Le cas des locations meublees professionnelles</h3>
+<p>Nancy accueille un flux constant de voyageurs d'affaires, de cadres en mission temporaire (administration, sante, recherche), d'enseignants invites a l'Universite de Lorraine. Les meubles professionnels (residences hotelieres, T1 et T2 meubles loues par bail mobilite) sont occupes par rotation, parfois sur des sejours de 1 a 6 mois. Le risque d'introduction est analogue a celui d'un hotel, mais la duree d'occupation plus longue laisse aussi le temps a une infestation de s'installer profondement. Devis 988 € a 1 388 € selon la surface, intervention rapide entre deux locations.</p>
+<h2>Punaises de lit dans les hotels et l'hotellerie nanceienne</h2>
+<p>Nancy concentre une offre hoteliere importante : hotels d'affaires autour de la gare TGV, hotels touristiques du Centre, hotels economiques en peripherie. Cette hotellerie accueille un flux permanent de voyageurs : cadres en mission, touristes, congressistes, equipes sportives, voyageurs en transit. Pour un hotelier nanceien, une infestation de punaises de lit est une crise reputationnelle majeure : avis negatifs sur Tripadvisor, Booking, Google, suspension temporaire de l'etablissement par les centrales de reservation, perte de clientele d'affaires fidele.</p>
+<h3>Pourquoi un hotel est un environnement specifique a traiter</h3>
+<p>L'hotel cumule plusieurs particularites qui le distinguent d'un logement classique. <strong>La densite de chambres</strong> : un etage hotelier peut compter 15 a 25 chambres alignees sur le meme couloir, avec des chambres mitoyennes partageant les memes gaines techniques et la meme structure. <strong>La rotation continue</strong> : nouvelle clientele tous les 1 a 3 jours en moyenne, ce qui multiplie les occasions d'introduction. <strong>Les chariots de menage</strong> : ils circulent d'une chambre a l'autre toute la journee, et peuvent transporter une punaise agrippee a un drap ou a une serviette. <strong>Le linge mutualise</strong> : le local linge et les chariots de stockage centralisent draps, taies, serviettes, couvertures de plusieurs chambres, et constituent un point de redistribution potentiel.</p>
+<h3>Mon protocole pour un hotel nanceien</h3>
+<p>Mon intervention en hotellerie est calibree pour minimiser l'impact sur l'exploitation. Premiere etape : diagnostic precis sur les chambres signalees (par le client lui-meme ou par le personnel de menage). Inspection a la lampe torche de tous les matelas, sommiers, tetes de lit, plinthes, mobilier suspect. Identification du foyer principal et des chambres a fort risque de propagation (mitoyennes, etages adjacents).</p>
+<p>Deuxieme etape : traitement HUGETRI400 sur la chambre infestee et sur les chambres mitoyennes pertinentes. Pour une chambre standard de 18 a 22 m², je prevois 4 a 5 heures de chauffe. Le traitement est generalement organise en journee, entre 10 h (depart des clients) et 17 h (arrivee des suivants), permettant une remise en location le soir meme. La chambre traitee est ventilee 30 minutes apres la fin de l'intervention, et peut accueillir un client le soir sans aucun delai toxicologique.</p>
+<p>Troisieme etape : attestation CertiBiocide #FR-54-2022 remise a la direction de l'hotel, conservee dans le dossier qualite et transmise sur demande aux centrales de reservation pour eviter toute suspension. Plusieurs hotels nanceiens ont mis en place avec moi un protocole de prevention annuel : inspection systematique au changement de saison, traitement preventif sur les chambres a forte rotation, formation du personnel de menage sur les signes a reconnaitre.</p>
+<h3>Tarifs et coordination avec la direction</h3>
+<p>Pour une chambre hoteliere standard, le devis est de 488 € a 688 € selon la surface et la presence d'amenagements specifiques (mezzanine, salon, dressing). Pour un traitement multi-chambres coordonne (3 a 5 chambres simultanees), j'applique une remise volume qui ramene le cout par chambre a 388 € a 488 €. La coordination avec la direction est etroite : planning communique sous 24 h, intervention organisee en creneaux compatibles avec les arrivees et departs, communication prete pour le personnel et les clients si necessaire.</p>
+<h2>Punaises de lit dans les HLM et chez les bailleurs sociaux a Nancy</h2>
+<p>Le parc social represente une part significative du logement nanceien, particulierement sur le Plateau de Haye, Haussonville, Donop et certaines zones de Beauregard. Les principaux bailleurs sociaux sur la metropole sont Meurthe-et-Moselle Habitat, Batigere Nord-Est et l'OPH de Nancy, qui gerent ensemble plusieurs milliers de logements. Les HLM constituent un contexte d'intervention specifique, avec des problematiques de coordination, de financement et de propagation entre logements qui necessitent une approche dediee.</p>
+<h3>Les particularites du parc social nanceien</h3>
+<p>Le parc social construit entre 1960 et 1985 sur Nancy presente plusieurs caracteristiques qui amplifient le risque de propagation des punaises de lit. <strong>Densite verticale elevee</strong> : barres et tours de 5 a 15 etages avec dizaines de logements par cage d'escalier. <strong>Cloisons fines et gaines techniques partagees</strong> : la propagation entre logements voisins est rapide et frequente. <strong>Vide-ordures collectifs</strong> encore presents dans certains immeubles. <strong>Population fragile</strong> : familles modestes, personnes agees, personnes en situation de handicap, qui peuvent avoir des difficultes a financer un traitement professionnel.</p>
+<p>Resultat : sur le Plateau de Haye et Haussonville, je suis appele regulierement pour des situations ou trois ou quatre logements voisins sont touches simultanement, parfois sans que les locataires ne se soient signales mutuellement. Le syndic ou le bailleur social finit par convoquer une AG ou un comite de gestion pour decider d'un traitement coordonne.</p>
+<h3>La prise en charge par les bailleurs sociaux</h3>
+<p>La regle generale : le bailleur social a une obligation de delivrance d'un logement decent, ce qui inclut un logement exempt de nuisibles a la prise de bail. Si vous demontrez que l'infestation etait deja presente a votre arrivee (rare mais documente), le bailleur peut etre tenu de financer le traitement. Si l'infestation est arrivee en cours de bail, la charge revient en principe au locataire, mais beaucoup de bailleurs sociaux nanceiens (Meurthe-et-Moselle Habitat, Batigere Nord-Est, OPH de Nancy) prennent en charge tout ou partie du traitement quand la propagation est documentee depuis un voisin via les gaines techniques ou les murs mitoyens.</p>
+<p>L'attestation CertiBiocide #FR-54-2022 que je remets apres chaque intervention est un document officiel reconnu par l'ensemble des bailleurs sociaux nanceiens. Elle atteste de l'eradication complete, identifie le logement traite, certifie la methode utilisee (thermique HUGETRI400) et l'operateur certifie. Document utile pour vos demarches de prise en charge, pour vos recours en cas de propagation depuis un voisin, ou pour votre dossier d'assurance habitation.</p>
+<h3>Mon protocole pour un logement HLM nanceien</h3>
+<p>Quand un locataire HLM m'appelle, ma premiere question est : avez-vous prevenu votre bailleur ? Si oui, je peux echanger directement avec le gestionnaire pour coordonner. Si non, je vous accompagne dans la demarche. L'intervention HUGETRI400 sur un T3 HLM standard de 65 a 70 m² dure 6 a 7 heures et coute 1 388 € a 1 488 €. Sur les copropriétés ou plusieurs logements sont touches, je peux organiser un traitement coordonne sur 2, 3 ou 4 logements le meme jour avec une mutualisation de cout (souvent 1 100 € a 1 200 € par logement traite simultanement).</p>
+<p>Le traitement se fait en journee, generalement entre 9 h et 17 h. Le locataire et sa famille quittent le logement le matin, je realise l'intervention complete (installation, montee en temperature, maintien a 58,8 °C pendant 6 a 7 heures, refroidissement, ventilation), et le locataire recupere son logement le soir, immediatement habitable, sans aucun residu chimique.</p>
+<h3>Coordination avec Meurthe-et-Moselle Habitat, Batigere Nord-Est et OPH de Nancy</h3>
+<p>J'ai des relations professionnelles etablies avec les services techniques et de gestion locative de plusieurs bailleurs sociaux nanceiens. Quand une infestation est confirmee dans un immeuble en gestion par Meurthe-et-Moselle Habitat, par Batigere Nord-Est ou par l'OPH de Nancy, je peux echanger directement avec le gestionnaire pour proposer un traitement coordonne sur plusieurs lots, organiser une intervention groupee sur une journee et fournir une attestation officielle multi-lots facilitant la facturation et le suivi qualite. Cette approche permet de stopper net une chaine de contamination dans une cage d'escalier ou sur un palier, et reduit significativement le risque de recidive a court terme.</p>
+<div class="villes-proches">
+<div class="vp-title">Konrad intervient aussi dans les communes voisines de Meurthe-et-Moselle</div>
+<div class="vp-grid"><a class="vp-a" href="/blog/punaises-de-lit-logement-vandoeuvre-les-nancy/">Vandoeuvre-les-Nancy</a><a class="vp-a" href="/blog/punaises-de-lit-logement-luneville/">Luneville</a><a class="vp-a" href="/blog/punaises-de-lit-logement-toul/">Toul</a><a class="vp-a" href="/prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/">Tout la Meurthe-et-Moselle (54)</a></div>
+</div>
+<h2>FAQ locale Nancy</h2>
+<div class="article-faq">
+<div class="faq-title">Questions frequentes punaises de lit a Nancy</div>
+<div class="fq"><div class="fq-q">Mon enfant etudiant a Nancy vit en colocation dans le Centre, est-il particulierement a risque de punaises de lit ?<span class="fq-icon">+</span></div><div class="fq-a">Oui, statistiquement. La colocation etudiante au Centre nanceien cumule plusieurs facteurs de risque : 4 chambres avec autant de matelas, voyages frequents des colocataires, invites occasionnels qui dorment sur le canape, mobilier d'occasion, rotation locative annuelle. Inspectez en priorite son matelas, son sommier et sa valise. En cas de piqures en ligne au reveil ou de taches noires sur le sommier, contactez Konrad au 06 52 90 46 12. Intervention sous 24 h, attestation CertiBiocide #FR-54-2022 fournie pour la residence ou le bailleur prive.</div></div>
+<div class="fq"><div class="fq-q">Les copropriétés du Plateau de Haye et de Haussonville sont-elles plus a risque que les autres ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. Les copropriétés des annees 60 a 80 du Plateau de Haye et de Haussonville ont des cloisons fines et des conduits techniques verticaux partages : gaines electriques, gaines plomberie, vide-ordures encore en service dans certains immeubles, ventilation collective. Une infestation peut migrer vers les appartements voisins en quelques semaines via ces points faibles. Notre traitement HUGETRI400 traite votre logement en un passage de 6 a 8 heures, mais nous recommandons systematiquement d'alerter le syndic pour faire inspecter les appartements mitoyens.</div></div>
+<div class="fq"><div class="fq-q">Le traitement thermique fonctionne-t-il dans les vieux immeubles bourgeois Art Nouveau du centre nanceien ?<span class="fq-icon">+</span></div><div class="fq-a">Oui parfaitement. Les immeubles bourgeois et appartements Art Nouveau de la fin du XIXe et du debut du XXe siecle ont des hauts plafonds, des parquets a lattes larges, des plinthes hautes et des cheminees d'origine qui offrent de nombreux refuges aux punaises. La technologie HUGETRI400 monte l'integralite du volume a letalite (&gt;55 °C) en 7 a 10 heures pour un T4 a T5, atteignant tous les recoins sans demontage et sans aucun produit chimique. Compatible patrimoine ancien, sans degat sur les boiseries, parquets ou moulures platrees.</div></div>
+<div class="fq"><div class="fq-q">Combien coute un traitement thermique punaises a Nancy selon le type de logement ?<span class="fq-icon">+</span></div><div class="fq-a">A Nancy, le tarif varie selon le type et la surface. Studio etudiant ou Airbnb 988 €. T2 copropriete classique 1 188 € a 1 388 €. T3 copropriete 1 388 € a 1 588 €. T4 colocation 1 488 € a 1 688 €. Pavillon 110 m² 1 688 € a 1 988 €. Pavillon plus de 150 m² avec combles 2 088 € a 2 488 €. Chambre hoteliere 488 € a 688 €. Devis gratuit sous 2 h, intervention 24 h, attestation CertiBiocide #FR-54-2022 fournie systematiquement.</div></div>
+<div class="fq"><div class="fq-q">Mon bailleur social Meurthe-et-Moselle Habitat ou Batigere accepte-t-il l'attestation CertiBiocide ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. L'attestation CertiBiocide #FR-54-2022 est un document officiel reconnu par l'ensemble des bailleurs sociaux operant a Nancy : Meurthe-et-Moselle Habitat, Batigere Nord-Est, OPH de Nancy. Elle atteste de l'eradication complete, identifie le logement traite, certifie la methode utilisee (thermique HUGETRI400) et l'operateur certifie. Document utile pour vos demarches de prise en charge, vos recours en cas de propagation depuis un voisin, ou votre dossier d'assurance habitation.</div></div>
+<div class="fq"><div class="fq-q">Konrad intervient-il sur les EHPAD et residences seniors nanceiens ?<span class="fq-icon">+</span></div><div class="fq-a">Oui, sur protocole specifique. L'absence totale de produit chimique du traitement HUGETRI400 est essentielle pour des residents fragiles, parfois sous oxygene, sous traitement medicamenteux thermosensible ou allergiques. Avant chaque intervention en EHPAD ou residence senior nanceien, je coordonne avec la direction et l'equipe soignante. Le resident est temporairement transfere dans un espace commun. Intervention de 4 a 5 heures par chambre, attestation officielle remise a la direction.</div></div>
+<div class="fq"><div class="fq-q">Je gere un Airbnb au Centre nancy, comment proteger mes reservations ?<span class="fq-icon">+</span></div><div class="fq-a">Reactivite maximale et documentation officielle. Si un voyageur signale des piqures, intervention sous 24 h (parfois le jour meme), traitement HUGETRI400 complet en 4 a 5 heures pour un studio, attestation CertiBiocide #FR-54-2022 transmise immediatement a la plateforme (Airbnb, Booking, Abritel). Ce protocole permet generalement de maintenir l'annonce ouverte sans suspension. Plusieurs hotes Airbnb du Centre nanceien ont mis en place un traitement preventif annuel pour leurs biens les plus loues.</div></div>
+<div class="fq"><div class="fq-q">Une copropriete nanceienne peut-elle decider d'un traitement collectif impose en AG ?<span class="fq-icon">+</span></div><div class="fq-a">Oui, en assemblee generale. Quand plusieurs logements sont touches simultanement dans une copropriete nanceienne (cas frequent au Plateau de Haye, Haussonville ou dans les immeubles bourgeois du Centre), le syndic peut convoquer une AG extraordinaire pour decider d'un traitement coordonne. C'est souvent la solution la plus efficace pour stopper la propagation via les gaines techniques verticales partagees. Mon attestation CertiBiocide multi-lots facilite la facturation et le suivi qualite, et le cout peut etre mutualise entre coproprietaires sur decision d'AG.</div></div>
+</div>
+</div><!-- fin article-body -->
+<!-- MAILLAGE INTERNE DIVERSIFIÉ -->
+<div class="article-maillage">
+<div class="ml-title">Pour aller plus loin Guides Meurthe-et-Moselle</div>
+<div class="ml-grid">
+<a class="ml-card" href="/blog/reconnaitre-punaises-de-lit-nancy/">
+<div class="ml-type">Diagnostic</div>
+<div class="ml-title-card">Reconnaître punaises Nancy</div>
+<div class="ml-desc">Les 7 signes</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/blog/prix-traitement-punaises-54/">
+<div class="ml-type">Guide prix</div>
+<div class="ml-title-card">Prix traitement Meurthe-et-Moselle 2026</div>
+<div class="ml-desc">Tarifs et fourchettes 2026</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/prestations/traitement-thermique-punaises-de-lit-nancy/">
+<div class="ml-type">Prestation</div>
+<div class="ml-title-card">Traitement punaises Nancy</div>
+<div class="ml-desc">Sous 24h à Nancy</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+</div>
+</div>
+<!-- AUTEUR E-E-A-T -->
+<div class="author-box" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+<div class="author-av"><img alt="Konrad Kumolka" itemprop="image" src="https://lecongelothermique.fr/wp-content/uploads/2025/06/konrad.webp"/></div>
+<div>
+<div class="author-name" itemprop="name">Konrad Kumolka</div>
+<div class="author-role" itemprop="jobTitle">Technicien thermique certifié Meurthe-et-Moselle (54)</div>
+<div class="author-bio" itemprop="description">Konrad Kumolka, technicien certifié CertiBiocide intervient dans tout le département de Meurthe-et-Moselle (54). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Nancy, Lunéville, Toul et dans toutes les communes du 54.</div>
+<div class="author-certs">
+<span class="cert">CertiBiocide #FR-54-2022</span>
+<span class="cert">Certiphyto</span>
+<span class="cert">Franchisé Le Congélo Thermique depuis 2022</span>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<!-- CTA -->
+<div class="sb-cta">
+<div class="sb-top">
+<div class="sb-top-title">Intervention sous 24h <br/>à Nancy</div>
+<div class="sb-top-sub">Devis gratuit · Réponse sous 2h</div>
+</div>
+<div class="sb-body">
+<div class="sb-avail"><span class="sb-dot"></span>Konrad disponible aujourd'hui</div>
+<div class="sb-name">Konrad Kumolka</div>
+<div class="sb-dept">CertiBiocide #FR-54-2022 · Meurthe-et-Moselle (54)</div>
+<a class="btn-call" href="tel:+33652904612">06 52 90 46 12</a>
+<a class="btn-devis" href="/prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/#devis-dept">Demander un devis gratuit</a>
+</div>
+</div>
+<!-- ARTICLES LIÉS DIVERSIFIÉS, JAMAIS CIRCULAIRES -->
+<div class="sb-related">
+<h3>Sur le même sujet</h3>
+<a class="sb-art" href="/notre-process-dinterventions/">
+<div class="sb-art-type">Processus</div>
+<div class="sb-art-title">Comment se déroule une intervention thermique</div>
+</a>
+<a class="sb-art" href="/faq-punaises-de-lit/">
+<div class="sb-art-type">FAQ complète</div>
+<div class="sb-art-title">35 questions sur les punaises de lit répondues</div>
+</a>
+<a class="sb-art" href="/blog/reconnaitre-punaises-de-lit-nancy/">
+<div class="sb-art-type">Diagnostic</div>
+<div class="sb-art-title">Reconnaître punaises Nancy</div>
+</a>
+<a class="sb-art" href="/blog/prix-traitement-punaises-54/">
+<div class="sb-art-type">Guide prix</div>
+<div class="sb-art-title">Prix traitement Meurthe-et-Moselle 2026</div>
+</a>
+<a class="sb-art" href="/prestations/traitement-thermique-punaises-de-lit-meurthe-et-moselle-54/">
+<div class="sb-art-type">Page locale</div>
+<div class="sb-art-title">Konrad Kumolka Meurthe-et-Moselle (54)</div>
+</a>
+</div>
+</aside>
+</div>
+<footer>
+<p>© 2026 Le Congélo Thermique · <a href="/">Accueil</a> · <a href="/tarifs/">Tarifs</a> · <a href="/faq-punaises-de-lit/">FAQ</a> · <a href="/blog/">Blog</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+</footer>
+<script>
+document.querySelectorAll('.fq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling, open = a.classList.contains('vis');
+    document.querySelectorAll('.fq-a').forEach(x => x.classList.remove('vis'));
+    document.querySelectorAll('.fq-q').forEach(x => { x.classList.remove('open'); x.querySelector('.fq-icon').textContent = '+'; });
+    if (!open) { a.classList.add('vis'); q.classList.add('open'); q.querySelector('.fq-icon').textContent = '−'; }
+  });
+});
+
+// Burger mobile menu
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (burgerBtn && mobileMenu) {
+  burgerBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', open);
+    burgerBtn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+}
+</script>
+</body>
+</html>

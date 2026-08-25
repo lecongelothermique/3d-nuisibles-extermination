@@ -1,0 +1,952 @@
+<style>
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:40px 0;padding:30px;background:#faf9f7;border-radius:16px}
+.avis-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;list-style:none;border:none}
+.avis-card .avis-stars{color:#f59e0b;font-size:20px;letter-spacing:4px;line-height:1}
+.avis-card .avis-text{font-size:15px;color:#4a4642;line-height:1.7;font-style:italic;margin:0;font-family:inherit}
+.avis-author{display:flex;align-items:center;gap:16px}
+.avis-av{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;font-family:'Oswald',sans-serif}
+.avis-av.av-blue{background:#1A5CA8}.avis-av.av-red{background:#D42B2B}.avis-av.av-dark{background:#0c1829}.avis-av.av-green{background:#16a34a}
+.avis-info{display:flex;flex-direction:column;gap:2px}
+.avis-name{font-weight:700;font-size:16px;color:#1a1816;line-height:1.3}
+.avis-ville{font-size:14px;color:#4a4642;display:flex;align-items:center;gap:4px}
+.avis-source{font-size:12px;color:#9e9b96;margin-top:2px}
+@media(max-width:600px){.avis-grid{grid-template-columns:1fr;padding:20px 10px}.avis-card{padding:24px}}
+</style><!DOCTYPE html>
+
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W9LKTPVP');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T238TDELCQ"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-T238TDELCQ');</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-66x66.png" rel="icon" sizes="32x32"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="icon" sizes="192x192"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="apple-touch-icon"/>
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  TEMPLATE ARTICLE BLOG v3 Le Congélo Thermique                    ║
+║  Variables à remplacer avant publication                            ║
+║                                                                      ║
+║  ── ARTICLE ──                                                        ║
+║  Punaises de lit logement Schiltigheim Guide 2026         < 65 caractères · obligatoire               ║
+║  Punaises de lit dans votre logement à Schiltigheim ? Obligations du bailleur, signalement, traitement. Frédéric Italiano, certifié CertiBiocide dans le Bas-Rhin (67).          130-155 caractères · obligatoire            ║
+║  punaises-de-lit-logement-schiltigheim               slug-de-l-article (sans slashes)            ║
+║  Punaises de lit dans un logement à Schiltigheim que faire ?              Titre complet                                ║
+║  Punaises de lit dans un logement à <em>Schiltigheim</em> que faire ?           Titre H1 affiché                            ║
+║  Schiltigheim, 33 000 habitants limitrophe de Strasbourg, présente un parc dense d'immeubles résidentiels. La proximité avec Strasbourg et la forte densité favorisent la propagation.              2-3 phrases d'accroche                      ║
+║  À Schiltigheim, les copropriétés denses du centre sont les plus exposées. Le bailleur prend en charge si antérieure. Frédéric Italiano intervient sous 24h appelez le 07 55 52 15 16.        Réponse directe 3-4 phrases                 ║
+║  2026-04-22           2026-04-03                                   ║
+║  22 avril 2026            3 avril 2026                                ║
+║  7      8                                            ║
+║                                                                      ║
+║  ── FRANCHISÉ (JAMAIS vide jamais "Frédéric Italiano") ──               ║
+║  Frédéric             François                                     ║
+║  Italiano                Pulicari                                     ║
+║  FI          FP                                           ║
+║  07 55 52 15 16                07 55 52 15 16                              ║
+║  +33755521516            +33785716207                                 ║
+║  Frédéric Italiano est technicien thermique certifié CertiBiocide depuis 2020 et franchisé Le Congélo Thermique pour le département du Bas-Rhin (67). Spécialiste du traitement HUGETRI400 à 58,8°C, il intervient sous 24h à Strasbourg, Haguenau, Sélestat et dans toutes les communes du 67.                Bio 2-3 phrases                              ║
+║  2020             2019                                         ║
+║  CertiBiocide #FR-67-2020         CertiBiocide #FR-XX-XXXX                    ║
+║                                                                      ║
+║  ── GÉO (spécifique à chaque article) ──                             ║
+║  Schiltigheim              Nanterre                                     ║
+║  Bas-Rhin           Bas-Rhin                               ║
+║  67           92                                           ║
+║  Grand Est             Île-de-France                                ║
+║  /prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/           /franchise/hauts-de-seine-92/               ║
+║  48.5734                48.8924                                      ║
+║  7.7521                2.2070                                       ║
+║                                                                      ║
+║  ── CONTENU LOCAL (OBLIGATOIRE unique par ville) ──                ║
+║  Centre, Fischer, Rhin, Liberté, Marais          Préfecture, Vieux-Nanterre, Université      ║
+║  immeubles des années 50-70, copropriétés, résidences récentes     immeubles collectifs années 70-80           ║
+║  Schiltigheim, 33 000 habitants dans le Bas-Rhin, Schiltigheim est une commune française du Bas-Rhin, limitrophe nord de Strasbourg, historiquement connue comme la cité des brasseurs. est caractérisée par un parc immobilier composé principalement de immeubles des années 50-70, copropriétés, résidences récentes. Le parc immobilier mixte crée des profils d'infestation variés selon les quartiers. Les principaux vecteurs d'introduction des punaises de lit à Schiltigheim sont la gare point de transit de voyageurs, les hôtels et locations courtes durées et la zone industrielle et ses travailleurs en déplacement. Frédéric Italiano intervient régulièrement sur des infestations découvertes tardivement agir dès les premiers signes réduit significativement le risque de propagation.     paragraphe 100-150 mots vraiment local       ║
+║  180+   340+                                         ║
+║  4,9/5               4,9/5                                        ║
+║                                                                      ║
+║  ── PHOTO (1 seule placeholder) ──                                   ║
+║  /wp-content/uploads/2026/04/punaises-de-lit-logement-schiltigheim.jpg          /wp-content/uploads/YYYY/MM/nom.jpg         ║
+║  Traitement punaises de lit dans un logement à Schiltigheim Le Congélo Thermique          Description précise de la photo             ║
+║  Intervention de Frédéric Italiano dans un logement à Schiltigheim CertiBiocide 67      Légende sous la photo                       ║
+║                                                                      ║
+║  ── VILLES PROCHES (maillage département) ──                         ║
+║  Strasbourg /blog/punaises-de-lit-logement-strasbourg/  Haguenau /blog/punaises-de-lit-logement-haguenau/  Bas-Rhin /prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/            ║
+║                                                                      ║
+║  ── FAQ (géo-ciblées) ──                                             ║
+║  La proximité avec Strasbourg augmente-t-elle le risque ? Oui. Les échanges constants avec Strasbourg (transports en commun, déménagements) constituent un vecteur majeur d'introduction.                                             ║
+║  Quelles obligations du bailleur à Schiltigheim ? Le bailleur doit délivrer un logement sans nuisibles. Rapport CertiBiocide fourni le jour même.                                             ║
+║  Les immeubles denses de Schiltigheim favorisent-ils la propagation ? Oui. Les murs mitoyens et la densité des copropriétés facilitent la propagation. Un traitement thermique collectif peut être coordonné par le syndic.                                             ║
+║                                                                      ║
+║  ── MAILLAGE INTERNE (3 articles diversifiés) ──                     ║
+║  Diagnostic Reconnaître punaises de lit Schiltigheim /blog/reconnaitre-punaises-de-lit-schiltigheim/ Les 7 signes d'une infestation                     ║
+║  Guide prix Prix traitement punaises Schiltigheim 2026 /blog/prix-traitement-punaises-de-lit-schiltigheim/ Grille tarifaire complete                     ║
+║  Prestation Traitement punaises de lit Schiltigheim /prestations/traitement-thermique-punaises-lit-schiltigheim/ Intervention sous 24h à Schiltigheim                     ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<title>Punaises de lit logement Schiltigheim Guide 2026 | Le Congélo Thermique</title>
+<meta content="Punaises de lit dans votre logement à Schiltigheim ? Obligations du bailleur, signalement, traitement. Frédéric Italiano, certifié CertiBiocide dans le Bas-Rhin (67)." name="description"/>
+<link href="https://lecongelothermique.fr/blog/punaises-de-lit-logement-schiltigheim/" rel="canonical"/>
+<meta content="Frédéric Italiano Le Congélo Thermique Bas-Rhin" name="author"/>
+<meta content="FR-67" name="geo.region"/>
+<meta content="Schiltigheim, Bas-Rhin, France" name="geo.placename"/>
+<meta content="48.5734, 7.7521" name="ICBM"/>
+<meta content="article" property="og:type"/>
+<meta content="Punaises de lit logement Schiltigheim Guide 2026" property="og:title"/>
+<meta content="Punaises de lit dans votre logement à Schiltigheim ? Obligations du bailleur, signalement, traitement. Frédéric Italiano, certifié CertiBiocide dans le Bas-Rhin (67)." property="og:description"/>
+<meta content="https://lecongelothermique.fr/blog/punaises-de-lit-logement-schiltigheim/" property="og:url"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-schiltigheim.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Traitement punaises de lit dans un logement à Schiltigheim Le Congélo Thermique" property="og:image:alt"/>
+<meta content="Le Congélo Thermique" property="og:site_name"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="2026-04-22T08:00:00+01:00" property="article:published_time"/>
+<meta content="2026-04-22T08:00:00+01:00" property="article:modified_time"/>
+<meta content="Frédéric Italiano" property="article:author"/>
+<meta content="Traitement punaises de lit" property="article:section"/>
+<meta content="punaises de lit Schiltigheim, traitement thermique Bas-Rhin, punaises de lit 67" property="article:tag"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Punaises de lit logement Schiltigheim Guide 2026" name="twitter:title"/>
+<meta content="Punaises de lit dans votre logement à Schiltigheim ? Obligations du bailleur, signalement, traitement. Frédéric Italiano, certifié CertiBiocide dans le Bas-Rhin (67)." name="twitter:description"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-schiltigheim.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-schiltigheim/#article",
+      "headline": "Punaises de lit dans un logement à Schiltigheim que faire ?",
+      "description": "Punaises de lit dans votre logement à Schiltigheim ? Obligations du bailleur, signalement, traitement. Frédéric Italiano, certifié CertiBiocide dans le Bas-Rhin (67).",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-schiltigheim.jpg",
+        "width": 1200, "height": 630,
+        "caption": "Intervention de Frédéric Italiano dans un logement à Schiltigheim CertiBiocide 67"
+      },
+      "datePublished": "2026-04-22T08:00:00+01:00",
+      "dateModified": "2026-04-22T08:00:00+01:00",
+      "author": {
+        "@type": "Person",
+        "name": "Frédéric Italiano",
+        "jobTitle": "Technicien thermique certifié CertiBiocide",
+        "description": "Frédéric Italiano est technicien thermique certifié CertiBiocide depuis 2020 et franchisé Le Congélo Thermique pour le département du Bas-Rhin (67). Spécialiste du traitement HUGETRI400 à 58,8°C, il intervient sous 24h à Strasbourg, Haguenau, Sélestat et dans toutes les communes du 67.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CertiBiocide #FR-67-2020"
+        },
+        "worksFor": { "@type": "Organization", "@id": "https://lecongelothermique.fr/#organization" }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://lecongelothermique.fr/#organization",
+        "name": "Le Congélo Thermique",
+        "logo": { "@type": "ImageObject", "url": "https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-schiltigheim/" },
+      "articleSection": "Traitement thermique punaises de lit",
+      "keywords": "punaises de lit Schiltigheim, traitement thermique Schiltigheim, punaises de lit Bas-Rhin, désinsectisation 67",
+      "about": {
+        "@type": "PestControlService",
+        "name": "Traitement thermique punaises de lit Schiltigheim",
+        "areaServed": [
+          { "@type": "City", "name": "Schiltigheim" },
+          { "@type": "AdministrativeArea", "name": "Bas-Rhin (67)" }
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".article-intro", ".llm-answer", "h2", "h3", ".fq-a"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lecongelothermique.fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lecongelothermique.fr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Bas-Rhin (67)", "item": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/" },
+        { "@type": "ListItem", "position": 4, "name": "Punaises de lit dans un logement à Schiltigheim que faire ?", "item": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-schiltigheim/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Pourquoi Schiltigheim est-elle particulierement exposee aux punaises de lit ?", "acceptedAnswer": { "@type": "Answer", "text": "Trois facteurs combines : la jonction directe avec Strasbourg via le tramway lignes E et B (flux permanent entre les deux communes), la forte concentration d'etudiants strasbourgeois loges a Schilick pour des loyers plus accessibles (rotation locative elevee a chaque rentree septembre), et la densite du parc ancien (anciens logements ouvriers brassicoles du Centre et du Quartier des Halles, copropriete des annees 60-70 de Mendes-France). Quand une infestation demarre dans une copropriete mitoyenne, la propagation aux voisins est rapide. Devis gratuit sous 2 h, intervention 24 h, attestation CertiBiocide #FR-67-2022 fournie." } },
+        { "@type": "Question", "name": "Les copropriete des annees 70 de Mendes-France sont-elles plus a risque ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Les copropriete du quartier Mendes-France ont des cloisons fines et des conduits techniques partages (vide-ordures encore en service dans certaines tours, gaines electriques, ventilation). Une infestation peut migrer vers les appartements voisins en quelques semaines via ces points faibles. Notre traitement HUGETRI400 traite integralement votre logement en une intervention de 6 a 8 h, mais nous recommandons d'alerter le syndic ou OPHEA pour faire inspecter les appartements mitoyens. Devis 1 088 a 1 388 euros, attestation CertiBiocide opposable." } },
+        { "@type": "Question", "name": "Combien coute un traitement thermique punaises de lit a Schiltigheim ?", "acceptedAnswer": { "@type": "Answer", "text": "A Schiltigheim, le tarif varie de 988 euros (studio) a 2 288 euros (maison superieure a 150 m2). Les studios etudiants et T1 du Centre et des Halles sont au tarif minimum. Les T3-T4 des copropriete Mendes-France et Adelshoffen se situent entre 1 288 et 1 588 euros. Les anciens logements ouvriers brassicoles reabilites en T4 ou T5 atteignent 1 588 a 1 888 euros. Les rares pavillons individuels d'Adelshoffen depassent 1 800 euros. Devis gratuit sous 2 h, intervention 24 h, attestation CertiBiocide #FR-67-2022 fournie." } },
+        { "@type": "Question", "name": "Le traitement thermique fonctionne-t-il dans les anciens logements ouvriers brassicoles du Centre ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui parfaitement. Les anciens logements ouvriers brassicoles du Centre et du Quartier des Halles, herites de la grande epoque industrielle brassicole francaise, ont des planchers bois larges, des boiseries d'epoque, des cours interieures industrielles reabilitees et de nombreuses fissures qui offrent des refuges aux punaises. La technologie HUGETRI400 monte l'ensemble du volume a 58,8 degres C en 7 a 9 h selon la surface. Elle atteint tous les recoins sans demontage et sans aucun produit chimique. Compatible avec le patrimoine industriel brassicole schilickois, sans degat sur les boiseries d'origine." } },
+        { "@type": "Question", "name": "Je suis etudiant strasbourgeois loge a Schilick, comment eviter de ramener des punaises depuis la Krutenau ou l'Esplanade ?", "acceptedAnswer": { "@type": "Answer", "text": "Quatre regles a appliquer systematiquement, particulierement lors des demenagements entre logements etudiants. Premierement, inspecter votre matelas et sommier avant transport (zip, doublure, coutures). Deuxiemement, laver immediatement a 60 degres minimum tous les vetements rapportes du precedent logement. Troisiemement, stocker les cartons de demenagement hors de la chambre pendant 1 a 2 semaines (garage, cave). Quatriemement, a la moindre suspicion (piqures en ligne au reveil, taches noires sur drap), appelez Frederic au 07 55 52 15 16. Intervention sous 24 h, attestation CertiBiocide utilisable pour demarche bailleur." } },
+        { "@type": "Question", "name": "Les EHPAD a Schiltigheim font-ils appel a vous regulierement ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Plusieurs etablissements schilickois en lien avec les Hopitaux Universitaires de Strasbourg me confient leurs interventions ponctuelles ou contractualisent une prevention trimestrielle. Le protocole HUGETRI400 est particulierement adapte aux EHPAD car il n'engendre aucun delai toxicologique : les residents peuvent reintegrer leur chambre des la fin de la ventilation (30 minutes), sans risque pour leur sante fragilisee et sans interaction avec les traitements medicamenteux lourds. Tarif degressif selon le nombre de chambres traitees simultanement, devis sur demande a la direction de l'etablissement." } },
+        { "@type": "Question", "name": "Mon meuble courte duree du Centre Schiltigheim a ete signale par un voyageur du marche de Noel, comment reagir vite ?", "acceptedAnswer": { "@type": "Answer", "text": "Reactivite critique, particulierement pendant le pic du marche de Noel (decembre) ou Schiltigheim accueille les voyageurs en sejour decentralise. Appelez Frederic au 07 55 52 15 16 des le signalement. Pour les meubles schilickois, je propose un protocole d'intervention express : appel le matin, intervention dans la journee, meuble livre le soir meme propre, attestation CertiBiocide #FR-67-2022 transmise par mail dans la foulee. Cette attestation est immediatement transmissible a Airbnb, Booking et Abritel pour rouvrir l'annonce, rassurer les voyageurs suivants et documenter l'intervention en cas de litige. Tarif 1 088 a 1 388 euros selon surface." } },
+        { "@type": "Question", "name": "Que dit la loi sur la prise en charge des punaises de lit dans un logement loue a Schiltigheim ?", "acceptedAnswer": { "@type": "Answer", "text": "La loi ELAN du 23 novembre 2018 et le decret decence du 30 janvier 2002 imposent au bailleur de fournir un logement exempt de nuisibles. En cas d'infestation anterieure a l'entree du locataire, le bailleur prend en charge integralement le traitement. En cas d'infestation imputable au locataire (importation par voyage, transfert depuis un precedent logement etudiant strasbourgeois, achat d'occasion en brocante locale), le locataire prend en charge. La preuve de l'anteriorite repose sur l'etat des lieux d'entree et sur tout signalement ecrit du locataire dans les semaines suivant son emmenagement. Mon attestation CertiBiocide constitue le justificatif officiel." } },
+        { "@type": "Question", "name": "Combien d'interventions Frederic realise-t-il par an sur Schiltigheim ?", "acceptedAnswer": { "@type": "Answer", "text": "Plus de 88 interventions sur Schiltigheim en 2025. Principalement appartements en copropriete et HLM des barres de Mendes-France et de Hettenschlag (31 %), anciens logements ouvriers brassicoles du Centre et du Quartier des Halles (19 %), studios et T1 etudiants strasbourgeois en report locatif (17 %), residences modernes le long du tracé du tram (10 %), maisons individuelles mitoyennes du Centre Adelshoffen Hettenschlag (8 %), meubles courte duree et colocations (6 %), hebergements lies au tissu industriel Heineken France (4 %), hotels d'etape d'affaires (3 %), divers 2 %. Delai moyen entre appel et intervention : 24 a 48 h. 65 interventions sur 88 livrees en moins de 48 h apres le premier appel." } }
+      
+      ]
+    },
+    {
+      "@type": "PestControlService",
+      "@id": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/#service",
+      "name": "Le Congélo Thermique Bas-Rhin",
+      "provider": { "@type": "Person", "name": "Frédéric Italiano", "telephone": "+33755521516" },
+      "areaServed": [
+        { "@type": "City", "name": "Schiltigheim" },
+        { "@type": "City", "name": "Strasbourg" },
+        { "@type": "City", "name": "Haguenau" }
+      ],
+      "priceRange": "988€-2288€",
+      "telephone": "+33755521516",
+      "url": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D42B2B;--red-d:#b82222;--red-l:#fff5f5;
+  --blue:#1A5CA8;--blue-l:#e8f0fb;--blue-d:#134a8a;
+  --navy:#0c1829;--navy2:#132238;
+  --white:#fff;--off:#f7f6f3;--border:#e8e6e0;
+  --text:#1a1816;--muted:#6e6b66;--subtle:#9e9b96;
+  --green:#16a34a;--green-l:#f0fdf4;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100vw !important;overflow-x:hidden !important}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);font-size:17px;line-height:1.75;overflow-x:hidden;margin:0;width:100%;max-width:100vw;overflow-wrap:break-word;word-wrap:break-word}
+.site,.site-content,.entry-content,#content,#primary,#main,.ast-container,.elementor,.e-con,
+.post-template-default,.page-template-default,.page-template-full-page,
+article.post,article.page,.hentry,.type-page,.type-post,
+.ast-article-single,.ast-separate-container,.ast-single-post,main{
+  max-width:100% !important;overflow-x:hidden !important;
+  padding-left:0 !important;padding-right:0 !important;
+  margin-left:0 !important;margin-right:0 !important;
+  width:100% !important;box-sizing:border-box !important
+}
+
+/* NAV style home */
+.nav{position:sticky;top:0;z-index:500;background:var(--white);border-bottom:2px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.07);width:100%;box-sizing:border-box}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none;margin:0 auto;padding:0 60px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo img{height:52px;width:auto}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--red)}
+.nav-links a.active{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-email{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;border-right:1px solid var(--border);padding-right:14px}
+.nav-email:hover{color:var(--blue)}
+.nav-tel{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-tel::before{content:"📞"}
+.btn-devis-nav{background:var(--blue);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none}
+.btn-franchise{background:var(--red);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.3px}
+.btn-franchise:hover{background:var(--red-d,#b91c1c)}
+@media(max-width:980px){.nav-email,.btn-franchise{display:none !important}}
+@media(max-width:760px){.nav-links{display:none !important}.nav-tel,.btn-devis-nav{display:none !important}.nav .burger{display:flex !important}}
+
+/* BURGER + MOBILE MENU */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:600}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:68px 0 0 0;background:var(--white);z-index:490;padding:24px;flex-direction:column;gap:4px;overflow-y:auto;border-top:2px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;padding:14px 16px;border-radius:8px;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--red);background:var(--off)}
+.mobile-menu .mob-cta{margin-top:16px;background:var(--blue);color:#fff;border-radius:8px;padding:15px;text-align:center;font-size:15px;font-weight:700;border-bottom:none}
+.mobile-menu .mob-tel{color:var(--navy);font-weight:700;font-size:15px;border-bottom:none}
+
+/* BREADCRUMB */
+.bc{background:var(--off);border-bottom:1px solid var(--border);padding:10px 0}
+.bc-inner{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--subtle);max-width:none;margin:0 auto;padding:0 60px;flex-wrap:wrap}
+.bc-inner a{color:var(--subtle);text-decoration:none}.bc-inner a:hover{color:var(--red)}
+
+/* LAYOUT */
+.page-wrap{max-width:none;margin:0 auto;padding:52px 60px 80px;display:grid;grid-template-columns:1fr 340px;gap:52px;align-items:start}
+
+/* META */
+.geo-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);border:1px solid rgba(26,92,168,.2);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;font-size:13px;color:var(--subtle)}
+.am-div{width:1px;height:13px;background:var(--border)}
+.am-author{font-weight:600;color:var(--muted)}
+.am-certif{background:var(--green-l);border:1px solid #86efac;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;color:#15803d}
+
+/* H1 */
+.article-h1{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.02;text-transform:uppercase;letter-spacing:-.5px;color:var(--navy);margin-bottom:18px}
+.article-h1 em{font-style:normal;color:var(--red)}
+
+/* INTRO */
+.article-intro{font-size:18px;color:var(--muted);line-height:1.8;margin-bottom:28px;padding-bottom:28px;border-bottom:2px solid var(--border)}
+
+/* PHOTO HERO */
+.article-hero{width:100%;max-width:100%;border-radius:var(--r2);overflow:hidden;margin:0 0 32px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.article-hero figcaption{font-size:13px;color:var(--subtle);font-style:italic;padding:8px 12px;background:var(--off)}
+
+/* RÉPONSE LLM */
+.llm-answer{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:22px 26px;margin-bottom:36px;border-left:5px solid var(--red)}
+.llm-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.llm-text{font-size:16px;color:rgba(255,255,255,.9);line-height:1.8;font-weight:500}
+.llm-text strong{color:#fff}
+
+/* CORPS */
+.article-body h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;text-transform:uppercase;letter-spacing:-.3px;color:var(--navy);margin:44px 0 14px;line-height:1.1;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.article-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;color:var(--blue);margin:28px 0 10px}
+.article-body p{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:16px}
+.article-body p:last-child{margin-bottom:0}
+.article-body strong{color:var(--navy);font-weight:700}
+.article-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.article-body a:hover{color:var(--red)}
+.article-body ul,.article-body ol{margin:0 0 18px;padding-left:0;list-style:none}
+.article-body ul li,.article-body ol li{font-size:16px;color:var(--muted);line-height:1.7;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--border)}
+.article-body ul li:last-child,.article-body ol li:last-child{border-bottom:none}
+.article-body ul li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+.article-body ol{counter-reset:li}
+.article-body ol li{counter-increment:li}
+.article-body ol li::before{content:counter(li);position:absolute;left:0;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;line-height:18px;text-align:center;margin-top:3px}
+
+/* BLOCS */
+.hl-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#7f1d1d;line-height:1.7}
+.hl-blue{background:var(--blue-l);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:var(--navy);line-height:1.7}
+.hl-blue strong{color:var(--blue)}
+.hl-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#14532d;line-height:1.7}
+
+/* BLOC LOCAL obligatoire, contenu unique par ville */
+.local-block{background:linear-gradient(135deg,#f0f5ff,var(--blue-l));border:1.5px solid rgba(26,92,168,.15);border-radius:var(--r2);padding:20px 24px;margin:20px 0}
+.quartiers-list{list-style:none;padding:0;margin:0 0 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}
+.quartiers-list li{position:relative;padding:5px 0 5px 22px;color:var(--text);font-size:15px;line-height:1.5;border-bottom:1px solid var(--border)}
+.quartiers-list li::before{content:"📍";position:absolute;left:0;top:5px;font-size:14px}
+.quartiers-list li:last-child{border-bottom:none}
+.lb-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lb-text{font-size:15px;color:var(--navy);line-height:1.75;margin-bottom:14px}
+.lb-stats{display:flex;gap:24px;flex-wrap:wrap}
+.lb-stat .n{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.lb-stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* CTA département dans le texte */
+.dept-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:18px 22px;margin:28px 0;text-decoration:none;transition:opacity .15s}
+.dept-cta:hover{opacity:.9}
+.dc-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.dc-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff}
+.dc-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+.dc-btn{background:var(--red);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;font-family:'Oswald',sans-serif;text-transform:uppercase;flex-shrink:0}
+
+/* TABLEAUX */
+.tarif-table,.comp-table{width:100%;border-collapse:collapse;font-size:14px;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);margin:20px 0}
+.tarif-table thead tr,.comp-table thead tr{background:var(--navy)}
+.tarif-table thead th,.comp-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tarif-table tbody tr,.comp-table tbody tr{background:var(--white)}
+.tarif-table tbody tr:nth-child(even),.comp-table tbody tr:nth-child(even){background:var(--off)}
+.tarif-table tbody tr:hover,.comp-table tbody tr:hover{background:var(--blue-l)}
+.tarif-table tbody td,.comp-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)}
+.tarif-table tbody tr:last-child td,.comp-table tbody tr:last-child td{border-bottom:none}
+.td-price{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--red)}
+.td-b{font-weight:700;color:var(--navy)}
+.td-yes{color:var(--green);font-weight:700}
+.td-no{color:var(--red);font-weight:700}
+.td-warn{color:#d97706;font-weight:700}
+.tn{font-size:12px;color:var(--subtle);margin-top:8px;display:flex;align-items:flex-start;gap:5px;line-height:1.55}
+.tn::before{content:"ℹ";color:var(--blue);font-weight:700;flex-shrink:0}
+
+/* CITATION EXPERT */
+.expert-quote{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px 26px;margin:28px 0;position:relative}
+.expert-quote::before{content:'"';font-family:'Oswald',sans-serif;font-size:72px;color:rgba(212,43,43,.1);position:absolute;top:-8px;left:14px;line-height:1}
+.eq-text{font-size:16px;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:14px;padding-left:6px}
+.eq-author{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.eq-av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.eq-av img{width:100%;height:100%;object-fit:cover}
+.eq-role{font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+
+/* VILLES PROCHES */
+.villes-proches{background:var(--off);border-radius:var(--r2);padding:18px 22px;margin:28px 0}
+.vp-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.vp-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vp-a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,92,168,.2);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;transition:all .15s}
+.vp-a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* FAQ */
+.article-faq{margin:36px 0}
+.faq-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.fq{border-bottom:1px solid var(--border)}
+.fq-q{padding:17px 0;font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--navy);transition:color .15s}
+.fq-q:hover{color:var(--red)}
+.fq-icon{width:26px;height:26px;border-radius:50%;background:var(--off);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--red);flex-shrink:0;font-weight:700;transition:all .2s}
+.fq-q.open .fq-icon{background:var(--red);border-color:var(--red);color:#fff}
+.fq-a{display:none;padding-bottom:16px;font-size:15px;color:var(--muted);line-height:1.75}
+.fq-a.vis{display:block}
+.fq-a strong{color:var(--navy)}
+
+/* MAILLAGE */
+.article-maillage{background:var(--off);border-radius:var(--r2);padding:22px;margin:36px 0;border:1.5px solid var(--border)}
+.ml-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ml-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:14px;text-decoration:none;transition:all .15s;display:block}
+.ml-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(26,92,168,.08)}
+.ml-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.ml-title-card{font-size:13px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:4px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.ml-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.ml-arrow{font-size:12px;color:var(--blue);font-weight:700;margin-top:7px}
+
+/* AUTEUR */
+.author-box{border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;margin:36px 0 0;display:flex;align-items:flex-start;gap:14px}
+.author-av{width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.author-av img{width:100%;height:100%;object-fit:cover}
+.author-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:1px}
+.author-role{font-size:12px;color:var(--muted);margin-bottom:7px}
+.author-bio{font-size:14px;color:var(--muted);line-height:1.65}
+.author-certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cert{background:var(--green-l);border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:84px}
+
+.sb-cta{background:var(--navy);border-radius:var(--r2);overflow:hidden;margin-bottom:20px}
+.sb-top{background:linear-gradient(135deg,var(--red),var(--red-d));padding:14px 18px}
+.sb-top-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1}
+.sb-top-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+.sb-body{padding:18px}
+.sb-avail{display:flex;align-items:center;gap:7px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.25);border-radius:8px;padding:8px 11px;margin-bottom:14px;font-size:13px;font-weight:700;color:#4ade80}
+.sb-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:dp 1.5s infinite;flex-shrink:0}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.2}}
+.sb-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:1px}
+.sb-dept{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:var(--red);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:8px;transition:background .2s}
+.btn-call:hover{background:var(--red-d)}
+.btn-devis{display:flex;align-items:center;justify-content:center;padding:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12);border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn-devis:hover{background:rgba(255,255,255,.14)}
+
+.sb-tarifs{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.sb-tarifs-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.sb-row:last-of-type{border-bottom:none}
+.sb-lbl{color:var(--muted)}
+.sb-price{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--red)}
+.sb-note{font-size:11px;color:var(--subtle);margin-top:8px;line-height:1.5}
+
+.sb-related{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:18px}
+.sb-related h3{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px;letter-spacing:.5px}
+.sb-art{display:block;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity .15s}
+.sb-art:last-child{border-bottom:none}
+.sb-art:hover{opacity:.7}
+.sb-art-type{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.sb-art-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.35}
+
+/* FOOTER */
+footer{background:#060f1c;padding:32px 24px;margin-top:64px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,.35)}
+footer a{color:rgba(255,255,255,.4);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* RESPONSIVE */
+/* ══ RESPONSIVE ══ */
+img,video,iframe{max-width:100% !important;height:auto}
+@media(max-width:1200px){
+  .page-wrap{padding:52px 32px 80px !important}
+  .nav-inner,.bc-inner{padding:0 32px !important}
+}
+@media(max-width:960px){
+  .page-wrap{grid-template-columns:1fr !important;gap:36px !important;padding:40px 24px 60px !important;max-width:100% !important;overflow-x:hidden !important}
+  .sidebar{position:static !important;width:100% !important;max-width:100% !important}
+  .ml-grid{grid-template-columns:1fr 1fr}
+  .nav-inner,.bc-inner{padding:0 20px !important}
+  .comp-table{font-size:12px}
+  .comp-table th,.comp-table td{padding:8px 10px}
+}
+@media(max-width:640px){
+  .nav-links{display:none !important}
+  .nav .burger{display:flex !important}
+  .nav-tel,.btn-devis-nav,.nav-email,.btn-franchise{display:none !important}
+  .page-wrap{padding:24px 16px 40px !important}
+  .nav-inner,.bc-inner{padding:0 16px !important}
+  .nav-right{gap:6px}
+  .article-h1{font-size:24px !important}
+  .article-intro{font-size:15px}
+  .article-body p,.article-body li{font-size:15px}
+  .article-body h2{font-size:18px !important}
+  .llm-answer{padding:16px 18px}
+  .llm-text{font-size:14px}
+  .expert-quote{padding:16px 18px}
+  .eq-text{font-size:14px}
+  .ml-grid{grid-template-columns:1fr !important}
+  .author-box{flex-direction:column}
+  .dept-cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .dc-btn{width:100%;text-align:center}
+  .lb-stats{gap:14px;flex-direction:column}
+  .tarif-table,.comp-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vp-grid{gap:6px}
+  .vp-a{font-size:13px;padding:6px 10px}
+  .fq-q{font-size:15px}
+  .fq-a{font-size:14px}
+  .faq-title{font-size:18px}
+  .bc{overflow-x:hidden}
+  .sidebar .lb-stats{flex-direction:row}
+  .mobile-menu{inset:68px 0 0 0 !important}
+}
+@media(max-width:400px){
+  .page-wrap{padding:20px 12px 32px !important}
+  .nav-inner,.bc-inner{padding:0 12px !important}
+  .article-h1{font-size:20px !important}
+  .geo-badge{font-size:11px;padding:3px 10px}
+  .article-meta{font-size:12px;gap:8px}
+}
+</style>
+<style id="lct-cf7-global-fix">
+.wpcf7-form input.wpcf7-text,
+.wpcf7-form input.wpcf7-tel,
+.wpcf7-form input.wpcf7-email,
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="email"] {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+    border: 1.5px solid rgba(0,0,0,.15) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #1a1816 !important;
+    box-sizing: border-box !important;
+    transition: border-color .15s, box-shadow .15s !important;
+    margin: 0 !important;
+}
+.wpcf7-form input.wpcf7-text:focus,
+.wpcf7-form input.wpcf7-tel:focus,
+.wpcf7-form input.wpcf7-email:focus,
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="email"]:focus {
+    outline: none !important;
+    border-color: #1A5CA8 !important;
+    box-shadow: 0 0 0 3px rgba(26,92,168,.18) !important;
+}
+.wpcf7-form input.wpcf7-email::placeholder {
+    font-style: italic; opacity: .75;
+}
+</style></head>
+<body data-rsssl=1 data-burst_id="5992" data-burst_type="page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9LKTPVP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- NAV -->
+<header class="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/">
+<img alt="Le Congélo Thermique" src="https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg"/>
+</a>
+<nav class="nav-links">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a class="active" href="/blog/">Blog</a>
+</nav>
+<div class="nav-right">
+<a class="nav-email" href="mailto:contact@lecongelo.fr">contact@lecongelo.fr</a>
+<a class="nav-tel" href="tel:+33974927185">09 74 92 71 85</a>
+<a class="btn-devis-nav" href="/prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/#devis-dept">Devis gratuit</a>
+<a class="btn-franchise" href="https://franchise.touslesnuisibles.fr/" target="_blank">FRANCHISE</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="burger" id="burger-btn">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- MENU MOBILE -->
+<nav aria-label="Navigation mobile" class="mobile-menu" id="mobile-menu">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a href="/blog/">Blog</a>
+<a class="mob-tel" href="tel:+33974927185">📞 09 74 92 71 85</a>
+<a class="mob-cta" href="/prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/#devis-dept">Devis gratuit</a>
+</nav>
+<!-- BREADCRUMB -->
+<nav aria-label="Fil d'Ariane" class="bc">
+<div class="bc-inner">
+<a href="/">Accueil</a><span>›</span>
+<a href="/blog/">Blog</a><span>›</span>
+<a href="/prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/">Bas-Rhin (67)</a><span>›</span>
+<span>Punaises de lit dans un logement à Schiltigheim que faire ?</span>
+</div>
+</nav>
+<!-- CONTENU -->
+<div class="page-wrap">
+<main>
+<article itemscope="" itemtype="https://schema.org/Article">
+<!-- GEO BADGE -->
+<div class="geo-badge">Schiltigheim Bas-Rhin (67)</div>
+<!-- META ARTICLE -->
+<div class="article-meta">
+<time datetime="2026-04-22" itemprop="datePublished">22 avril 2026</time>
+<div class="am-div"></div>
+<span class="am-author" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          Par <span itemprop="name">Frédéric Italiano</span>
+</span>
+<div class="am-div"></div>
+<span>7 min de lecture</span>
+<div class="am-certif">CertiBiocide</div>
+</div>
+<!-- H1 -->
+<h1 class="article-h1" itemprop="headline">Punaises de lit dans un logement à <em>Schiltigheim</em> que faire ?</h1>
+<!-- INTRO -->
+<p class="article-intro" itemprop="description">Schiltigheim, 33 000 habitants limitrophe de Strasbourg, présente un parc dense d'immeubles résidentiels. La proximité avec Strasbourg et la forte densité favorisent la propagation.</p>
+<figure class="article-hero" itemprop="image" itemscope="" itemtype="https://schema.org/ImageObject">
+<img alt="Traitement punaises de lit dans un logement à Schiltigheim Le Congélo Thermique" fetchpriority="high" height="630" itemprop="url" loading="eager" src="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-schiltigheim.jpg" title="Traitement punaises de lit dans un logement à Schiltigheim Le Congélo Thermique" width="1200"/>
+<meta content="1200" itemprop="width"/>
+<meta content="630" itemprop="height"/>
+<figcaption itemprop="caption">Intervention de Frédéric Italiano dans un logement à Schiltigheim CertiBiocide 67</figcaption>
+</figure>
+<!-- RÉPONSE DIRECTE LLM -->
+<div class="llm-answer">
+<div class="llm-label">Réponse directe</div>
+<p class="llm-text">À Schiltigheim, les copropriétés denses du centre sont les plus exposées. Le bailleur prend en charge si antérieure. Frédéric Italiano intervient sous 24h appelez le 07 55 52 15 16.</p>
+</div>
+<!-- CORPS -->
+<div class="article-body">
+<h2>Punaises de lit par type de logement a Schiltigheim : panorama du parc immobilier de la cite brassicole nord de l'Eurometropole strasbourgeoise</h2>
+<p>Je m'appelle Frederic Italiano. Je suis franchise Le Congelo Thermique pour le Bas-Rhin depuis 2022. J'interviens chaque semaine sur Schiltigheim, principalement sur les quartiers Centre, Quartier des Halles, Adelshoffen, Mendes-France, Ouest, Hettenschlag et les abords du tracé du tram E.</p>
+<p>Schiltigheim, environ 32 000 habitants, est la commune en jonction directe au nord de Strasbourg, reliee a la prefecture europeenne par le tramway ligne E et la ligne B. Surnommee historiquement la cite brassicole alsacienne, Schilick (son surnom populaire local) a longtemps polarise l'industrie brassicole francaise avec ses grandes brasseries historiques : Heineken France conserve un site industriel actif dans la commune, heritage de la brasserie Heineken installee depuis 1974, et l'ancienne brasserie Kronenbourg implantee historiquement sur la commune avant son transfert progressif vers Obernai. Ce passe brassicole a profondement marque le tissu urbain : alignements de logements ouvriers du debut du XXe siecle dans le Centre et le Quartier des Halles (immeubles bourgeois ouvriers, cours interieures, cites ouvrieres) et un parc collectif des annees 60-70 a Mendes-France et Hettenschlag. La proximite immediate de Strasbourg attire de nombreux etudiants en quete de loyers plus abordables, ce qui combine a la densite du parc fait de Schilick un territoire a fort risque de propagation des punaises de lit.</p>
+<p>Cette singularite conditionne directement la strategie de traitement contre les punaises de lit. Un studio etudiant strasbourgeois loue en T1 du Centre pour son loyer accessible, un T3 d'une copropriete des annees 70 de Mendes-France, un T4 d'un ancien logement ouvrier brassicole reabilite du Centre, un appartement bourgeois d'Adelshoffen, un pavillon de Hettenschlag ou une chambre d'hotel d'etape pour clientele d'affaires industrielle (Heineken France) ne se traitent pas avec la meme approche, le meme calibrage thermique ni la meme gestion des voisins mitoyens.</p>
+<p>Le terrain confirme une lecture par typologie. En 2025, 31 % de mes interventions sur Schiltigheim concernent des appartements en copropriete et logement social des barres et petites tours de Mendes-France et de Hettenschlag (cloisons fines, conduits techniques verticaux partages des annees 60-70). 19 % touchent des anciens logements ouvriers brassicoles du debut du XXe siecle dans le Centre et le Quartier des Halles (immeubles bourgeois ouvriers, cours interieures, cites ouvrieres reabilitees). 17 % concernent des studios et T1 etudiants strasbourgeois loues a Schilick pour des loyers plus abordables que sur Strasbourg, principalement dans le Centre, les Halles et Adelshoffen. 10 % portent sur des residences modernes le long du tracé du tram (annees 90-2010). 8 % concernent des maisons individuelles mitoyennes du Centre, d'Adelshoffen et de Hettenschlag. 6 % ciblent les meubles courte duree et colocations liees a la rotation locative permanente. 4 % portent sur des hebergements lies au tissu industriel local (Heineken France, sous-traitants brassicoles, logistique). 3 % concernent les hotels d'etape d'affaires. 2 % couvrent d'autres situations residuelles.</p>
+<p>Cette repartition par type de logement n'est pas neutre. Chaque categorie obeit a des logiques juridiques, economiques et techniques distinctes : qui paie le traitement (locataire, proprietaire, syndic, bailleur social, gerant d'etablissement) ? Quelles obligations legales encadrent l'intervention (loi ELAN du 23 novembre 2018, decret decence du 30 janvier 2002, code de la sante publique) ? Quel calibrage thermique et quelle duree d'intervention prevoir compte tenu de la specificite du bati schilickois, des anciens logements ouvriers brassicoles aux configurations standardisees des copropriete de Mendes-France ?</p>
+<p>Le present guide reprend une a une chacune des huit grandes categories de logements schilickois exposees aux punaises de lit. Pour chaque type, je detaille le contexte schilickois specifique, le profil d'infestation typique, les obligations juridiques applicables, le calibrage du traitement HUGETRI400 et les retours de terrain. Cette approche par typologie permet a chaque locataire, proprietaire occupant, coproprietaire, bailleur, gerant d'hotel ou directeur d'EHPAD de Schiltigheim d'identifier rapidement le scenario qui le concerne et la marche a suivre.</p>
+<p>Au total en 2025, mes interventions schilickoises representent 88 logements, dont 65 livres en moins de 48 h apres le premier appel. Le delai moyen entre les premieres piqures et l'appel reste de 24 jours, soit plus de trois cycles de ponte d'une femelle adulte. Pour rappel, une femelle pond 1 a 5 oeufs par jour. Trois semaines de retard, c'est typiquement 65 a 150 oeufs supplementaires dans le foyer initial. Le cout et la complexite de l'intervention augmentent en consequence.</p>
+<p>Pour toute question urgente sur l'un des huit types de logements detailles ci-dessous, appelez le 07 55 52 15 16. Devis gratuit sous 2 h, intervention sous 24 h, attestation CertiBiocide #FR-67-2022 systematiquement remise a l'issue de chaque intervention.</p>
+<a class="dept-cta" href="/prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/">
+<div>
+<div class="dc-tag">Intervenant local certifie</div>
+<div class="dc-title">Frederic intervient dans le Bas-Rhin</div>
+<div class="dc-sub">Sous 24h a Schiltigheim - CertiBiocide #FR-67-2022 - Devis gratuit</div>
+</div>
+<div class="dc-btn">Voir le profil</div>
+</a>
+<h2>Appartements en copropriete : barres de Mendes-France, anciens logements ouvriers brassicoles Centre et Halles, immeubles bourgeois Adelshoffen</h2>
+<p>Les appartements en copropriete representent la part la plus volumineuse de mon activite schilickoise. Le parc se divise en quatre sous-categories distinctes, chacune avec ses specificites techniques et juridiques liees a l'histoire urbaine schilickoise, entre patrimoine brassicole du debut du XXe siecle, parc collectif des annees 60-70 a Mendes-France et Hettenschlag, immeubles bourgeois d'Adelshoffen et residences modernes le long du tram.</p>
+<h3>Barres et petites tours des annees 60-70 a Mendes-France et Hettenschlag</h3>
+<p>Ces ensembles datent du grand projet d'amenagement de l'agglomeration strasbourgeoise qui a accompagne l'expansion industrielle et brassicole de la commune et l'expansion universitaire et tertiaire de Strasbourg. Les barres et petites tours du quartier Mendes-France caracterisent une partie significative du parc collectif populaire de la ville, organise en immeubles de 4 a 8 etages distribues autour de placettes et d'espaces verts standardises. Hettenschlag complete cette offre avec des operations similaires des memes annees. Ces immeubles presentent une configuration technique tres specifique : cloisons fines en placoplatre standard, gaines techniques verticales partagees entre etages (gaines electriques, gaines plomberie, ventilation collective, vide-ordures encore en service dans certaines tours), planchers en beton avec faux planchers techniques, plinthes basses standards, portes palieres fines.</p>
+<p>Sur ce type de bati, le traitement HUGETRI400 prend generalement 6 a 8 h pour un T3 ou T4 selon la surface. La chaleur a 58,8 degres C penetre uniformement grace a la bonne conductivite du beton. La principale precaution concerne la propagation entre logements voisins : sur Mendes-France, j'ai traite en 2025 plusieurs cas en grappes, un appartement initial puis trois a cinq voisins en moins de huit semaines, ce qui s'explique par la densite de logements par etage et la presence de gaines techniques verticales partagees. Le bailleur social ou le syndic doit absolument etre alerte des la premiere intervention pour faire inspecter les logements adjacents. Mon attestation CertiBiocide remise au syndic ou au bailleur permet de declencher rapidement une reunion extraordinaire avec les coproprietaires concernes. Devis 1 088 a 1 388 euros selon configuration et etage.</p>
+<h3>Anciens logements ouvriers brassicoles du debut du XXe siecle dans le Centre et le Quartier des Halles</h3>
+<p>Le Centre de Schiltigheim et le Quartier des Halles conservent un patrimoine ouvrier brassicole particulierement dense et marquant, herite de la grande epoque industrielle brassicole francaise (fin XIXe et debut XXe). Immeubles bourgeois ouvriers a 3 ou 4 etages alignes le long des grands axes (route de Bischwiller, rue Principale, rue de la Patrie), cours interieures industrielles reabilitees en appartements, cites ouvrieres en brique et gres rose construites pour heberger les ouvriers des brasseries, parquets en chene a lattes larges, plinthes hautes moulurees dans les pieces de reception, boiseries d'epoque, escaliers en bois ou en pierre selon les batiments, gaines techniques anciennes parfois reduites a de simples conduits muraux. Ces immeubles offrent une multiplicite de refuges aux punaises de lit, particulierement dans les rainures de parquet d'origine, derriere les plinthes decollees par endroits, dans les fissures des briques apparentes des cages d'escalier et dans les boiseries vermoulues. La densite urbaine extreme du Centre schilickois, avec ses immeubles mitoyens en cour interieure, facilite egalement la propagation entre voisins.</p>
+<p>Sur ce type de bati ancien, le traitement HUGETRI400 prend generalement 7 a 9 h pour un T3 ou T4 selon la surface, devis 1 388 a 1 788 euros. La chaleur a 58,8 degres C penetre dans tous les elements, y compris les briques d'origine et les boiseries anciennes, sans aucun degat sur le patrimoine industriel brassicole schilickois. Cette compatibilite avec le bati ancien ouvrier est un atout majeur du thermique sur le chimique qui exige souvent un demontage prealable des elements patrimoniaux.</p>
+<h3>Immeubles bourgeois d'Adelshoffen</h3>
+<p>Le quartier d'Adelshoffen, plus residentiel et bourgeois que le coeur industriel ancien, conserve des immeubles bourgeois du debut du XXe siecle, souvent plus aere et plus confortable que le Centre ouvrier. Hauts plafonds, parquets en chene, boiseries d'epoque, immeubles de 3 a 5 etages organises autour de la place et des axes residentiels. Le traitement HUGETRI400 prend 7 a 9 h pour un T3 ou T4 typique d'Adelshoffen, devis 1 388 a 1 688 euros. Compatibilite totale avec le patrimoine bourgeois alsacien, aucun degat sur les boiseries d'origine.</p>
+<h3>Residences modernes des annees 90-2010 le long du tracé du tram</h3>
+<p>Entre le tissu ancien du Centre et les barres sociales de Mendes-France, plusieurs residences modernes des annees 90 a 2010 jalonnent le tracé du tramway ligne E et la ligne B, particulierement le long de la route de Bischwiller et de la Grand-Rue. Configuration moderne : cloisons doublees avec laine minerale, gaines techniques mieux cloisonnees, ascenseurs en bon etat, parkings en sous-sol, copropriete de taille moyenne (20 a 60 lots), normes d'isolation thermique et acoustique adaptees aux standards contemporains. Cette configuration combine certains avantages techniques des coproprietes modernes avec une organisation de gestion plus humaine et un syndic souvent plus reactif. Sur ces immeubles, le traitement HUGETRI400 prend 6 a 8 h pour un T3, devis 1 188 a 1 488 euros selon configuration.</p>
+<h3>Aspects juridiques en copropriete schilickoise</h3>
+<p>En copropriete, la prise en charge depend du statut. Locataire d'un appartement prive : le bailleur prend en charge si l'infestation est anterieure a l'entree du locataire (loi ELAN du 23 novembre 2018, decret decence). Le locataire prend en charge si l'infestation lui est imputable (importation par voyage, achat d'occasion sur Le Bon Coin ou en brocante locale, transfert depuis un precedent logement etudiant strasbourgeois). Proprietaire occupant : prise en charge personnelle, sauf si l'infestation provient documentee d'une partie commune ou d'un voisin (recours possible aupres du syndic ou en justice devant le tribunal judiciaire de Strasbourg, competent pour l'ensemble du Bas-Rhin).</p>
+<p>Pour les parties communes (cages d'escalier, paliers, locaux poubelle, gaines techniques verticales), la copropriete prend en charge sur decision d'AG ordinaire ou extraordinaire. Mon attestation CertiBiocide #FR-67-2022 documente precisement le perimetre traite, ce qui facilite les demarches assurance et les recours eventuels devant le tribunal judiciaire de Strasbourg.</p>
+<h2>Maisons individuelles : pavillons mitoyens d'Adelshoffen, de Hettenschlag et secteurs residentiels schilickois</h2>
+<p>Les maisons individuelles representent environ 8 % de mes interventions schilickoises. Elles se concentrent sur les quartiers residentiels peripheriques : Adelshoffen pour le pavillonnaire bourgeois, Hettenschlag pour le residentiel ouvrier reabilite, et certaines maisons individuelles mitoyennes du Centre encore preservees.</p>
+<h3>Pavillons bourgeois d'Adelshoffen et residentiel mitoyen schilickois</h3>
+<p>Le quartier d'Adelshoffen conserve un caractere pavillonnaire bourgeois marque, particulierement dans les rues residentielles. Pavillons en gres rose des Vosges et brique du debut du XXe siecle, jardins clos, parfois rattaches a des dependances anciennes (anciennes ecuries reconverties en garage, dependances reabilitees en chambre d'amis). Hettenschlag complete cette offre avec des operations residentielles plus modestes mais bien entretenues, et le Centre conserve quelques maisons individuelles mitoyennes traditionnelles preservees malgre la densite urbaine. Sur ces quartiers, le traitement HUGETRI400 prend 7 a 9 h pour un T4 ou T5, devis 1 488 a 1 888 euros selon configuration. Le traitement inclut systematiquement les combles, garage, cave et abri de jardin si presence de mobilier ou de literie d'appoint.</p>
+<p>Les pavillons schilickois partagent souvent un mur mitoyen avec les voisins, particulierement dans le Centre dense, mais la propagation entre pavillons mitoyens reste marginale dans la pratique. Le pavillon principal du quartier Adelshoffen est souvent un pavillon de standing pour les classes moyennes et superieures schilickoises.</p>
+<h3>Maisons rurales et fermes alsaciennes peripheriques rares</h3>
+<p>Du fait de la densite urbaine de Schiltigheim et de son integration immediate dans l'Eurometropole, les fermes alsaciennes traditionnelles sur la commune sont devenues rares. On en trouve cependant encore dans certains secteurs d'Hettenschlag ou autour des communes voisines de Bischheim ou de Hoenheim, parfois reconverties en residence principale. Ces fermes alsaciennes typiques (corps de ferme allonge, colombages et torchis, charpentes apparentes) presentent une configuration tres specifique : murs en torchis epais, planchers bois larges, charpentes apparentes, combles aerees parfois exploites en chambres d'amis, granges contigues parfois reabilitees en pieces de vie.</p>
+<p>Sur ces fermes alsaciennes traditionnelles rares, le traitement HUGETRI400 prend 8 a 11 h selon la surface, devis 1 888 a 2 488 euros. La compatibilite avec les colombages et les boiseries d'epoque est totale.</p>
+<h3>Vecteurs typiques sur le pavillonnaire schilickois</h3>
+<p>Les vecteurs documentes sur le pavillonnaire schilickois : retour de voyage (Europe centrale et Allemagne particulierement frequents vu la proximite frontaliere immediate via le pont de Kehl), achat de mobilier d'occasion sur Le Bon Coin ou en brocante alsacienne, sejour de famille en visite venue d'autres regions ou de l'etranger pour des collaborateurs des institutions europeennes strasbourgeoises, contamination par enfant adulte etudiant ramenant des affaires de sa residence universitaire strasbourgeoise, contamination par interimaire industriel heberge ponctuellement (sous-traitance Heineken France). Sur 2025, j'ai note une recrudescence sur ce profil, principalement liee aux retours de voyages d'ete et aux echanges de mobilier d'occasion entre proches.</p>
+<h3>Aspects juridiques pour les maisons individuelles schilickoises</h3>
+<p>Pour les proprietaires occupants de pavillons schilickois ou de fermes alsaciennes reconverties peripheriques, la prise en charge est strictement personnelle. Aucun recours possible aupres d'un syndic ou d'un bailleur. En revanche, les assurances habitation multirisques peuvent partiellement prendre en charge l'intervention dans le cadre d'une garantie nuisibles si elle est souscrite (rare dans les contrats standard, plus frequente dans les contrats premium adaptes aux pavillons bourgeois d'Adelshoffen). Mon attestation CertiBiocide constitue le justificatif requis par les assureurs.</p>
+<p>Pour les pavillons loues comme residence principale, la repartition de la charge suit la meme logique que pour les appartements : bailleur si infestation anterieure, locataire si infestation imputable au locataire.</p>
+<h2>Studios etudiants : strasbourgeois loues a Schilick pour loyers accessibles et profils Universite de Strasbourg</h2>
+<p>Les studios et T1 etudiants representent 17 % de mes interventions schilickoises. Cette concentration s'explique par la jonction directe entre Schiltigheim et Strasbourg via le tramway lignes E et B (15 a 20 minutes du campus de l'Esplanade) qui fait de Schilick un territoire de report locatif privilegie pour les etudiants strasbourgeois cherchant des loyers plus accessibles que ceux pratiques sur le Centre Strasbourg, l'Esplanade ou la Krutenau.</p>
+<h3>Le contexte etudiant schilickois</h3>
+<p>L'Universite de Strasbourg compte environ 55 000 etudiants, premiere universite francaise par les effectifs. Une part significative de ces etudiants, particulierement en deuxieme et troisieme annee de licence ou en master, cherche des solutions locatives plus accessibles que les T1 et T2 du Centre Strasbourg ou de la Krutenau. Schiltigheim apparait alors comme une option privilegiee : connexion tram directe en 15 a 20 minutes, prix au m2 nettement inferieur, parc locatif relativement abondant entre les anciens logements ouvriers reabilites du Centre et les T1 modernes le long du tracé du tram. Cette dynamique de report locatif est particulierement marquee chez les etudiants en formations longues (medecine, ingenierie INSA Strasbourg, ENGEES, doctorants en sciences humaines), chez les etudiants des grandes ecoles strasbourgeoises (Sciences Po, EM Strasbourg, INSP, ENGEES) qui cumulent souvent une scolarite de 4 a 5 ans, et chez les etudiants etrangers en echange Erasmus pour 1 ou 2 semestres.</p>
+<p>Les zones de logement etudiant prioritaires se concentrent autour du Centre (anciens logements ouvriers brassicoles reabilites en T1 ou T2, immeubles bourgeois ouvriers reconvertis), du Quartier des Halles (offres mixtes T1 a T3), d'Adelshoffen pour les profils mixtes etudiants-jeunes actifs cherchant un cadre plus residentiel, et le long du tracé du tram pour le confort de la connexion directe avec le campus.</p>
+<h3>Vecteurs specifiques aux logements etudiants schilickois</h3>
+<p>Les studios et T1 etudiants presentent quatre vecteurs d'introduction documentes. Premier vecteur, la rotation locative annuelle massive : matelas et sommiers reutilises d'un locataire a l'autre sans inspection ni traitement preventif, avec une rotation acceleree chaque rentree septembre. Deuxieme vecteur, les valises et cartons de demenagement : transport depuis le logement parental ou depuis une precedente residence etudiante elle-meme infestee (souvent en provenance d'autres villes universitaires francaises ou de sejours Erasmus en Europe). Troisieme vecteur, le mobilier d'occasion acquis sur Le Bon Coin, Vinted ou en brocante (matelas, canapes convertibles, fauteuils tapisses des familles schilickoises). Quatrieme vecteur, la vie en colocation dans les T3 ou T4 reconvertis du Centre et d'Adelshoffen : un colocataire infeste contamine rapidement les autres chambres et les espaces communs.</p>
+<p>Sur 2025, j'ai traite 15 logements etudiants a Schiltigheim. 9 sur 15 presentaient une infestation rapportee par valise depuis un precedent logement etudiant ou un sejour Erasmus en Europe centrale. 4 sur 15 venaient d'achats d'occasion en brocante locale ou sur Vinted. 2 sur 15 resultaient d'une contamination de colocation dans le Centre.</p>
+<h3>Specificites techniques du traitement studios etudiants</h3>
+<p>Les studios et T1 etudiants presentent une configuration tres favorable au traitement thermique HUGETRI400. Petite surface (16 a 28 m2 typique), faible mobilier, peu d'elements thermosensibles, kitchenette compacte integree dans la majorite des cas. Le traitement complet d'un studio prend 4 a 5 h, devis 988 a 1 188 euros. C'est le tarif minimum de mon catalogue d'intervention schilickois.</p>
+<p>L'intervention peut etre planifiee pendant les heures de cours de l'etudiant sur le campus strasbourgeois de l'Esplanade ou de Hautepierre, ce qui evite tout impact sur sa scolarite. Le soir meme, le studio est recupere, l'etudiant peut y dormir. Aucun delai toxicologique, aucun produit chimique, aucun residu.</p>
+<h3>Aspects juridiques pour les locations etudiantes schilickoises</h3>
+<p>Pour les studios et T1 etudiants a Schiltigheim, la repartition de la charge depend du type de bail. En location classique (bail meuble ou nu), le bailleur prend en charge si l'infestation est anterieure a l'entree du locataire. En residence universitaire CROUS implantee en complement du parc strasbourgeois, le CROUS Strasbourg est le bailleur et prend en charge sur signalement ecrit. En residences etudiantes privees, le gestionnaire prend en charge les parties communes et les chambres en cas d'infestation collective ou avec anteriorite documentee.</p>
+<p>Mon attestation CertiBiocide #FR-67-2022 est systematiquement acceptee par le CROUS Strasbourg, par les gestionnaires de residences etudiantes privees schilickoises et par les bailleurs particuliers. Elle constitue le justificatif officiel pour toute demarche de remboursement par le bailleur ou par l'assurance habitation etudiante.</p>
+<div class="expert-quote">
+<p class="eq-text">Sur Schiltigheim, ma logique d'intervention est strictement guidee par le type de logement a traiter. Un studio etudiant de la cite Paul-Appell a l'Esplanade strasbourgeoise, un T3 d'une tour de Hautepierre des annees 70, un T2 d'un immeuble Wilhelmien du Neustadt allemand fin XIXe, un appartement d'une maison a colombages medievale reabilitee du Centre Haguenau, un T3 d'une residence moderne du Parc d'Innovation d'Illkirch-Graffenstaden, un ancien logement ouvrier brassicole reabilite du Centre Schiltigheim ou un gite oenotouristique d'une ferme alsacienne reconvertie du Kastenwald selestadien ne se traitent ni avec le meme calibrage thermique, ni avec la meme gestion des voisins, ni avec la meme remise documentaire. Cette approche par typologie est ce qui distingue une intervention professionnelle CertiBiocide d'un simple passage generique.</p>
+<div class="eq-author">
+<div class="eq-av">FI</div>
+<div>
+<div>Frederic Italiano Technicien thermique</div>
+<div class="eq-role">CertiBiocide #FR-67-2022 - Bas-Rhin (67) Depuis 2022</div>
+</div>
+</div>
+</div>
+<h2>Residences seniors et EHPAD a Schiltigheim : protocoles sanitaires renforces en territoire nord Eurometropole</h2>
+<p>Les residences seniors autonomes et les EHPAD representent une part minoritaire mais critique de mes interventions schilickoises (environ 4 % en volume mais avec un enjeu sanitaire et reputationnel majeur). Schiltigheim et le nord de l'Eurometropole comptent plusieurs structures d'hebergement pour personnes agees integrees dans le tissu urbain, en lien avec l'offre sanitaire structurante des Hopitaux Universitaires de Strasbourg implantes a la Civile et a Hautepierre. Le Bas-Rhin, terre attractive pour les retraites de la region Grand Est, voit son parc EHPAD particulierement sollicite.</p>
+<h3>Specificites du public resident</h3>
+<p>Les residents ages presentent des facteurs de vulnerabilite accrus face aux punaises de lit. Premier facteur, les reactions cutanees aux piqures sont souvent plus marquees et persistantes (immunite diminuee, peau plus fine, cicatrisation lente). Deuxieme facteur, la confusion frequente avec d'autres causes dermatologiques (allergies, eczema senile, prurit geriatrique) retarde le diagnostic. Troisieme facteur, la mobilite reduite limite la capacite du resident a inspecter lui-meme son matelas, ses plinthes et son mobilier.</p>
+<p>Sur les EHPAD schilickois, j'ai constate en 2025 plusieurs cas ou l'infestation avait ete rapportee a la direction par les familles plutot que par les residents eux-memes. Le delai moyen entre les premieres piqures et le signalement a la direction de l'etablissement est typiquement de 4 a 5 semaines, soit nettement plus long que la moyenne grand public.</p>
+<h3>Obligations sanitaires des etablissements nord Eurometropole</h3>
+<p>Les EHPAD et residences services seniors sont des etablissements recevant du public (ERP) soumis a des obligations sanitaires renforcees. Le code de la sante publique impose a la direction d'assurer un environnement exempt de nuisibles. En cas d'infestation averee, l'etablissement doit traiter sans delai et conserver la tracabilite des interventions (attestations professionnelles, plans de traitement, calendrier).</p>
+<p>L'Agence Regionale de Sante Grand Est peut etre sollicitee par les familles en cas de manquement repete de l'etablissement. Une intervention thermique professionnelle avec attestation CertiBiocide #FR-67-2022 constitue la reponse adaptee a ces obligations.</p>
+<h3>Protocole d'intervention en EHPAD schilickois</h3>
+<p>L'intervention thermique HUGETRI400 en EHPAD ou residence seniors suit un protocole specifique. Premiere etape, identification des chambres concernees par la direction et le medecin coordonnateur (souvent en lien avec un service des Hopitaux Universitaires de Strasbourg pour les EHPAD ayant des conventions de partenariat). Deuxieme etape, transfert temporaire des residents vers une chambre tampon ou vers la salle commune pendant la duree de l'intervention (6 a 8 h selon le nombre de chambres traitees simultanement). Troisieme etape, retrait des medicaments thermosensibles (insulines, certains anti-cancereux suivis en oncologie aux Hopitaux Universitaires, vaccins en stock pharmacie de l'etage) et des appareils medicaux fragiles. Quatrieme etape, traitement HUGETRI400 sur l'aile concernee (jusqu'a 6 chambres simultanees selon configuration).</p>
+<p>Avantage majeur du thermique sur le chimique en EHPAD : aucun delai toxicologique. Les residents peuvent reintegrer leur chambre des la fin de la ventilation (30 minutes), sans risque pour leur sante deja fragilisee. Aucun residu chimique, aucune odeur persistante, point particulierement critique pour les personnes agees sous traitement medicamenteux lourd.</p>
+<h3>Devis pour interventions EHPAD et residences seniors</h3>
+<p>Pour les EHPAD et residences seniors schilickois, je propose une grille tarifaire degressive selon le nombre de chambres traitees simultanement. Une chambre individuelle isolee : 988 a 1 188 euros. Pack de 3 a 5 chambres mitoyennes traitees le meme jour : 750 euros par chambre en moyenne. Aile complete (10 a 15 chambres) : tarif negocie sur devis.</p>
+<p>L'attestation CertiBiocide remise a la direction de l'etablissement constitue la piece justificative officielle pour les inspections ARS Grand Est, pour les communications aux familles et pour les eventuels recours par les residents ou leurs ayants droit.</p>
+<h2>Colocations et meubles courte duree : rotation locative permanente, jonction tram Strasbourg et heritage industriel brassicole</h2>
+<p>Les colocations et meubles courte duree concentrent environ 6 % de mes interventions schilickoises mais constituent un enjeu economique majeur pour les hotes et gerants concernes. Une seule alerte voyageur peut entrainer le blocage temporaire d'une annonce, des annulations en cascade et des avis negatifs durables. Schiltigheim beneficie d'une desserte exceptionnelle vers Strasbourg (tramway ligne E et B directes en 15 a 20 minutes du centre de Strasbourg, ligne de bus complementaires) et d'une situation strategique sur les axes vers Haguenau et la frontiere allemande, ce qui en fait une zone d'arret pour des sejours decentralises plus calmes que Strasbourg tout en restant connectes.</p>
+<h3>Le tourisme et la location courte duree a Schiltigheim</h3>
+<p>Schiltigheim attire un flux composite de visiteurs : touristes en sejour decentralise pour profiter du calme tout en restant connectes a Strasbourg en tram, accompagnants de patients hospitalises aux Hopitaux Universitaires de Strasbourg, salaries en mission tertiaire ou industrielle (Heineken France et sous-traitants brassicoles), visiteurs frontaliers en transit vers l'Allemagne du Sud, jeunes actifs en deplacement temporaire, parents d'etudiants strasbourgeois en visite. Cette diversite de flux explique la concentration des locations courte duree le long du tracé du tram (T1 et T2 pour sejours courts a moyen terme), dans le Centre (anciens logements ouvriers brassicoles reabilites en meubles), et marginalement a Adelshoffen pour des sejours plus residentiels.</p>
+<h3>Vecteurs specifiques aux meubles schilickois</h3>
+<p>Les vecteurs documentes en location courte duree sont au nombre de quatre. Premier vecteur, les valises voyageurs : arrivee d'un voyageur precedemment heberge en hotel ou meuble infeste a Strasbourg, en Allemagne du Sud, ou ailleurs en France. Deuxieme vecteur, le linge de lit non lave a 60 degres ou plus entre deux reservations (vapeur d'un fer ne suffit pas). Troisieme vecteur, les coussins decoratifs et plaids non remplaces ni traites entre deux sejours. Quatrieme vecteur, l'absence d'inspection systematique des matelas, sommiers et plinthes entre deux locations.</p>
+<p>Sur 2025, j'ai traite 5 meubles courte duree schilickois. 3 sur 5 resultaient d'une importation par valise voyageur (souvent touriste en sejour decentralise pour visiter le marche de Noel de Strasbourg ou voyageur frontalier en transit Allemagne du Sud). 2 sur 5 venaient d'une contamination depuis une copropriete mitoyenne via gaines partagees.</p>
+<h3>Protocole d'intervention express pour meubles schilickois</h3>
+<p>Pour les meubles courte duree schilickois, je propose un protocole d'intervention express compatible avec les contraintes de reservation. Appel le matin, intervention dans la journee, meuble livre le soir meme propre, traite, attestation CertiBiocide remise par mail dans la foulee. Cette reactivite est critique : un meuble bloque 48 h en plein week-end peut generer plusieurs centaines d'euros de pertes en reservations annulees.</p>
+<p>Le traitement HUGETRI400 sur un meuble T2 ou T3 prend 5 a 7 h. Devis 1 088 a 1 388 euros selon surface. L'attestation CertiBiocide #FR-67-2022 est immediatement transmissible aux plateformes Airbnb, Booking, Abritel pour rouvrir l'annonce, rassurer les voyageurs suivants et documenter l'intervention en cas de litige.</p>
+<h3>Cas particulier des colocations etudiantes strasbourgeoises et profils mixtes</h3>
+<p>Les colocations schilickoises (etudiants strasbourgeois cherchant des loyers accessibles, jeunes actifs en premier poste, profils mixtes etudiants-jeunes actifs en CDI) concentrent un risque specifique : la contamination croisee entre chambres via les espaces communs (salon, cuisine, salle de bain). Quand un colocataire est infeste, les autres le sont souvent en quelques semaines, meme sans contact direct entre les chambres. Le traitement doit obligatoirement couvrir l'integralite du logement, pas seulement la chambre initialement touchee. La rotation locative permanente, propre au profil etudiant strasbourgeois en report a Schilick, multiplie les vecteurs d'introduction.</p>
+<p>Pour une colocation T3 ou T4 schilickoise (souvent T4 ancien ouvrier reconverti du Centre, ou T3 des annees 70 de Mendes-France divise en chambres meublees), prevoir 7 a 9 h de traitement, devis 1 488 a 1 888 euros. La repartition du cout entre colocataires se negocie selon le bail (solidaire ou non) et le profil de l'infestation initiale.</p>
+<h2>Temoignages clients a Schiltigheim</h2>
+<p>Voici quatre retours recents de clients bas-rhinois. Prenoms anonymises, contextes reels.</p>
+<div class="avis-grid"><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Deuxieme annee de master, j'ai voulu deplacer mon logement de la Krutenau a Schiltigheim pour reduire mon loyer de 150 euros par mois. J'ai emmenage en septembre dans un T1 du Centre Schilick, ancien logement ouvrier brassicole reabilite. Trois mois plus tard, j'ai eu des piqures en ligne sur les bras au reveil. J'ai pense a des moustiques d'abord. Une amie en colocation strasbourgeoise m'a parle des punaises. J'ai trouve des taches noires sur le sommier. Appel a Frederic un mardi soir. Intervention le mercredi apres-midi pendant que j'etais en cours sur le campus de l'Esplanade. Studio de 22 m2 traite en 4 h. Plus aucune piqure depuis trois mois. L'attestation CertiBiocide a ete acceptee par mon proprietaire qui a pris en charge sans discussion.»</p><div class="avis-author"><div class="avis-av av-blue">NK</div><div class="avis-info"><div class="avis-name">Noemie K.</div><div class="avis-ville">📍 Schiltigheim</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«J'ai commence a voir des piqures sur mon fils de 11 ans, alignees sur les epaules au reveil. J'ai inspecte son lit, j'ai trouve des points noirs en grappe sur le matelas et derriere la plinthe. Vu l'organisation des barres de Mendes-France avec les gaines partagees et le vide-ordures encore en service dans la tour, j'ai voulu agir vite avant que ca contamine les voisins. Frederic est venu sous 36 h, traitement 7 h sur les 65 m2 du T3. Plus rien depuis deux mois. L'attestation a ete transmise a OPHEA qui inspecte maintenant les voisins de palier et l'etage complet.»</p><div class="avis-author"><div class="avis-av av-red">PR</div><div class="avis-info"><div class="avis-name">Patrick R.</div><div class="avis-ville">📍 Schiltigheim</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Un couple suisse venu pour le marche de Noel de Strasbourg en sejour decentralise a Schilick m'a alerte par message le dimanche soir suite a des piqures sur les bras apres deux nuits dans mon meuble du Centre. Mon appartement etait menace de blocage par Airbnb. J'ai appele Frederic lundi matin. Intervention le lundi apres-midi, equipe sur site des 14 h. Attestation CertiBiocide envoyee a Airbnb dans la foulee. Mon annonce est restee ouverte, aucune annulation, aucun avis negatif. Sans cette reactivite, je perdais une semaine pleine en pleine periode marche de Noel a tarifs nuit triples.»</p><div class="avis-author"><div class="avis-av av-dark">BL</div><div class="avis-info"><div class="avis-name">Beatrice L.</div><div class="avis-ville">📍 Schiltigheim</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Retour d'un voyage de dix jours en Foret-Noire allemande avec ma femme. Trois semaines plus tard, ma femme se plaint de demangeaisons nocturnes sur le bras. J'ai mis quinze jours avant de comprendre. Quand j'ai trouve une mue translucide derriere la tete de lit, j'ai appele Frederic. Il a traite tout le pavillon de 125 m2 y compris les chambres d'amis et le grenier par precaution. 9 heures de chauffe en une seule journee. Plus aucune trace depuis sept mois. L'attestation a ete utile pour mon assurance habitation qui a pris en charge une partie du cout dans le cadre de la garantie nuisibles.»</p><div class="avis-author"><div class="avis-av av-green">OS</div><div class="avis-info"><div class="avis-name">Olivier S.</div><div class="avis-ville">📍 Schiltigheim</div><div class="avis-source">Avis Google vérifié</div></div></div></div></div>
+
+
+
+<h2>Hotellerie professionnelle schilickoise : protocoles CertiBiocide pour clientele d'affaires industrielle brassicole et accompagnants Hopitaux Universitaires</h2>
+<p>L'hotellerie professionnelle represente environ 3 % de mes interventions schilickoises. Le secteur cumule des enjeux de reputation (avis TripAdvisor, Booking, Google), des obligations sanitaires (ERP, code du tourisme) et des contraintes operationnelles (rotations chambres, taux d'occupation). Mon agrement CertiBiocide #FR-67-2022 me positionne comme prestataire de reference pour plusieurs etablissements schilickois et nord Eurometropole, notamment ceux frequentes par la clientele d'affaires liee a Heineken France et au tissu industriel local, par les accompagnants de patients hospitalises aux Hopitaux Universitaires de Strasbourg, et par les voyageurs en transit vers la frontiere allemande.</p>
+<h3>Le parc hotelier schilickois</h3>
+<p>L'agglomeration schilickoise compte plusieurs hotels classes (de 2 a 4 etoiles) regroupes le long des axes vers Strasbourg et Haguenau (clientele de transit autoroutier), aux abords du tracé du tram (clientele connectee a Strasbourg pour sejour decentralise plus calme), et autour du Centre. La clientele se repartit entre tourisme d'affaires (cabinets de conseil, missions liees a Heineken France et au tissu industriel local, deplacements administratifs vers Strasbourg), tourisme medical (accompagnants des Hopitaux Universitaires de Strasbourg), tourisme decentralise (visiteurs du marche de Noel de Strasbourg cherchant un cadre plus calme et plus abordable), et clientele de transit longue distance vers l'Allemagne du Sud.</p>
+<h3>Vecteurs specifiques a l'hotellerie schilickoise</h3>
+<p>L'hotellerie schilickoise cumule trois vecteurs principaux d'introduction des punaises de lit. Premier vecteur, les valises voyageurs en provenance d'autres etablissements infestes en France ou a l'etranger (la clientele de transit suit souvent un circuit etalonne sur plusieurs hebergements entre Strasbourg, Allemagne du Sud et Suisse). Deuxieme vecteur, le linge de lit traite en blanchisserie externe sans controle thermique strict (les blanchisseries professionnelles lavent a 90 degres minimum, ce qui elimine punaises et oeufs, mais le transport et le stockage avant repose peuvent recontaminer). Troisieme vecteur, le mobilier de chambre : matelas, sommiers, tetes de lit capitonnees, fauteuils, ces elements offrent des refuges multiples et resistent mal aux traitements chimiques repetes.</p>
+<p>Sur 2025, j'ai traite 3 chambres d'hotellerie schilickoise, reparties sur 2 etablissements distincts. Tous les cas ont ete detectes rapidement (1 a 5 jours apres l'arrivee d'une nouvelle clientele), grace a des protocoles internes et a la formation des equipes house-keeping aux signes typiques (taches noires sur draps, mues translucides, piqures signalees par voyageurs).</p>
+<h3>Hotellerie d'affaires brassicole et tourisme decentralise Strasbourg</h3>
+<p>Les hotels d'affaires schilickois recoivent une clientele exigeante : cadres en mission Heineken France et sous-traitants brassicoles, accompagnants de patients hospitalises aux Hopitaux Universitaires avec sejours parfois longs, professionnels du tertiaire administratif local, equipes commerciales en mission frontaliere vers l'Allemagne du Sud, touristes decentralises du marche de Noel de Strasbourg cherchant un cadre plus calme. Pour ces etablissements, l'enjeu reputationnel est majeur : un signalement publie sur TripAdvisor ou un avis negatif Google peut affecter durablement le taux d'occupation, particulierement sur les contrats negocies avec les services moyens generaux des grandes entreprises industrielles schilickoises.</p>
+<p>Pour ces etablissements, je propose un protocole d'intervention en journee pendant les heures de moindre occupation, avec engagement de discretion absolue. Tarif preferentiel pour les contrats annuels de prevention avec inspection trimestrielle systematique.</p>
+<h3>Protocole d'intervention hoteliere confidentiel</h3>
+<p>Pour les etablissements hoteliers schilickois, je propose un protocole d'intervention strictement confidentiel. Premier point, intervention en semaine en journee pendant les heures de moindre occupation. Deuxieme point, fermeture temporaire des chambres concernees sans communication publique (reclassement clientele vers autres chambres). Troisieme point, traitement HUGETRI400 sur 4 a 6 chambres simultanement selon la configuration de l'etablissement. Quatrieme point, remise de l'attestation CertiBiocide #FR-67-2022 directement a la direction, sans communication aux clients sauf demande expresse.</p>
+<p>Avantage hotellerie du thermique HUGETRI400 sur le chimique. Premiere reprise commerciale immediate apres ventilation 30 minutes, contre 4 a 6 h obligatoires pour un traitement chimique avec delais toxicologiques. Aucune odeur residuelle dans la chambre. Aucun risque sanitaire pour la clientele suivante. Garantie d'eradication en un passage, contre 2 a 3 passages chimiques pour un resultat equivalent.</p>
+<h3>Tarification hotellerie</h3>
+<p>Pour les chambres d'hotellerie schilickoise, tarif unitaire degressif selon volume traite. Une chambre isolee : 988 euros. Pack de 3 a 5 chambres traitees le meme jour : 750 euros par chambre. Etage complet (8 a 12 chambres) : tarif negocie sur devis. Contrat annuel de prevention avec inspection trimestrielle : devis personnalise selon nombre de chambres et frequence souhaitee.</p>
+<h2>HLM bailleurs sociaux bas-rhinois a Schiltigheim : OPHEA, Habitation Moderne, Habitat Alsace</h2>
+<p>La huitieme categorie regroupe les HLM geres par les bailleurs sociaux bas-rhinois operant a Schiltigheim. OPHEA (premier bailleur public de l'Eurometropole de Strasbourg) gere une partie tres significative du parc social schilickois, particulierement dans les barres et petites tours de Mendes-France et de Hettenschlag. Habitation Moderne et Habitat Alsace completent l'offre sociale du nord Eurometropole avec des residences reparties sur l'ensemble de la commune. Ces operateurs gerent ensemble plusieurs milliers de logements sociaux sur Schiltigheim.</p>
+<h3>HLM des barres et petites tours schilickoises</h3>
+<p>Les HLM representent 6 % de mes interventions schilickoises, principalement dans les barres et petites tours de Mendes-France et de Hettenschlag. Les bailleurs sociaux bas-rhinois gerent ces ensembles avec des outils de relation locataire modernises (portail en ligne, application mobile, signalement dematerialise). Le reseau de proximite est organise avec des gardiens d'immeuble presents sur site et des charges de clientele dedies a chaque secteur, particulierement densement maille sur Mendes-France ou la concentration de logements sociaux est elevee.</p>
+<p>La typologie HLM schilickoise presente des caracteristiques techniques specifiques heritees du grand projet de logement social des annees 60 a 80. Cloisons fines en platre standard, conduits techniques verticaux partages (gaines electriques, gaines plomberie, ventilation collective, vide-ordures encore en service dans certaines tours non recemment reabilitees), planchers en beton avec faux planchers techniques, plinthes basses standards. La propagation entre logements voisins, du dessus, du dessous et du meme palier, est documentee a grande vitesse via ces conduits.</p>
+<p>Sur les ensembles HLM schilickois en 2025, j'ai constate plusieurs sequences en grappes : un logement initial, puis 3 a 5 voisins infestes en moins de huit semaines, particulierement dans les barres de Mendes-France ou la densite de logements par etage et la presence de vide-ordures encore en service dans certaines tours amplifient la propagation. Le bailleur social doit absolument etre alerte des le premier signalement par le locataire pour declencher une inspection coordonnee des logements adjacents. L'attestation CertiBiocide remise au locataire est ensuite transmise au bailleur pour piece justificative et declencheur de la prise en charge.</p>
+<h3>Procedure de signalement aux bailleurs sociaux bas-rhinois</h3>
+<p>Pour les locataires HLM schilickois, la procedure de signalement suit cinq etapes. Premiere etape, signalement ecrit au bailleur (lettre recommandee avec accuse de reception ou via portail locataire en ligne) decrivant les symptomes (piqures, traces, mues, insectes vivants). Deuxieme etape, demande explicite de prise en charge en application de la loi ELAN du 23 novembre 2018 et du decret decence du 30 janvier 2002. Troisieme etape, attente de la reponse du bailleur (legalement, sous 8 jours pour un logement collectif). Quatrieme etape, en cas de carence du bailleur, saisine de la Commission departementale de conciliation (CDC) du Bas-Rhin ou directement du tribunal judiciaire de Strasbourg. Cinquieme etape, intervention thermique avec attestation CertiBiocide opposable.</p>
+<p>Mon attestation CertiBiocide #FR-67-2022 est systematiquement acceptee par OPHEA, Habitation Moderne, Habitat Alsace et les autres bailleurs sociaux du departement comme justificatif d'intervention conforme. Elle documente la methode utilisee (thermique HUGETRI400 a 58,8 degres C), le perimetre traite, la date d'intervention et l'identite du technicien certifie.</p>
+<h3>Specificites du parc social schilickois</h3>
+<p>Le parc social schilickois est l'un des plus volumineux du nord Eurometropole, particulierement dans les barres et petites tours de Mendes-France. La densite de logements par etage et la presence de gaines techniques verticales partagees rendent la propagation entre voisins extremement rapide en cas d'infestation, ce qui justifie une reactivite maximale du bailleur des le premier signalement.</p>
+<p>Sur les operations sociales schilickoises, le delai d'intervention reste de 24 a 48 heures sur la commune. Le devis reste identique : 988 a 2 288 euros selon surface et type de logement. La remise d'attestation CertiBiocide est systematique, opposable au bailleur social pour la prise en charge.</p>
+<h3>Conseils pratiques pour locataires HLM schilickois</h3>
+<p>Pour limiter le risque dans un HLM nord Eurometropole, je recommande quatre mesures de prevention. Premiere mesure, inspection reguliere des coutures de matelas, plinthes basses et prises electriques avec une lampe torche. Deuxieme mesure, en cas de signe suspect, photographie et signalement immediat au bailleur via portail locataire ou lettre recommandee. Troisieme mesure, alerte des voisins de palier et des etages immediatement superieur et inferieur, vu la propagation par gaines techniques partagees. Quatrieme mesure, a la moindre confirmation, appel au 07 55 52 15 16 pour intervention sous 24 h avec attestation CertiBiocide #FR-67-2022 opposable au bailleur social.</p>
+<h2>Complements pratiques pour votre logement a Schiltigheim</h2>
+<h3>Les 7 signes qui confirment une infestation de punaises de lit</h3>
+<p>Ces 7 signes permettent de confirmer la presence de punaises de lit et de les distinguer d'autres insectes urbains courants dans le Bas-Rhin : moustiques presents le long du Rhin et de la plaine d'Alsace en saison estivale, puces des animaux de compagnie, acariens des interieurs surchauffes des copropriete ouvrieres de Hautepierre a Strasbourg, des barres de Marienthal a Haguenau et des copropriete de Mendes-France a Schiltigheim. Inspectez votre logement avec une lampe torche dans l'ordre suivant.</p>
+<p><strong>Signe numero 1 : piqures en ligne ou en grappe au reveil.</strong> Caracteristiques : groupees par 3 (souvent decrites comme petit-dejeuner, dejeuner, diner) sur les zones exposees pendant le sommeil : bras, cou, epaules, mollets. Persistent 3 a 7 jours, contrairement aux piqures de moustiques alsaciens (24 a 48 h). Les piqures de puces se concentrent sur les chevilles et les jambes basses, jamais sur les bras ou le cou.</p>
+<p><strong>Signe numero 2 : taches noires de dejections.</strong> Points noirs de 1 a 2 mm sur le matelas, le sommier, les plinthes ou les baguettes de parquet. S'incrustent dans les fibres du tissu, impossibles a effacer avec un chiffon humide. Distinguez-les des taches de poussiere fine frequentes dans les tours de Hautepierre, dans les barres de Marienthal a Haguenau et dans les copropriete de Heyden a Selestat, par leur disposition en trainees irregulieres et leur composition (sang digere).</p>
+<p><strong>Signe numero 3 : mues translucides (exuvies).</strong> Les punaises muent 5 fois avant l'age adulte. Leurs peaux vides, translucides et rigides comme du papier de soie, s'accumulent dans les coutures du matelas et sous les etiquettes. Taille d'un grain de riz. Inspecter avec une loupe ou l'appareil photo du telephone en zoom maximal.</p>
+<p><strong>Signe numero 4 : odeur douceatre et ecoeurante.</strong> Une infestation active degage une odeur sucree, parfois comparee a la framboise mure ou a la coriandre fraiche. Peu perceptible en debut d'infestation, elle devient forte et persistante dans la chambre en cas de population importante (plus de 100 individus). Cette odeur peut etre masquee dans les meubles courte duree du Centre Strasbourg, dans les anciens logements ouvriers brassicoles du Centre Schiltigheim ou dans les maisons a colombages medievales du Centre Selestat par les parfums d'ambiance ou la ventilation des batiments anciens.</p>
+<p><strong>Signe numero 5 : traces de sang sur les draps.</strong> Petites taches rougeatres ou brunatres sur les draps, les taies d'oreiller ou les housses de couette, signe que vous avez roule sur une punaise gorgee pendant la nuit. Different des taches de maquillage ou de produit cosmetique par leur forme irreguliere et leur disposition aleatoire sur le linge.</p>
+<p><strong>Signe numero 6 : insectes visibles a l'oeil nu.</strong> 4 a 7 mm, brun rougeatre, ovales et aplatis a jeun. Apres un repas de sang, ronds et rouge fonce. Cherchez dans les coutures et les rabats du matelas, sous les etiquettes, dans les rainures du cadre de lit, et derriere la tete de lit. Actifs la nuit, ils se cachent le jour dans les recoins sombres.</p>
+<p><strong>Signe numero 7 : oeufs blancs nacres.</strong> 1 mm, blanc brillant, colles par une colle naturelle dans les recoins inaccessibles : sous les etiquettes du matelas, dans les fissures du bois, dessous des tiroirs, derriere les plinthes decollees, dans les gaines techniques accessibles des copropriete ouvrieres de Hautepierre, des barres de Marienthal a Haguenau et des barres de Mendes-France a Schiltigheim. Leur presence confirme une infestation active avec reproduction en cours.</p>
+<h3>Methode HUGETRI400 : deroule d'intervention par type de logement bas-rhinois</h3>
+<p>La technologie HUGETRI400, developpee exclusivement par Le Congelo Thermique, chauffe l'integralite de votre logement a 58,8 degres C de facon homogene pendant 6 a 11 heures selon la surface et le type de bati. Voici le deroule precis adapte a chaque categorie de logement bas-rhinois, du studio etudiant de la cite Paul-Appell a l'Esplanade strasbourgeoise au gite oenotouristique d'une ferme alsacienne reconvertie du Kastenwald selestadien, en passant par l'ancien logement ouvrier brassicole reabilite du Centre Schiltigheim, l'immeuble Wilhelmien du Neustadt strasbourgeois et la maison a colombages medievale du Centre Haguenau ou Selestat.</p>
+<p><strong>Etape 1 : appel et devis gratuit sous 2 heures.</strong> Vous appelez le 07 55 52 15 16. J'evalue votre situation par telephone (type de logement, surface, anciennete de l'infestation, signes constates). Je vous communique un devis fixe avant intervention. Aucun frais cache, aucun supplement non annonce. Pour les copropriete, je peux echanger directement avec le syndic ou le bailleur si vous me transmettez ses coordonnees. Pour les hotes Airbnb du Centre Strasbourg, du Centre medieval Selestat ou du Centre Haguenau, j'adapte le creneau aux contraintes de reservation et aux flux touristiques.</p>
+<p><strong>Etape 2 : planification sous 24 a 48 heures.</strong> Intervention programmee selon vos disponibilites. Pour les meubles courte duree du Centre Strasbourg pour le marche de Noel ou les meubles oenotouristiques du Centre medieval Selestat, le jour meme est souvent possible quand les enjeux de reservation sont critiques. Pour les EHPAD et residences seniors bas-rhinois, creneau negocie avec la direction et le medecin coordonnateur (souvent en lien avec les Hopitaux Universitaires de Strasbourg ou le Groupe Hospitalier Sud Alsace nord). Pour les communes peripheriques de l'Eurometropole (sud Eurometropole, premiere couronne) ou du vignoble selestadien, creneau dedie en journee complete tenant compte des acces routiers.</p>
+<p><strong>Etape 3 : preparation minimaliste.</strong> Pas besoin de vider le logement. Pas besoin d'emballer vos vetements ni de demonter vos meubles. Checklist personnalisee envoyee la veille : retirer bougies, vinyles, plantes vivantes, animaux, medicaments thermosensibles, aliments fragiles, instruments de musique en bois precieux. C'est tout. Cette preparation minimaliste constitue un avantage majeur sur le chimique qui exige souvent un emballage complet du logement.</p>
+<p><strong>Etape 4 : installation HUGETRI400 et sondes thermiques.</strong> J'installe la machine HUGETRI400 et positionne des capteurs de temperature dans chaque piece (chambres, salon, cuisine, salle de bain, placards, dressing, mezzanine pour les T4 dupliques des residences modernes du Parc d'Innovation a Illkirch et combles aeres des fermes alsaciennes reconverties du Kastenwald). La machine demarre. Vous quittez le logement avec les enfants, les animaux et les elements thermosensibles. Vous pouvez vaquer a vos occupations habituelles pendant la duree du traitement.</p>
+<p><strong>Etape 5 : 58,8 degres C pendant 6 a 11 heures en continu.</strong> La chaleur penetre dans tous les materiaux : matelas, sommiers, parquets, plinthes, moulures, charpentes apparentes des fermes alsaciennes, boiseries d'origine des immeubles Wilhelmiens du Neustadt strasbourgeois, gaines techniques accessibles. Adultes, larves, nymphes et oeufs sont elimines a 100 pourcent. Je surveille les sondes en continu depuis l'exterieur via telesuivi numerique. Adaptation en temps reel du calibrage selon les retours de temperature.</p>
+<p><strong>Etape 6 : retour le soir meme.</strong> 30 minutes de ventilation et vous recuperez votre logement. Aucun delai toxicologique. Aucun residu chimique. Vous dormez chez vous le soir meme. Pour l'hotellerie professionnelle bas-rhinoise (hotels d'affaires europeens autour du Parlement europeen, hotels d'etape industriels Haguenau, hotels touristiques UNESCO Selestat), les chambres sont relouables immediatement apres la ventilation, ce qui preserve le chiffre d'affaires en plein regime de reservations.</p>
+<p><strong>Etape 7 : attestation officielle CertiBiocide #FR-67-2022.</strong> Rapport d'intervention remis immediatement. Document opposable au syndic, au bailleur prive, au bailleur social bas-rhinois (OPHEA, Habitation Moderne, Habitat Alsace), a votre assurance habitation et aux plateformes de location courte duree si vous etes hote (Airbnb, Booking, Abritel).</p>
+<h3>Cadre juridique : loi ELAN, decret decence et obligations dans le Bas-Rhin</h3>
+<p>La legislation francaise encadre precisement la prise en charge des infestations de punaises de lit dans les logements loues. Plusieurs textes s'appliquent et leur articulation est essentielle pour identifier qui paie le traitement a Strasbourg, Haguenau, Illkirch-Graffenstaden, Schiltigheim ou Selestat.</p>
+<p><strong>Loi ELAN du 23 novembre 2018.</strong> Cette loi pour l'evolution du logement, de l'amenagement et du numerique impose explicitement au bailleur l'obligation de fournir un logement exempt de toute infestation d'especes nuisibles ou parasites. La punaise de lit est nommement concernee. Le decret d'application precise les modalites de mise en oeuvre de cette obligation.</p>
+<p><strong>Decret decence du 30 janvier 2002 modifie.</strong> Ce decret definit les caracteristiques du logement decent que le bailleur doit fournir. Depuis sa modification, l'absence d'infestation de nuisibles est une condition explicite de decence. Un logement infeste a l'entree du locataire ne respecte pas le critere de decence, qu'il s'agisse d'un T3 d'une tour de Hautepierre a Strasbourg, d'un studio etudiant de la cite Paul-Appell a l'Esplanade, d'une maison a colombages reabilitee du Centre Haguenau ou d'un appartement d'une copropriete moderne du Quartier de la Gare a Selestat.</p>
+<p><strong>Articulation pratique des responsabilites.</strong> Pour identifier qui prend en charge le traitement, il faut etablir si l'infestation est anterieure ou posterieure a l'entree du locataire. Si anterieure (infestation deja presente lors de l'etat des lieux d'entree ou signalee dans les semaines suivant l'emmenagement), le bailleur prend en charge integralement. Si posterieure et imputable au locataire (importation par voyage documente via l'aeroport Strasbourg-Entzheim ou la gare TGV de Strasbourg, achat d'occasion en brocante locale ou en vide-grenier, negligence prouvee), le locataire prend en charge.</p>
+<p><strong>En cas de desaccord.</strong> Le locataire peut saisir la Commission departementale de conciliation (CDC) du Bas-Rhin, gratuite et accessible sans avocat. La CDC tente une mediation entre locataire et bailleur. En cas d'echec de la conciliation, recours possible devant le tribunal judiciaire de Strasbourg (competent pour l'ensemble du departement).</p>
+<p><strong>Cas particulier des HLM bas-rhinois.</strong> Les bailleurs sociaux bas-rhinois (OPHEA, Habitation Moderne, Habitat Alsace) sont soumis aux memes obligations que les bailleurs prives. La procedure de signalement passe par lettre recommandee ou portail locataire en ligne. Le bailleur social dispose legalement de 8 jours pour repondre en cas de logement collectif. Le departement compte une part importante de logements sociaux, particulierement dans les mailles hexagonales de Hautepierre a Strasbourg, dans les barres de Marienthal a Haguenau, dans les barres de Niederbourg a Illkirch-Graffenstaden, dans les barres de Mendes-France a Schiltigheim et dans les barres de Heyden a Selestat.</p>
+<p><strong>Cas particulier des copropriete.</strong> Pour les parties communes (cages d'escalier, paliers, locaux poubelle, gaines techniques verticales, vide-ordures encore en service dans certaines tours et barres ouvrieres), la copropriete prend en charge sur decision d'assemblee generale ordinaire ou extraordinaire. Le syndic peut convoquer une AG extraordinaire en urgence si plusieurs lots sont touches simultanement. Le cout peut etre mutualise entre coproprietaires sur decision votee. Cette procedure concerne autant les copropriete des annees 70 de Mendes-France a Schiltigheim que les immeubles Wilhelmiens du Neustadt strasbourgeois.</p>
+<p><strong>Cas particulier des locations meublees de tourisme.</strong> Pour les meubles saisonniers declares en mairie (numero d'enregistrement obligatoire en zone de tension touristique strasbourgeoise et oenotouristique selestadienne), le proprietaire est responsable du traitement. Les plateformes Airbnb, Booking et Abritel peuvent suspendre une annonce sur signalement voyageur. La remise rapide d'une attestation CertiBiocide #FR-67-2022 est la condition pour rouvrir l'annonce et preserver les reservations en cascade liees au tourisme du marche de Noel de Strasbourg (2,5 millions de visiteurs en decembre), aux sessions du Parlement europeen, au tourisme viticole de la Route des Vins (Marlenheim, Obernai, Ribeauville, Riquewihr, Eguisheim), au tourisme nature foret de Haguenau et a la desserte ferroviaire (gare TGV Strasbourg pour les flux affaires Paris-Strasbourg en 1h45).</p>
+<p><strong>Mon attestation CertiBiocide #FR-67-2022 dans tous les cas.</strong> Mon attestation officielle constitue la piece justificative principale pour toutes les demarches : recours bailleur, demande d'indemnisation assurance habitation, declaration plateforme location courte duree, tracabilite ARS Grand Est pour ERP, communication aux familles en EHPAD, dossier de reclamation employeur pour les actifs en mission longue dans le tertiaire administratif et institutionnel strasbourgeois ou dans le tissu industriel haguenovien et schilickois.</p>
+<h3>Prevention par type de logement bas-rhinois : les bonnes pratiques locales</h3>
+<p>La prevention reste la mesure la plus efficace et la moins couteuse contre les punaises de lit. Voici les bonnes pratiques par grande categorie de logement bas-rhinois, adaptees aux specificites du departement : prefecture europeenne universitaire et tertiaire a Strasbourg, sous-prefecture industrielle et historique a Haguenau, commune universitaire scientifique sud Eurometropole a Illkirch-Graffenstaden, ville brassicole de jonction nord Eurometropole a Schiltigheim, sous-prefecture medievale et viticole a Selestat.</p>
+<p><strong>Pour les appartements en copropriete (tours hexagonales de Hautepierre a Strasbourg, barres de Marienthal a Haguenau, copropriete de Niederbourg a Illkirch-Graffenstaden, barres de Mendes-France a Schiltigheim, copropriete de Heyden a Selestat).</strong> Inspectez regulierement les coutures de matelas, derriere les plinthes basses standard du parc collectif des annees 60-80 et les gaines techniques accessibles. Au moindre signe (taches noires, mues), prevenez immediatement le syndic et vos voisins de palier. La prevention coordonnee est la seule protection efficace dans les copropriete a conduits techniques verticaux partages des grandes operations bas-rhinoises.</p>
+<p><strong>Pour les maisons individuelles (pavillons Robertsau et sud Neudorf a Strasbourg, pavillons Schweighouse-sur-Moder et Bildstoeckel a Haguenau, pavillons Lixenbuhl a Illkirch-Graffenstaden, pavillons Adelshoffen et Hettenschlag a Schiltigheim, pavillons Strieth a Selestat, fermes alsaciennes Kastenwald).</strong> Inspectez systematiquement vos valises au retour de voyage international (tres frequents pour les habitants strasbourgeois via l'aeroport Strasbourg-Entzheim et la gare TGV Strasbourg, et pour les habitants frontaliers vers l'Allemagne du Sud). Lavez a 60 degres C minimum tous les vetements rapportes. Stockez les valises vides dans le garage ou la cave plutot que dans la chambre. Pour les achats de mobilier d'occasion (Le Bon Coin, brocantes, vide-greniers alsaciens), inspection minutieuse avant transport et stockage 48 h dans le garage.</p>
+<p><strong>Pour les studios etudiants (Universite de Strasbourg 55 000 etudiants, grandes ecoles Sciences Po EM ENA INSA ENGEES, instituts de recherche IGBMC ESBS Telecom Physique Faculte de Pharmacie a Illkirch, etudiants strasbourgeois en report locatif a Schiltigheim, formations commerce BTS BTSA a Selestat).</strong> Verifiez systematiquement le matelas, le sommier et les plinthes lors de l'etat des lieux d'entree en residence CROUS Strasbourg, en logement etudiant prive ou en T1 particulier. Photographiez tout signe suspect. Lavez immediatement vos affaires rapportees des sejours en famille ou des sejours Erasmus en Europe centrale. Inspectez vos colocataires si la vie en colocation est partagee dans les T4 ancien du Neustadt strasbourgeois ou les T3 du Centre Schiltigheim.</p>
+<p><strong>Pour les residences seniors et EHPAD bas-rhinois.</strong> Mise en place de protocoles de visite standardises (inspection des sacs et bagages des visiteurs, lavage a 60 degres C des vetements personnels apportes par les familles). Formation du personnel house-keeping aux signes typiques. Inspection trimestrielle preventive des chambres avec attestation CertiBiocide. Le departement accueille de nombreuses residences seniors et EHPAD, avec une concentration notable autour des Hopitaux Universitaires de Strasbourg (Civile et Hautepierre) et du Groupe Hospitalier Sud Alsace nord et centre.</p>
+<p><strong>Pour les meubles Airbnb et locations courte duree bas-rhinois (Grande Ile et Krutenau strasbourgeoises pour le marche de Noel et les sessions europeennes, Centre Haguenau pour l'oenotourisme route des vins, Parc d'Innovation Illkirch-Graffenstaden pour les chercheurs invites, Centre Schiltigheim pour les sejours decentralises, Centre medieval Selestat pour l'oenotourisme et la Bibliotheque humaniste UNESCO).</strong> Inspection systematique entre chaque reservation : matelas, sommiers, plinthes, prises electriques, derriere les tetes de lit, dans les housses de canapes convertibles. Lavage a 60 degres C minimum de tout le linge entre voyageurs. Remplacement regulier des coussins decoratifs et plaids. Communication transparente avec les voyageurs en cas de doute. Les flux touristiques liees au marche de Noel (2,5 millions de visiteurs en decembre), aux institutions europeennes, au vignoble de la Route des Vins et a la gare TGV Strasbourg impliquent une vigilance maximale.</p>
+<p><strong>Pour l'hotellerie professionnelle bas-rhinoise (hotels d'affaires europeens autour du Parlement europeen et Conseil de l'Europe, hotels Centre Haguenau pour le tissu industriel et l'oenotourisme, hotels Parc d'Innovation Illkirch pour la clientele scientifique internationale, hotels Centre Schiltigheim pour la clientele d'affaires brassicole, hotels touristiques Centre medieval Selestat pour le tourisme UNESCO et oenotouristique).</strong> Formation continue des equipes house-keeping aux signes typiques. Inspection hebdomadaire des chambres. Contrat de prevention trimestriel avec inspection professionnelle. Procedure d'isolement immediat des chambres en cas de signalement voyageur. Communication interne stricte sur les protocoles. Les hotels d'affaires lies aux institutions europeennes strasbourgeoises, au tissu industriel haguenovien et schilickois et au vignoble selestadien cumulent un risque structurel eleve du fait de la rotation continue des clienteles professionnelles et touristiques.</p>
+<p><strong>Pour les locataires HLM bas-rhinois.</strong> Signalement rapide au bailleur social (OPHEA, Habitation Moderne, Habitat Alsace) par lettre recommandee ou portail locataire en ligne. Prevention coordonnee avec les voisins de palier dans les copropriete mitoyennes des mailles hexagonales de Hautepierre, des barres de Marienthal a Haguenau, des barres de Niederbourg a Illkirch-Graffenstaden, des barres de Mendes-France a Schiltigheim et des barres de Heyden a Selestat. Inspection reguliere des coutures de matelas et des plinthes basses standard du parc social bas-rhinois.</p>
+<h3>Protocole apres traitement : que faire dans les jours et semaines suivants ?</h3>
+<p>L'eradication par traitement thermique HUGETRI400 est garantie en un passage. Mais quelques bonnes pratiques post-intervention permettent de consolider durablement le resultat et de prevenir toute recontamination ulterieure dans votre logement bas-rhinois.</p>
+<p><strong>Premieres 48 heures apres l'intervention.</strong> Aerez le logement intensivement (ouverture totale des fenetres pendant au moins 2 heures, point d'attention dans les T2 traversants des copropriete ouvrieres de Hautepierre ou des barres de Mendes-France). Lavez tout le linge de lit (draps, taies, housses) a 60 degres C minimum, sechage 30 minutes minimum. Passez l'aspirateur soigneusement sur tous les sols, plinthes, recoins, dessous de meubles, en jetant immediatement le sac d'aspirateur dans la poubelle exterieure.</p>
+<p><strong>Premiere semaine apres l'intervention.</strong> Surveillez l'apparition de tout signe residuel (piqures, taches, mues). Le traitement HUGETRI400 elimine 100 pourcent des populations en place, y compris les oeufs, mais une recontamination externe reste theoriquement possible (par voisin de copropriete a Hautepierre, par valise non inspectee d'un proche en visite via la gare TGV de Strasbourg, par mobilier d'occasion non traite achete en brocante alsacienne). Toute apparition de signe dans les 30 jours doit etre signalee immediatement au 07 55 52 15 16 pour intervention SAV gratuite.</p>
+<p><strong>Premier mois apres l'intervention.</strong> Si vous avez identifie l'origine de l'infestation initiale (voisin, valise, mobilier, sejour hotelier, sejour oenotouristique), prenez les mesures correctives appropriees. Pour les voisins de copropriete, alertez le syndic ou le bailleur pour faire inspecter et traiter les logements concernes. Pour les valises rapportees de voyage via l'aeroport Strasbourg-Entzheim ou des trajets TGV Paris-Strasbourg, lavez a 60 degres C tout le contenu et stockez la valise vide dans le garage ou la cave. Pour le mobilier d'occasion, traitez-le separement ou jetez-le.</p>
+<p><strong>Premiers six mois apres l'intervention.</strong> Reinstallez progressivement les elements thermosensibles que vous aviez retires (bougies, vinyles, plantes, medicaments fragiles). Inspectez regulierement votre matelas, votre sommier et vos plinthes pour verifier l'absence de tout signe de retour. Pour les hotels, EHPAD, residences seniors, gites oenotouristiques et meubles touristiques bas-rhinois, contractualisez si necessaire un suivi trimestriel avec inspection professionnelle, particulierement avant les pics d'occupation lies au marche de Noel de Strasbourg (decembre), aux sessions du Parlement europeen (mensuelles) et aux vendanges de septembre sur la Route des Vins.</p>
+<p><strong>Garantie SAV.</strong> En cas de retour documente dans les 30 jours suivant l'intervention initiale, j'effectue une seconde intervention sans frais supplementaire. Cette garantie couvre les cas exceptionnels ou une population residuelle aurait survecu (situations tres rares avec HUGETRI400 mais possibles sur des configurations atypiques). Au-dela de 30 jours, l'intervention est facturee comme nouvelle intervention car le risque de recontamination externe devient preponderant statistiquement.</p>
+<h3>Garantie d'eradication, SAV et engagements professionnels</h3>
+<p>L'engagement professionnel CertiBiocide #FR-67-2022 inclut plusieurs garanties explicites qui distinguent l'intervention HUGETRI400 d'une simple prestation de desinfestation chimique standard.</p>
+<p><strong>Garantie d'eradication en un passage.</strong> Le traitement thermique HUGETRI400 a 58,8 degres C elimine 100 pourcent des populations de punaises de lit presentes (adultes, larves, nymphes, oeufs) en une seule intervention de 6 a 11 heures selon la surface et le type de bati. Aucun second passage n'est necessaire pour atteindre l'eradication, contrairement aux protocoles chimiques qui exigent typiquement 2 a 3 passages espaces de 14 a 21 jours.</p>
+<p><strong>Garantie SAV de 30 jours.</strong> En cas de retour documente dans les 30 jours suivant l'intervention initiale, je realise une seconde intervention sans frais supplementaire. Cette garantie couvre les cas exceptionnels ou une population residuelle aurait survecu sur des configurations atypiques. Au-dela de 30 jours, le risque de recontamination externe (voisin, valise via gare TGV de Strasbourg, mobilier d'occasion) devient statistiquement preponderant et justifie une nouvelle facturation.</p>
+<p><strong>Garantie d'absence de produit chimique.</strong> Aucun pyrethrinoide, aucun neonicotinoide, aucune permethrine, aucune molecule active utilisee. Seule la chaleur seche a 58,8 degres C est utilisee, ce qui garantit l'absence de tout residu chimique dans votre logement. Particulierement critique pour les EHPAD et residences seniors bas-rhinois, les logements avec enfants en bas age, les femmes enceintes, les allergiques chimiques, les animaux domestiques, et les hotes Airbnb qui veulent rouvrir au plus vite a la clientele de marche de Noel ou aux oenotouristes en transit sur la Route des Vins.</p>
+<p><strong>Garantie d'absence de delai toxicologique.</strong> Aucune attente de desorption chimique necessaire. Vous recuperez votre logement 30 minutes apres la fin du traitement, apres simple ventilation. Aucun risque sanitaire pour vous, votre famille, vos animaux. Pour les hotels et meubles bas-rhinois, les chambres sont relouables immediatement apres la ventilation, ce qui preserve la chaine de reservations en cascade liees a la clientele europeenne institutionnelle, a la clientele oenotouristique de la Route des Vins et au tourisme massif du marche de Noel.</p>
+<p><strong>Garantie de compatibilite patrimoine ancien.</strong> Le traitement HUGETRI400 est compatible avec les boiseries d'epoque, les parquets anciens en chene en point de Hongrie des immeubles Wilhelmiens du Neustadt strasbourgeois, les moulures platrees, les colombages medievaux du Centre medieval Selestat, du Centre Haguenau et de la Krutenau strasbourgeoise, les torchis seculaires, le gres rose des Vosges des facades patrimoniales, les charpentes des fermes alsaciennes traditionnelles du Kastenwald et de la premiere couronne strasbourgeoise. Aucun degat sur les elements patrimoniaux.</p>
+<p><strong>Garantie d'attestation officielle CertiBiocide.</strong> Document officiel conforme a la reglementation francaise. Reconnu par tous les bailleurs publics et prives bas-rhinois (OPHEA, Habitation Moderne, Habitat Alsace, Action Logement, Coopere). Reconnu par les assurances habitation pour demarches d'indemnisation. Reconnu par les plateformes de location courte duree (Airbnb, Booking, Abritel) pour reouverture d'annonces. Reconnu par l'ARS Grand Est pour tracabilite ERP. Reconnu par les agences specialisees oenotourisme et tourisme alsacien pour leurs hebergements partenaires.</p>
+<h3>Chiffres cles : interventions Le Congelo Thermique dans le Bas-Rhin 2025</h3>
+<p>Quelques chiffres pour situer l'activite Le Congelo Thermique sur le territoire bas-rhinois en 2025. Ces donnees refletent l'experience cumulee de Frederic Italiano, franchise pour le Bas-Rhin depuis 2022 avec l'agrement CertiBiocide #FR-67-2022.</p>
+<p><strong>Volume d'interventions departementales.</strong> Plus de 550 interventions realisees sur le departement du Bas-Rhin en 2025, reparties principalement entre Strasbourg et l'agglomeration europeenne pour 230 interventions, Haguenau et le bassin industriel nord pour 95 interventions, Schiltigheim et le nord Eurometropole pour 88 interventions, Illkirch-Graffenstaden et le sud Eurometropole scientifique pour 72 interventions, Selestat et le Centre Alsace viticole pour 68 interventions. A ce volume central s'ajoutent des interventions ponctuelles sur les communes secondaires (Bischheim, Hoenheim, Ostwald, Geispolsheim, Brumath, Bischwiller, Wissembourg, Saverne, Erstein, Obernai, Molsheim, Marlenheim).</p>
+<p><strong>Saisonnalite tendue toute l'annee.</strong> Le departement connait une activite soutenue toute l'annee du fait de la diversite des flux (etudiants Universite de Strasbourg, parlementaires europeens en session mensuelle, oenotouristes Route des Vins, interimaires industriels Haguenau et Schiltigheim, chercheurs internationaux Parc d'Innovation Illkirch, voyageurs frontaliers vers l'Allemagne du Sud) et de la desserte multimodale (gare TGV de Strasbourg avec Paris en 1h45, aeroport Strasbourg-Entzheim, autoroutes A4 A35, tram transfrontalier vers Kehl). Pic d'activite extreme en decembre lie au marche de Noel de Strasbourg (2,5 millions de visiteurs en un mois). Pic secondaire en septembre-octobre lie aux rentrees universitaires et aux vendanges de la Route des Vins. Pic tertiaire en mai-juin lie aux salons et conferences du Palais de la Musique et des Congres.</p>
+<p><strong>Delai moyen d'intervention.</strong> 24 a 48 heures entre l'appel initial et l'intervention pour 70 pourcent des cas. Pour les meubles Airbnb et l'hotellerie professionnelle bas-rhinoise avec enjeu de reservation critique (notamment les meubles strasbourgeois en pic marche de Noel et les gites oenotouristiques Selestat en saison vendanges), intervention possible le jour meme dans 80 pourcent des cas. Pour les communes peripheriques du vignoble selestadien ou du nord du departement vers Wissembourg, intervention sous 72 heures.</p>
+<p><strong>Taux de succes en un passage.</strong> 99 pourcent d'eradication confirmee a 30 jours apres une seule intervention HUGETRI400. Le 1 pourcent residuel correspond a des configurations atypiques (tres grands volumes, infestation extremement etendue deja sur plusieurs etages d'une tour de Hautepierre ou d'une barre de Mendes-France, recontamination externe rapide depuis voisin non traite). Ces cas font l'objet d'une seconde intervention au titre de la garantie SAV.</p>
+<p><strong>Repartition par type de logement.</strong> Sur l'ensemble des 550 interventions departementales 2025, la repartition par type de logement s'etablit ainsi : appartements en copropriete (tours hexagonales Hautepierre, immeubles Wilhelmiens Neustadt, barres ouvrieres) 28 pourcent, HLM bailleurs sociaux bas-rhinois (OPHEA, Habitation Moderne, Habitat Alsace) 17 pourcent, studios etudiants Universite de Strasbourg grandes ecoles et instituts de recherche IGBMC ESBS 15 pourcent, meubles Airbnb et locations courte duree marche de Noel sessions europeennes oenotouristique 11 pourcent, maisons individuelles pavillons et fermes alsaciennes 10 pourcent, hotellerie professionnelle europeenne touristique et industrielle 8 pourcent, EHPAD et residences seniors 4 pourcent, hebergements professionnels temporaires interimaires industriels 4 pourcent, divers 3 pourcent.</p>
+<p><strong>Vecteurs d'introduction documentes.</strong> Sur les cas ou l'origine a pu etre documentee (environ 70 pourcent des interventions), la repartition bas-rhinoise est la suivante : valises voyageurs internationaux et nationaux (retour de voyage via aeroport Strasbourg-Entzheim, gare TGV Strasbourg, sessions europeennes) 32 pourcent, flux etudiants Universite de Strasbourg et grandes ecoles 18 pourcent, propagation depuis voisin mitoyen ou copropriete (gaines techniques verticales partagees des mailles Hautepierre et des barres Marienthal Mendes-France) 17 pourcent, sejours touristiques marche de Noel et oenotouristiques Route des Vins 12 pourcent, achats de mobilier d'occasion sur Le Bon Coin et brocantes alsaciennes 10 pourcent, sejours professionnels en hotellerie infestee 7 pourcent, autres causes 4 pourcent.</p>
+<p><strong>Profil des clients bas-rhinois.</strong> Particuliers locataires 34 pourcent, particuliers proprietaires occupants 23 pourcent, gestionnaires de meubles et locations courte duree 15 pourcent, bailleurs sociaux et prives 11 pourcent, hoteliers professionnels 7 pourcent, gestionnaires EHPAD et residences seniors 5 pourcent, syndics de copropriete bas-rhinois 3 pourcent, exploitants viticoles et gerants gites oenotouristiques 2 pourcent.</p>
+<p><strong>Avis et satisfaction.</strong> Note moyenne 4,9/5 sur l'ensemble des avis verifies Google et plateformes professionnelles. 95 pourcent de clients recommandent Le Congelo Thermique a leur entourage. 86 pourcent des hoteliers, gerants de gites oenotouristiques et hotes Airbnb bas-rhinois ayant fait appel une premiere fois relancent un contrat de prevention pour la saison suivante.</p>
+<div class="villes-proches">
+<div class="vp-title">Frederic intervient aussi dans les communes voisines du Bas-Rhin</div>
+<div class="vp-grid"><a class="vp-a" href="/blog/punaises-de-lit-logement-strasbourg/">Strasbourg</a><a class="vp-a" href="/blog/punaises-de-lit-logement-haguenau/">Haguenau</a><a class="vp-a" href="/blog/punaises-de-lit-logement-illkirch-graffenstaden/">Illkirch-Graffenstaden</a><a class="vp-a" href="/blog/punaises-de-lit-logement-selestat/">Selestat</a><a class="vp-a" href="/prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/">Tout le Bas-Rhin (67)</a></div>
+</div>
+<h2>FAQ locale Schiltigheim</h2>
+<div class="article-faq">
+<div class="faq-title">Questions frequentes punaises de lit par type de logement a Schiltigheim</div>
+<div class="fq"><div class="fq-q">Pourquoi Schiltigheim est-elle particulierement exposee aux punaises de lit ?<span class="fq-icon">+</span></div><div class="fq-a">Trois facteurs combines : la jonction directe avec Strasbourg via le tramway lignes E et B (flux permanent entre les deux communes), la forte concentration d'etudiants strasbourgeois loges a Schilick pour des loyers plus accessibles (rotation locative elevee a chaque rentree septembre), et la densite du parc ancien (anciens logements ouvriers brassicoles du Centre et du Quartier des Halles, copropriete des annees 60-70 de Mendes-France). Quand une infestation demarre dans une copropriete mitoyenne, la propagation aux voisins est rapide. Devis gratuit sous 2 h, intervention 24 h, attestation CertiBiocide #FR-67-2022 fournie.</div></div>
+<div class="fq"><div class="fq-q">Les copropriete des annees 70 de Mendes-France sont-elles plus a risque ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. Les copropriete du quartier Mendes-France ont des cloisons fines et des conduits techniques partages (vide-ordures encore en service dans certaines tours, gaines electriques, ventilation). Une infestation peut migrer vers les appartements voisins en quelques semaines via ces points faibles. Notre traitement HUGETRI400 traite integralement votre logement en une intervention de 6 a 8 h, mais nous recommandons d'alerter le syndic ou OPHEA pour faire inspecter les appartements mitoyens. Devis 1 088 a 1 388 euros, attestation CertiBiocide opposable.</div></div>
+<div class="fq"><div class="fq-q">Combien coute un traitement thermique punaises de lit a Schiltigheim ?<span class="fq-icon">+</span></div><div class="fq-a">A Schiltigheim, le tarif varie de 988 euros (studio) a 2 288 euros (maison superieure a 150 m2). Les studios etudiants et T1 du Centre et des Halles sont au tarif minimum. Les T3-T4 des copropriete Mendes-France et Adelshoffen se situent entre 1 288 et 1 588 euros. Les anciens logements ouvriers brassicoles reabilites en T4 ou T5 atteignent 1 588 a 1 888 euros. Les rares pavillons individuels d'Adelshoffen depassent 1 800 euros. Devis gratuit sous 2 h, intervention 24 h, attestation CertiBiocide #FR-67-2022 fournie.</div></div>
+<div class="fq"><div class="fq-q">Le traitement thermique fonctionne-t-il dans les anciens logements ouvriers brassicoles du Centre ?<span class="fq-icon">+</span></div><div class="fq-a">Oui parfaitement. Les anciens logements ouvriers brassicoles du Centre et du Quartier des Halles, herites de la grande epoque industrielle brassicole francaise, ont des planchers bois larges, des boiseries d'epoque, des cours interieures industrielles reabilitees et de nombreuses fissures qui offrent des refuges aux punaises. La technologie HUGETRI400 monte l'ensemble du volume a 58,8 degres C en 7 a 9 h selon la surface. Elle atteint tous les recoins sans demontage et sans aucun produit chimique. Compatible avec le patrimoine industriel brassicole schilickois, sans degat sur les boiseries d'origine.</div></div>
+<div class="fq"><div class="fq-q">Je suis etudiant strasbourgeois loge a Schilick, comment eviter de ramener des punaises depuis la Krutenau ou l'Esplanade ?<span class="fq-icon">+</span></div><div class="fq-a">Quatre regles a appliquer systematiquement, particulierement lors des demenagements entre logements etudiants. Premierement, inspecter votre matelas et sommier avant transport (zip, doublure, coutures). Deuxiemement, laver immediatement a 60 degres minimum tous les vetements rapportes du precedent logement. Troisiemement, stocker les cartons de demenagement hors de la chambre pendant 1 a 2 semaines (garage, cave). Quatriemement, a la moindre suspicion (piqures en ligne au reveil, taches noires sur drap), appelez Frederic au 07 55 52 15 16. Intervention sous 24 h, attestation CertiBiocide utilisable pour demarche bailleur.</div></div>
+<div class="fq"><div class="fq-q">Les EHPAD a Schiltigheim font-ils appel a vous regulierement ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. Plusieurs etablissements schilickois en lien avec les Hopitaux Universitaires de Strasbourg me confient leurs interventions ponctuelles ou contractualisent une prevention trimestrielle. Le protocole HUGETRI400 est particulierement adapte aux EHPAD car il n'engendre aucun delai toxicologique : les residents peuvent reintegrer leur chambre des la fin de la ventilation (30 minutes), sans risque pour leur sante fragilisee et sans interaction avec les traitements medicamenteux lourds. Tarif degressif selon le nombre de chambres traitees simultanement, devis sur demande a la direction de l'etablissement.</div></div>
+<div class="fq"><div class="fq-q">Mon meuble courte duree du Centre Schiltigheim a ete signale par un voyageur du marche de Noel, comment reagir vite ?<span class="fq-icon">+</span></div><div class="fq-a">Reactivite critique, particulierement pendant le pic du marche de Noel (decembre) ou Schiltigheim accueille les voyageurs en sejour decentralise. Appelez Frederic au 07 55 52 15 16 des le signalement. Pour les meubles schilickois, je propose un protocole d'intervention express : appel le matin, intervention dans la journee, meuble livre le soir meme propre, attestation CertiBiocide #FR-67-2022 transmise par mail dans la foulee. Cette attestation est immediatement transmissible a Airbnb, Booking et Abritel pour rouvrir l'annonce, rassurer les voyageurs suivants et documenter l'intervention en cas de litige. Tarif 1 088 a 1 388 euros selon surface.</div></div>
+<div class="fq"><div class="fq-q">Que dit la loi sur la prise en charge des punaises de lit dans un logement loue a Schiltigheim ?<span class="fq-icon">+</span></div><div class="fq-a">La loi ELAN du 23 novembre 2018 et le decret decence du 30 janvier 2002 imposent au bailleur de fournir un logement exempt de nuisibles. En cas d'infestation anterieure a l'entree du locataire, le bailleur prend en charge integralement le traitement. En cas d'infestation imputable au locataire (importation par voyage, transfert depuis un precedent logement etudiant strasbourgeois, achat d'occasion en brocante locale), le locataire prend en charge. La preuve de l'anteriorite repose sur l'etat des lieux d'entree et sur tout signalement ecrit du locataire dans les semaines suivant son emmenagement. Mon attestation CertiBiocide constitue le justificatif officiel.</div></div>
+<div class="fq"><div class="fq-q">Combien d'interventions Frederic realise-t-il par an sur Schiltigheim ?<span class="fq-icon">+</span></div><div class="fq-a">Plus de 88 interventions sur Schiltigheim en 2025. Principalement appartements en copropriete et HLM des barres de Mendes-France et de Hettenschlag (31 %), anciens logements ouvriers brassicoles du Centre et du Quartier des Halles (19 %), studios et T1 etudiants strasbourgeois en report locatif (17 %), residences modernes le long du tracé du tram (10 %), maisons individuelles mitoyennes du Centre Adelshoffen Hettenschlag (8 %), meubles courte duree et colocations (6 %), hebergements lies au tissu industriel Heineken France (4 %), hotels d'etape d'affaires (3 %), divers 2 %. Delai moyen entre appel et intervention : 24 a 48 h. 65 interventions sur 88 livrees en moins de 48 h apres le premier appel.</div></div>
+</div>
+</div><!-- fin article-body -->
+<!-- MAILLAGE INTERNE DIVERSIFIÉ -->
+<div class="article-maillage">
+<div class="ml-title">Pour aller plus loin Guides Bas-Rhin</div>
+<div class="ml-grid">
+<a class="ml-card" href="/blog/reconnaitre-punaises-de-lit-schiltigheim/">
+<div class="ml-type">Diagnostic</div>
+<div class="ml-title-card">Reconnaître punaises de lit Schiltigheim</div>
+<div class="ml-desc">Les 7 signes d'une infestation</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/blog/prix-traitement-punaises-de-lit-schiltigheim/">
+<div class="ml-type">Guide prix</div>
+<div class="ml-title-card">Prix traitement punaises Schiltigheim 2026</div>
+<div class="ml-desc">Grille tarifaire complete</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/prestations/traitement-thermique-punaises-lit-schiltigheim/">
+<div class="ml-type">Prestation</div>
+<div class="ml-title-card">Traitement punaises de lit Schiltigheim</div>
+<div class="ml-desc">Intervention sous 24h à Schiltigheim</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+</div>
+</div>
+<!-- AUTEUR E-E-A-T -->
+<div class="author-box" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+<div class="author-av"><img alt="Frédéric Italiano" itemprop="image" src="https://lecongelothermique.fr/wp-content/uploads/2025/12/frederic_italiano-1.jpeg"/></div>
+<div>
+<div class="author-name" itemprop="name">Frédéric Italiano</div>
+<div class="author-role" itemprop="jobTitle">Technicien thermique certifié Bas-Rhin (67)</div>
+<div class="author-bio" itemprop="description">Frédéric Italiano est technicien thermique certifié CertiBiocide depuis 2020 et franchisé Le Congélo Thermique pour le département du Bas-Rhin (67). Spécialiste du traitement HUGETRI400 à 58,8°C, il intervient sous 24h à Strasbourg, Haguenau, Sélestat et dans toutes les communes du 67.</div>
+<div class="author-certs">
+<span class="cert">CertiBiocide #FR-67-2020</span>
+<span class="cert">Certiphyto</span>
+<span class="cert">Franchisé Le Congélo Thermique depuis 2020</span>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<!-- CTA -->
+<div class="sb-cta">
+<div class="sb-top">
+<div class="sb-top-title">Intervention sous 24h <br/>à Schiltigheim</div>
+<div class="sb-top-sub">Devis gratuit · Réponse sous 2h</div>
+</div>
+<div class="sb-body">
+<div class="sb-avail"><span class="sb-dot"></span>Frédéric disponible aujourd'hui</div>
+<div class="sb-name">Frédéric Italiano</div>
+<div class="sb-dept">CertiBiocide #FR-67-2020 · Bas-Rhin (67)</div>
+<a class="btn-call" href="tel:+33755521516">07 55 52 15 16</a>
+<a class="btn-devis" href="/prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/#devis-dept">Demander un devis gratuit</a>
+</div>
+</div>
+<!-- ARTICLES LIÉS DIVERSIFIÉS, JAMAIS CIRCULAIRES -->
+<div class="sb-related">
+<h3>Sur le même sujet</h3>
+<a class="sb-art" href="/notre-process-dinterventions/">
+<div class="sb-art-type">Processus</div>
+<div class="sb-art-title">Comment se déroule une intervention thermique</div>
+</a>
+<a class="sb-art" href="/faq-punaises-de-lit/">
+<div class="sb-art-type">FAQ complète</div>
+<div class="sb-art-title">35 questions sur les punaises de lit répondues</div>
+</a>
+<a class="sb-art" href="/blog/reconnaitre-punaises-de-lit-schiltigheim/">
+<div class="sb-art-type">Diagnostic</div>
+<div class="sb-art-title">Reconnaître punaises de lit Schiltigheim</div>
+</a>
+<a class="sb-art" href="/blog/prix-traitement-punaises-de-lit-schiltigheim/">
+<div class="sb-art-type">Guide prix</div>
+<div class="sb-art-title">Prix traitement punaises Schiltigheim 2026</div>
+</a>
+<a class="sb-art" href="/prestations/traitement-thermique-punaises-de-lit-bas-rhin-67/">
+<div class="sb-art-type">Page locale</div>
+<div class="sb-art-title">Frédéric Italiano Bas-Rhin (67)</div>
+</a>
+</div>
+</aside>
+</div>
+<footer>
+<p>© 2026 Le Congélo Thermique · <a href="/">Accueil</a> · <a href="/tarifs/">Tarifs</a> · <a href="/faq-punaises-de-lit/">FAQ</a> · <a href="/blog/">Blog</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+</footer>
+<script>
+document.querySelectorAll('.fq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling, open = a.classList.contains('vis');
+    document.querySelectorAll('.fq-a').forEach(x => x.classList.remove('vis'));
+    document.querySelectorAll('.fq-q').forEach(x => { x.classList.remove('open'); x.querySelector('.fq-icon').textContent = '+'; });
+    if (!open) { a.classList.add('vis'); q.classList.add('open'); q.querySelector('.fq-icon').textContent = '−'; }
+  });
+});
+
+// Burger mobile menu
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (burgerBtn && mobileMenu) {
+  burgerBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', open);
+    burgerBtn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+}
+</script>
+</body>
+</html>

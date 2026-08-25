@@ -1,0 +1,60 @@
+name: CI - Integrite du contenu
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Verifier l'alignement CSV / fichiers / liens
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Alignement _index.csv <-> fichiers sur disque
+        run: |
+          set -euo pipefail
+          awk -F, 'NR>1{n=split($7,a,"/"); print a[n]}' _index.csv | sort -u > /tmp/csv.txt
+          (ls pages; ls prestations) | sort -u > /tmp/disk.txt
+          echo "CSV: $(wc -l < /tmp/csv.txt) | Disque: $(wc -l < /tmp/disk.txt)"
+          if ! diff -q /tmp/csv.txt /tmp/disk.txt >/dev/null; then
+            echo "::error::Desynchronisation entre _index.csv et les fichiers"
+            diff /tmp/csv.txt /tmp/disk.txt | head -40
+            exit 1
+          fi
+          echo "OK - alignement parfait"
+
+      - name: Aucun doublon de slug entre pages/ et prestations/
+        run: |
+          set -euo pipefail
+          dup="$(comm -12 <(ls pages | sort) <(ls prestations | sort))"
+          if [ -n "$dup" ]; then
+            echo "::error::Slugs en double :"; echo "$dup"; exit 1
+          fi
+          echo "OK - aucun doublon"
+
+      - name: Les liens internes pointent vers des pages existantes
+        run: |
+          set -euo pipefail
+          fail=0
+          grep -rhoE 'href="/[a-z0-9-]+/"' pages prestations \
+            | sed 's|href="/||; s|/"$||' | sort -u > /tmp/links.txt
+          while read -r slug; do
+            if [ ! -f "pages/$slug.html" ] && [ ! -f "prestations/$slug.html" ]; then
+              echo "::warning::Lien interne sans page cible : /$slug/"
+              fail=1
+            fi
+          done < /tmp/links.txt
+          [ "$fail" -eq 0 ] && echo "OK - tous les liens internes resolvent" || true
+
+      - name: Chaque page a un title et une meta description
+        run: |
+          set -euo pipefail
+          miss=0
+          for f in pages/*.html prestations/*.html; do
+            grep -qi '<title>' "$f" || { echo "::warning::title manquant : $f"; miss=1; }
+            grep -qi 'name="description"' "$f" || { echo "::warning::meta description manquante : $f"; miss=1; }
+          done
+          [ "$miss" -eq 0 ] && echo "OK - SEO de base present sur les 502 pages" || true

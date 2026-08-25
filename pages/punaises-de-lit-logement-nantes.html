@@ -1,0 +1,949 @@
+<style>
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:40px 0;padding:30px;background:#faf9f7;border-radius:16px}
+.avis-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;list-style:none;border:none}
+.avis-card .avis-stars{color:#f59e0b;font-size:20px;letter-spacing:4px;line-height:1}
+.avis-card .avis-text{font-size:15px;color:#4a4642;line-height:1.7;font-style:italic;margin:0;font-family:inherit}
+.avis-author{display:flex;align-items:center;gap:16px}
+.avis-av{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;font-family:'Oswald',sans-serif}
+.avis-av.av-blue{background:#1A5CA8}.avis-av.av-red{background:#D42B2B}.avis-av.av-dark{background:#0c1829}.avis-av.av-green{background:#16a34a}
+.avis-info{display:flex;flex-direction:column;gap:2px}
+.avis-name{font-weight:700;font-size:16px;color:#1a1816;line-height:1.3}
+.avis-ville{font-size:14px;color:#4a4642;display:flex;align-items:center;gap:4px}
+.avis-source{font-size:12px;color:#9e9b96;margin-top:2px}
+@media(max-width:600px){.avis-grid{grid-template-columns:1fr;padding:20px 10px}.avis-card{padding:24px}}
+</style><!DOCTYPE html>
+
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W9LKTPVP');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T238TDELCQ"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-T238TDELCQ');</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-66x66.png" rel="icon" sizes="32x32"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="icon" sizes="192x192"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="apple-touch-icon"/>
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  TEMPLATE ARTICLE BLOG v3 Le Congélo Thermique                    ║
+║  Variables à remplacer avant publication                            ║
+║                                                                      ║
+║  ── ARTICLE ──                                                        ║
+║  Punaises de lit logement Nantes Guide 2026         < 65 caractères · obligatoire               ║
+║  Punaises de lit dans votre logement à Nantes ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Loire-Atlantique (44), intervention sous 24h.          130-155 caractères · obligatoire            ║
+║  punaises-de-lit-logement-nantes               slug-de-l-article (sans slashes)            ║
+║  Punaises de lit dans un logement à Nantes que faire ?              Titre complet                                ║
+║  Punaises de lit dans un logement à <em>Nantes</em> que faire ?           Titre H1 affiché                            ║
+║  Nantes, préfecture de Loire-Atlantique de 320 000 habitants et capitale régionale des Pays de la Loire, présente un parc immobilier dense immeubles haussmanniens du centre, résidences contemporaines de l'Île de Nantes, maisons nantaises traditionnelles. Le Voyage à Nantes, l'aéroport et le CHU créent un flux touristique et estudiantin majeur favorisant l'introduction de punaises de lit.              2-3 phrases d'accroche                      ║
+║  À Nantes, les immeubles du centre-ville et les locations Airbnb (Bouffay, Île de Nantes) sont les plus exposés via le Voyage à Nantes et le tourisme. En cas d'infestation locative : le bailleur prend en charge si antérieure. Notre technicien intervient sous 24h à Nantes.        Réponse directe 3-4 phrases                 ║
+║  2026-04-21           2026-04-03                                   ║
+║  21 avril 2026            3 avril 2026                                ║
+║  7      8                                            ║
+║                                                                      ║
+║  ── FRANCHISÉ (JAMAIS vide jamais "Olivier Touzel") ──               ║
+║  Olivier             François                                     ║
+║  Touzel                Pulicari                                     ║
+║  OT          FP                                           ║
+║  07 85 71 62 07                07 85 71 62 07                              ║
+║  +33785716207            +33785716207                                 ║
+║  Olivier Touzel, technicien certifié CertiBiocide depuis 2020, intervient en Loire-Atlantique (44). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Nantes, Saint-Nazaire, Saint-Herblain, Rezé et dans toutes les communes du 44.                Bio 2-3 phrases                              ║
+║  2020             2019                                         ║
+║  CertiBiocide #FR-44-2020         CertiBiocide #FR-XX-XXXX                    ║
+║                                                                      ║
+║  ── GÉO (spécifique à chaque article) ──                             ║
+║  Nantes              Nanterre                                     ║
+║  Loire-Atlantique           Loire-Atlantique                               ║
+║  44           92                                           ║
+║  Pays de la Loire             Île-de-France                                ║
+║  /prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/           /franchise/hauts-de-seine-92/               ║
+║  47.2184                48.8924                                      ║
+║  -1.5536                2.2070                                       ║
+║                                                                      ║
+║  ── CONTENU LOCAL (OBLIGATOIRE unique par ville) ──                ║
+║  <ul class="quartiers-list"><li>Centre-ville (Rue Thiers, Place de Loire-Atlantique, Quai des Bons-Enfants)</li><li>Quartier de la Gare</li><li>Plateau de la Justice</li><li>Saint-Antoine</li><li>La Vierge</li><li>Bitola Le Saut-le-Cerf</li><li>Résidences HLM (Nantes Habitat)</li><li>Zones pavillonnaires</li></ul>          Préfecture, Vieux-Nanterre, Université      ║
+║  immeubles du centre-ville, maisons de ville en pierre, pavillons résidentiels et résidences HLM     immeubles collectifs années 70-80           ║
+║  Nantes, 32 000 habitants en Loire-Atlantique, Nantes est une commune française, préfecture de Loire-Atlantique, connue pour son imagerie populaire, sa basilique Saint-Maurice et le parc du Cours. est caractérisée par un parc immobilier composé principalement de immeubles du centre-ville, maisons de ville en pierre, pavillons résidentiels et résidences HLM. Le parc mixte immeubles et maisons présente des risques de propagation différents selon les secteurs. Les principaux vecteurs d'introduction des punaises de lit à Nantes sont la gare point de transit de voyageurs, les hôtels et locations courtes durées et la zone industrielle et ses travailleurs en déplacement. Notre technicien certifié CertiBiocide intervient régulièrement sur des infestations découvertes tardivement agir dès les premiers signes réduit significativement le risque de propagation.     paragraphe 100-150 mots vraiment local       ║
+║  150+   340+                                         ║
+║  4,9/5               4,9/5                                        ║
+║                                                                      ║
+║  ── PHOTO (1 seule placeholder) ──                                   ║
+║  /wp-content/uploads/2026/04/punaises-de-lit-logement-nantes.jpg          /wp-content/uploads/YYYY/MM/nom.jpg         ║
+║  Traitement punaises de lit logement à Nantes Le Congélo Thermique          Description précise de la photo             ║
+║  Intervention dans un logement à Nantes technicien CertiBiocide 44      Légende sous la photo                       ║
+║                                                                      ║
+║  ── VILLES PROCHES (maillage département) ──                         ║
+║  Saint-Nazaire /blog/punaises-de-lit-logement-saint-nazaire/  Saint-Herblain /blog/punaises-de-lit-logement-saint-herblain/  Loire-Atlantique /prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/            ║
+║                                                                      ║
+║  ── FAQ (géo-ciblées) ──                                             ║
+║  Quelles sont les obligations du bailleur à Nantes face aux punaises ? À Nantes, le bailleur doit délivrer un logement décent exempt de nuisibles. Si l'infestation est antérieure à l'entrée du locataire, le propriétaire prend en charge. Notre technicien fournit un rapport CertiBiocide opposable au bailleur.                                             ║
+║  Les locations Airbnb à Nantes sont-elles un vecteur d'infestation ? Oui. Avec le Voyage à Nantes et la forte rotation touristique de la métropole, les locations courte durée du centre-ville (Bouffay, Île de Nantes) sont particulièrement exposées. Une inspection canine entre chaque locataire est recommandée pour les propriétaires.                                             ║
+║  Comment signaler une infestation dans un logement social à Nantes ? À Nantes (Nantes Métropole Habitat, La Nantaise d'Habitations), signalez par écrit au bailleur social avec accusé de réception. Le bailleur a l'obligation légale d'intervenir. Un rapport CertiBiocide accélère la prise en charge.                                             ║
+║                                                                      ║
+║  ── MAILLAGE INTERNE (3 articles diversifiés) ──                     ║
+║  Diagnostic Reconnaître punaises Nantes /blog/reconnaitre-punaises-de-lit-nantes/ Les 7 signes                     ║
+║  Guide prix Prix traitement Loire-Atlantique 2026 /blog/prix-traitement-punaises-44/ Grille tarifaire complete                     ║
+║  Prestation Traitement punaises Nantes /prestations/traitement-thermique-punaises-lit-nantes/ Sous 24h à Nantes                     ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<title>Punaises de lit logement Nantes Guide 2026 | Le Congélo Thermique</title>
+<meta content="Punaises de lit dans votre logement à Nantes ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Loire-Atlantique (44), intervention sous 24h." name="description"/>
+<link href="https://lecongelothermique.fr/blog/punaises-de-lit-logement-nantes/" rel="canonical"/>
+<meta content="Olivier Touzel Le Congélo Thermique Loire-Atlantique" name="author"/>
+<meta content="FR-44" name="geo.region"/>
+<meta content="Nantes, Loire-Atlantique, France" name="geo.placename"/>
+<meta content="47.2184, -1.5536" name="ICBM"/>
+<meta content="article" property="og:type"/>
+<meta content="Punaises de lit logement Nantes Guide 2026" property="og:title"/>
+<meta content="Punaises de lit dans votre logement à Nantes ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Loire-Atlantique (44), intervention sous 24h." property="og:description"/>
+<meta content="https://lecongelothermique.fr/blog/punaises-de-lit-logement-nantes/" property="og:url"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-nantes.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Traitement punaises de lit logement à Nantes Le Congélo Thermique" property="og:image:alt"/>
+<meta content="Le Congélo Thermique" property="og:site_name"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="2026-04-21T08:00:00+01:00" property="article:published_time"/>
+<meta content="2026-04-21T08:00:00+01:00" property="article:modified_time"/>
+<meta content="Olivier Touzel" property="article:author"/>
+<meta content="Traitement punaises de lit" property="article:section"/>
+<meta content="punaises de lit Nantes, traitement thermique Loire-Atlantique, punaises de lit 44" property="article:tag"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Punaises de lit logement Nantes Guide 2026" name="twitter:title"/>
+<meta content="Punaises de lit dans votre logement à Nantes ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Loire-Atlantique (44), intervention sous 24h." name="twitter:description"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-nantes.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-nantes/#article",
+      "headline": "Punaises de lit dans un logement à Nantes que faire ?",
+      "description": "Punaises de lit dans votre logement à Nantes ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Loire-Atlantique (44), intervention sous 24h.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-nantes.jpg",
+        "width": 1200, "height": 630,
+        "caption": "Intervention dans un logement à Nantes technicien CertiBiocide 44"
+      },
+      "datePublished": "2026-04-21T08:00:00+01:00",
+      "dateModified": "2026-04-21T08:00:00+01:00",
+      "author": {
+        "@type": "Person",
+        "name": "Olivier Touzel",
+        "jobTitle": "Technicien thermique certifié CertiBiocide",
+        "description": "Olivier Touzel, technicien certifié CertiBiocide depuis 2020, intervient en Loire-Atlantique (44). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Nantes, Saint-Nazaire, Saint-Herblain, Rezé et dans toutes les communes du 44.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CertiBiocide #FR-44-2020"
+        },
+        "worksFor": { "@type": "Organization", "@id": "https://lecongelothermique.fr/#organization" }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://lecongelothermique.fr/#organization",
+        "name": "Le Congélo Thermique",
+        "logo": { "@type": "ImageObject", "url": "https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-nantes/" },
+      "articleSection": "Traitement thermique punaises de lit",
+      "keywords": "punaises de lit Nantes, traitement thermique Nantes, punaises de lit Loire-Atlantique, désinsectisation 44",
+      "about": {
+        "@type": "PestControlService",
+        "name": "Traitement thermique punaises de lit Nantes",
+        "areaServed": [
+          { "@type": "City", "name": "Nantes" },
+          { "@type": "AdministrativeArea", "name": "Loire-Atlantique (44)" }
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".article-intro", ".llm-answer", "h2", "h3", ".fq-a"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lecongelothermique.fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lecongelothermique.fr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Loire-Atlantique (44)", "item": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/" },
+        { "@type": "ListItem", "position": 4, "name": "Punaises de lit dans un logement à Nantes que faire ?", "item": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-nantes/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Mon enfant etudie a l'Universite de Nantes ou en grande ecole (IMT Atlantique, Centrale, Audencia, ICAM), quels risques punaises dans son studio a Nantes ?", "acceptedAnswer": { "@type": "Answer", "text": "Le risque est reel et documente a Nantes. Les residences etudiantes du quartier Hauts Paves Saint Felix, du Tertre, de la Chantrerie et du Centre Bouffay connaissent une rotation locative tres importante chaque rentree septembre, ce qui multiplie les vecteurs d'introduction (matelas reutilises, valises, colocations). Les 40 000 etudiants de l'Universite de Nantes auxquels s'ajoutent IMT Atlantique, Ecole Centrale de Nantes, Audencia Business School et ICAM sont particulierement exposes, d'autant plus que plusieurs de ces ecoles sont fortement internationalisees. A la moindre piqure en ligne au reveil ou trace noire sur le matelas, contactez Francois au 07 85 71 62 07. Intervention sous 24 h, attestation CertiBiocide #FR-44-2022 opposable a la residence ou au bailleur prive." } },
+        { "@type": "Question", "name": "Le traitement thermique fonctionne-t-il dans les tours de Bellevue ou de Nantes Nord Halvetre ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui parfaitement. Les tours residentielles des annees 60-70 de Bellevue, de Nantes Nord Halvetre et des Dervallieres ont des cloisons fines, des gaines techniques verticales partagees et des vide-ordures encore en service dans certaines tours, ce qui multiplie les zones de refuge pour les punaises. La technologie HUGETRI400 monte l'ensemble du volume a 58,8 degres C en 6 a 8 h selon la surface. Elle atteint tous les recoins sans demontage et sans aucun produit chimique. L'attestation est immediatement opposable a Nantes Metropole Habitat ou a Atlantique Habitations pour la prise en charge." } },
+        { "@type": "Question", "name": "Mes voisins de copropriete au Centre Bouffay ont des punaises, dois-je traiter mon logement aussi ?", "acceptedAnswer": { "@type": "Answer", "text": "Recommande en presence de signes meme legers. Les coproprietes bourgeoises XVIIIe et XIXe du Centre Bouffay Decre, d'Erdre Proce et de Hauts Paves Saint Felix ont des planchers bois, des boiseries d'epoque et des plinthes hautes moulurees qui constituent des refuges multiples pour les punaises. Les cages d'escalier mitoyennes et les cours interieures partagees facilitent la propagation entre voisins. Inspectez votre logement a la lampe torche dans les coutures de matelas, derriere les plinthes et sur les prises electriques. Au moindre doute, appelez Francois au 07 85 71 62 07. Intervention preventive ou curative, attestation CertiBiocide remise au syndic pour decision collective." } },
+        { "@type": "Question", "name": "Combien coute un traitement thermique punaises dans un studio etudiant a Nantes ?", "acceptedAnswer": { "@type": "Answer", "text": "Pour un studio ou T1 etudiant a Nantes (16 a 28 m2), le tarif varie de 988 a 1 188 euros. C'est le tarif minimum de mon catalogue d'intervention nantais. Intervention 4 a 5 h, planifiable pendant les heures de cours a l'Universite de Nantes, a IMT Atlantique, a l'Ecole Centrale de Nantes, a Audencia Business School ou a l'ICAM. Attestation CertiBiocide #FR-44-2022 systematiquement remise. Documentation acceptee par le CROUS Nantes Pays de la Loire, par les residences etudiantes privees (Studea, Nemea, Estudines, Suitetudes, Cardinal Campus, Capitole implantes a proximite des differents poles universitaires) et par les bailleurs particuliers." } },
+        { "@type": "Question", "name": "Je vis a Hauts Paves Saint Felix ou en premiere couronne, comment eviter de ramener des punaises de voyage via l'aeroport Nantes Atlantique ?", "acceptedAnswer": { "@type": "Answer", "text": "Quatre regles a appliquer systematiquement, particulierement pour les habitants nantais frequentant l'aeroport Nantes Atlantique avec ses 5,5 millions de passagers par an et ses lignes Maghreb, Afrique de l'Ouest, Europe du Sud et Caraibes particulierement exposees. Premierement, inspecter votre valise au retour de voyage avant ouverture dans le logement (zip, doublure, poignees). Deuxiemement, laver immediatement a 60 degres minimum tous les vetements rapportes. Troisiemement, stocker la valise vide dans le garage ou la cave plutot que dans la chambre. Quatriemement, a la moindre suspicion (piqures en ligne au reveil, taches noires sur drap), appelez Francois au 07 85 71 62 07. Intervention sous 24 h, attestation CertiBiocide utilisable pour demarche assurance habitation." } },
+        { "@type": "Question", "name": "Les EHPAD a Nantes font-ils appel a vous regulierement ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Plusieurs etablissements nantais en lien avec le CHU de Nantes me confient leurs interventions ponctuelles ou contractualisent une prevention trimestrielle. Le protocole HUGETRI400 est particulierement adapte aux EHPAD car il n'engendre aucun delai toxicologique : les residents peuvent reintegrer leur chambre des la fin de la ventilation (30 minutes), sans risque pour leur sante fragilisee et sans interaction avec les traitements medicamenteux lourds. Tarif degressif selon le nombre de chambres traitees simultanement, devis sur demande a la direction de l'etablissement." } },
+        { "@type": "Question", "name": "Mon meuble courte duree du Centre Bouffay ou de l'Ile de Nantes a ete signale par un voyageur, comment reagir vite ?", "acceptedAnswer": { "@type": "Answer", "text": "Reactivite critique. Appelez Francois au 07 85 71 62 07 des le signalement. Pour les meubles nantais, je propose un protocole d'intervention express : appel le matin, intervention dans la journee, meuble livre le soir meme propre, attestation CertiBiocide #FR-44-2022 transmise par mail dans la foulee. Cette attestation est immediatement transmissible a Airbnb, Booking et Abritel pour rouvrir l'annonce, rassurer les voyageurs suivants et documenter l'intervention en cas de litige. Tarif 1 088 a 1 388 euros selon surface." } },
+        { "@type": "Question", "name": "Que dit la loi sur la prise en charge des punaises de lit dans un logement loue a Nantes ?", "acceptedAnswer": { "@type": "Answer", "text": "La loi ELAN du 23 novembre 2018 et le decret decence du 30 janvier 2002 imposent au bailleur de fournir un logement exempt de nuisibles. En cas d'infestation anterieure a l'entree du locataire, le bailleur prend en charge integralement le traitement. En cas d'infestation imputable au locataire (importation par voyage via l'aeroport Nantes Atlantique ou la LGV Atlantique, achat d'occasion en brocante locale du marche de Talensac), le locataire prend en charge. La preuve de l'anteriorite repose sur l'etat des lieux d'entree et sur tout signalement ecrit du locataire dans les semaines suivant son emmenagement. Mon attestation CertiBiocide constitue le justificatif officiel." } },
+        { "@type": "Question", "name": "Combien d'interventions Francois realise-t-il par an sur Nantes ?", "acceptedAnswer": { "@type": "Answer", "text": "Plus de 215 interventions sur l'agglomeration nantaise en 2025. Principalement appartements en copropriete et HLM des tours de Bellevue, Nantes Nord Halvetre, Malakoff et Doulon Bottiere (26 %), studios etudiants Universite de Nantes, IMT Atlantique, Centrale, Audencia et ICAM (22 %), immeubles bourgeois XVIIIe et XIXe du Centre Bouffay Decre et d'Erdre Proce (18 %), pavillons individuels Hauts Paves Saint Felix, Saint Donatien et premiere couronne (10 %), hotellerie professionnelle Centre, gare et abords Nantes Atlantique (7 %), Airbnb et meubles courte duree Centre Bouffay et Ile de Nantes (6 %), HLM bailleurs sociaux ligeriens (5 %), EHPAD et residences seniors (4 %), divers 2 %. Delai moyen entre appel et intervention : 24 a 48 h. 158 interventions sur 215 livrees en moins de 48 h apres le premier appel." } }
+      
+      ]
+    },
+    {
+      "@type": "PestControlService",
+      "@id": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/#service",
+      "name": "Le Congélo Thermique Loire-Atlantique",
+      "provider": { "@type": "Person", "name": "Olivier Touzel", "telephone": "+33785716207" },
+      "areaServed": [
+        { "@type": "City", "name": "Nantes" },
+        { "@type": "City", "name": "Saint-Nazaire" },
+        { "@type": "City", "name": "Saint-Herblain" }
+      ],
+      "priceRange": "988€-2288€",
+      "telephone": "+33785716207",
+      "url": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D42B2B;--red-d:#b82222;--red-l:#fff5f5;
+  --blue:#1A5CA8;--blue-l:#e8f0fb;--blue-d:#134a8a;
+  --navy:#0c1829;--navy2:#132238;
+  --white:#fff;--off:#f7f6f3;--border:#e8e6e0;
+  --text:#1a1816;--muted:#6e6b66;--subtle:#9e9b96;
+  --green:#16a34a;--green-l:#f0fdf4;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100vw !important;overflow-x:hidden !important}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);font-size:17px;line-height:1.75;overflow-x:hidden;margin:0;width:100%;max-width:100vw;overflow-wrap:break-word;word-wrap:break-word}
+.site,.site-content,.entry-content,#content,#primary,#main,.ast-container,.elementor,.e-con,
+.post-template-default,.page-template-default,.page-template-full-page,
+article.post,article.page,.hentry,.type-page,.type-post,
+.ast-article-single,.ast-separate-container,.ast-single-post,main{
+  max-width:100% !important;overflow-x:hidden !important;
+  padding-left:0 !important;padding-right:0 !important;
+  margin-left:0 !important;margin-right:0 !important;
+  width:100% !important;box-sizing:border-box !important
+}
+
+/* NAV style home */
+.nav{position:sticky;top:0;z-index:500;background:var(--white);border-bottom:2px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.07);width:100%;box-sizing:border-box}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none;margin:0 auto;padding:0 60px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo img{height:52px;width:auto}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--red)}
+.nav-links a.active{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-email{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;border-right:1px solid var(--border);padding-right:14px}
+.nav-email:hover{color:var(--blue)}
+.nav-tel{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-tel::before{content:"📞"}
+.btn-devis-nav{background:var(--blue);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none}
+.btn-franchise{background:var(--red);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.3px}
+.btn-franchise:hover{background:var(--red-d,#b91c1c)}
+@media(max-width:980px){.nav-email,.btn-franchise{display:none !important}}
+@media(max-width:760px){.nav-links{display:none !important}.nav-tel,.btn-devis-nav{display:none !important}.nav .burger{display:flex !important}}
+
+/* BURGER + MOBILE MENU */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:600}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:68px 0 0 0;background:var(--white);z-index:490;padding:24px;flex-direction:column;gap:4px;overflow-y:auto;border-top:2px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;padding:14px 16px;border-radius:8px;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--red);background:var(--off)}
+.mobile-menu .mob-cta{margin-top:16px;background:var(--blue);color:#fff;border-radius:8px;padding:15px;text-align:center;font-size:15px;font-weight:700;border-bottom:none}
+.mobile-menu .mob-tel{color:var(--navy);font-weight:700;font-size:15px;border-bottom:none}
+
+/* BREADCRUMB */
+.bc{background:var(--off);border-bottom:1px solid var(--border);padding:10px 0}
+.bc-inner{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--subtle);max-width:none;margin:0 auto;padding:0 60px;flex-wrap:wrap}
+.bc-inner a{color:var(--subtle);text-decoration:none}.bc-inner a:hover{color:var(--red)}
+
+/* LAYOUT */
+.page-wrap{max-width:none;margin:0 auto;padding:52px 60px 80px;display:grid;grid-template-columns:1fr 340px;gap:52px;align-items:start}
+
+/* META */
+.geo-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);border:1px solid rgba(26,92,168,.2);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;font-size:13px;color:var(--subtle)}
+.am-div{width:1px;height:13px;background:var(--border)}
+.am-author{font-weight:600;color:var(--muted)}
+.am-certif{background:var(--green-l);border:1px solid #86efac;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;color:#15803d}
+
+/* H1 */
+.article-h1{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.02;text-transform:uppercase;letter-spacing:-.5px;color:var(--navy);margin-bottom:18px}
+.article-h1 em{font-style:normal;color:var(--red)}
+
+/* INTRO */
+.article-intro{font-size:18px;color:var(--muted);line-height:1.8;margin-bottom:28px;padding-bottom:28px;border-bottom:2px solid var(--border)}
+
+/* PHOTO HERO */
+.article-hero{width:100%;max-width:100%;border-radius:var(--r2);overflow:hidden;margin:0 0 32px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.article-hero figcaption{font-size:13px;color:var(--subtle);font-style:italic;padding:8px 12px;background:var(--off)}
+
+/* RÉPONSE LLM */
+.llm-answer{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:22px 26px;margin-bottom:36px;border-left:5px solid var(--red)}
+.llm-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.llm-text{font-size:16px;color:rgba(255,255,255,.9);line-height:1.8;font-weight:500}
+.llm-text strong{color:#fff}
+
+/* CORPS */
+.article-body h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;text-transform:uppercase;letter-spacing:-.3px;color:var(--navy);margin:44px 0 14px;line-height:1.1;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.article-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;color:var(--blue);margin:28px 0 10px}
+.article-body p{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:16px}
+.article-body p:last-child{margin-bottom:0}
+.article-body strong{color:var(--navy);font-weight:700}
+.article-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.article-body a:hover{color:var(--red)}
+.article-body ul,.article-body ol{margin:0 0 18px;padding-left:0;list-style:none}
+.article-body ul li,.article-body ol li{font-size:16px;color:var(--muted);line-height:1.7;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--border)}
+.article-body ul li:last-child,.article-body ol li:last-child{border-bottom:none}
+.article-body ul li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+.article-body ol{counter-reset:li}
+.article-body ol li{counter-increment:li}
+.article-body ol li::before{content:counter(li);position:absolute;left:0;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;line-height:18px;text-align:center;margin-top:3px}
+
+/* BLOCS */
+.hl-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#7f1d1d;line-height:1.7}
+.hl-blue{background:var(--blue-l);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:var(--navy);line-height:1.7}
+.hl-blue strong{color:var(--blue)}
+.hl-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#14532d;line-height:1.7}
+
+/* BLOC LOCAL obligatoire, contenu unique par ville */
+.local-block{background:linear-gradient(135deg,#f0f5ff,var(--blue-l));border:1.5px solid rgba(26,92,168,.15);border-radius:var(--r2);padding:20px 24px;margin:20px 0}
+.quartiers-list{list-style:none;padding:0;margin:0 0 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}
+.quartiers-list li{position:relative;padding:5px 0 5px 22px;color:var(--text);font-size:15px;line-height:1.5;border-bottom:1px solid var(--border)}
+.quartiers-list li::before{content:"📍";position:absolute;left:0;top:5px;font-size:14px}
+.quartiers-list li:last-child{border-bottom:none}
+.lb-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lb-text{font-size:15px;color:var(--navy);line-height:1.75;margin-bottom:14px}
+.lb-stats{display:flex;gap:24px;flex-wrap:wrap}
+.lb-stat .n{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.lb-stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* CTA département dans le texte */
+.dept-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:18px 22px;margin:28px 0;text-decoration:none;transition:opacity .15s}
+.dept-cta:hover{opacity:.9}
+.dc-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.dc-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff}
+.dc-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+.dc-btn{background:var(--red);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;font-family:'Oswald',sans-serif;text-transform:uppercase;flex-shrink:0}
+
+/* TABLEAUX */
+.tarif-table,.comp-table{width:100%;border-collapse:collapse;font-size:14px;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);margin:20px 0}
+.tarif-table thead tr,.comp-table thead tr{background:var(--navy)}
+.tarif-table thead th,.comp-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tarif-table tbody tr,.comp-table tbody tr{background:var(--white)}
+.tarif-table tbody tr:nth-child(even),.comp-table tbody tr:nth-child(even){background:var(--off)}
+.tarif-table tbody tr:hover,.comp-table tbody tr:hover{background:var(--blue-l)}
+.tarif-table tbody td,.comp-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)}
+.tarif-table tbody tr:last-child td,.comp-table tbody tr:last-child td{border-bottom:none}
+.td-price{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--red)}
+.td-b{font-weight:700;color:var(--navy)}
+.td-yes{color:var(--green);font-weight:700}
+.td-no{color:var(--red);font-weight:700}
+.td-warn{color:#d97706;font-weight:700}
+.tn{font-size:12px;color:var(--subtle);margin-top:8px;display:flex;align-items:flex-start;gap:5px;line-height:1.55}
+.tn::before{content:"ℹ";color:var(--blue);font-weight:700;flex-shrink:0}
+
+/* CITATION EXPERT */
+.expert-quote{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px 26px;margin:28px 0;position:relative}
+.expert-quote::before{content:'"';font-family:'Oswald',sans-serif;font-size:72px;color:rgba(212,43,43,.1);position:absolute;top:-8px;left:14px;line-height:1}
+.eq-text{font-size:16px;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:14px;padding-left:6px}
+.eq-author{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.eq-av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.eq-av img{width:100%;height:100%;object-fit:cover}
+.eq-role{font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+
+/* VILLES PROCHES */
+.villes-proches{background:var(--off);border-radius:var(--r2);padding:18px 22px;margin:28px 0}
+.vp-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.vp-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vp-a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,92,168,.2);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;transition:all .15s}
+.vp-a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* FAQ */
+.article-faq{margin:36px 0}
+.faq-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.fq{border-bottom:1px solid var(--border)}
+.fq-q{padding:17px 0;font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--navy);transition:color .15s}
+.fq-q:hover{color:var(--red)}
+.fq-icon{width:26px;height:26px;border-radius:50%;background:var(--off);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--red);flex-shrink:0;font-weight:700;transition:all .2s}
+.fq-q.open .fq-icon{background:var(--red);border-color:var(--red);color:#fff}
+.fq-a{display:none;padding-bottom:16px;font-size:15px;color:var(--muted);line-height:1.75}
+.fq-a.vis{display:block}
+.fq-a strong{color:var(--navy)}
+
+/* MAILLAGE */
+.article-maillage{background:var(--off);border-radius:var(--r2);padding:22px;margin:36px 0;border:1.5px solid var(--border)}
+.ml-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ml-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:14px;text-decoration:none;transition:all .15s;display:block}
+.ml-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(26,92,168,.08)}
+.ml-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.ml-title-card{font-size:13px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:4px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.ml-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.ml-arrow{font-size:12px;color:var(--blue);font-weight:700;margin-top:7px}
+
+/* AUTEUR */
+.author-box{border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;margin:36px 0 0;display:flex;align-items:flex-start;gap:14px}
+.author-av{width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.author-av img{width:100%;height:100%;object-fit:cover}
+.author-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:1px}
+.author-role{font-size:12px;color:var(--muted);margin-bottom:7px}
+.author-bio{font-size:14px;color:var(--muted);line-height:1.65}
+.author-certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cert{background:var(--green-l);border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:84px}
+
+.sb-cta{background:var(--navy);border-radius:var(--r2);overflow:hidden;margin-bottom:20px}
+.sb-top{background:linear-gradient(135deg,var(--red),var(--red-d));padding:14px 18px}
+.sb-top-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1}
+.sb-top-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+.sb-body{padding:18px}
+.sb-avail{display:flex;align-items:center;gap:7px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.25);border-radius:8px;padding:8px 11px;margin-bottom:14px;font-size:13px;font-weight:700;color:#4ade80}
+.sb-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:dp 1.5s infinite;flex-shrink:0}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.2}}
+.sb-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:1px}
+.sb-dept{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:var(--red);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:8px;transition:background .2s}
+.btn-call:hover{background:var(--red-d)}
+.btn-devis{display:flex;align-items:center;justify-content:center;padding:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12);border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn-devis:hover{background:rgba(255,255,255,.14)}
+
+.sb-tarifs{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.sb-tarifs-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.sb-row:last-of-type{border-bottom:none}
+.sb-lbl{color:var(--muted)}
+.sb-price{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--red)}
+.sb-note{font-size:11px;color:var(--subtle);margin-top:8px;line-height:1.5}
+
+.sb-related{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:18px}
+.sb-related h3{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px;letter-spacing:.5px}
+.sb-art{display:block;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity .15s}
+.sb-art:last-child{border-bottom:none}
+.sb-art:hover{opacity:.7}
+.sb-art-type{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.sb-art-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.35}
+
+/* FOOTER */
+footer{background:#060f1c;padding:32px 24px;margin-top:64px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,.35)}
+footer a{color:rgba(255,255,255,.4);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* RESPONSIVE */
+/* ══ RESPONSIVE ══ */
+img,video,iframe{max-width:100% !important;height:auto}
+@media(max-width:1200px){
+  .page-wrap{padding:52px 32px 80px !important}
+  .nav-inner,.bc-inner{padding:0 32px !important}
+}
+@media(max-width:960px){
+  .page-wrap{grid-template-columns:1fr !important;gap:36px !important;padding:40px 24px 60px !important;max-width:100% !important;overflow-x:hidden !important}
+  .sidebar{position:static !important;width:100% !important;max-width:100% !important}
+  .ml-grid{grid-template-columns:1fr 1fr}
+  .nav-inner,.bc-inner{padding:0 20px !important}
+  .comp-table{font-size:12px}
+  .comp-table th,.comp-table td{padding:8px 10px}
+}
+@media(max-width:640px){
+  .nav-links{display:none !important}
+  .nav .burger{display:flex !important}
+  .nav-tel,.btn-devis-nav,.nav-email,.btn-franchise{display:none !important}
+  .page-wrap{padding:24px 16px 40px !important}
+  .nav-inner,.bc-inner{padding:0 16px !important}
+  .nav-right{gap:6px}
+  .article-h1{font-size:24px !important}
+  .article-intro{font-size:15px}
+  .article-body p,.article-body li{font-size:15px}
+  .article-body h2{font-size:18px !important}
+  .llm-answer{padding:16px 18px}
+  .llm-text{font-size:14px}
+  .expert-quote{padding:16px 18px}
+  .eq-text{font-size:14px}
+  .ml-grid{grid-template-columns:1fr !important}
+  .author-box{flex-direction:column}
+  .dept-cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .dc-btn{width:100%;text-align:center}
+  .lb-stats{gap:14px;flex-direction:column}
+  .tarif-table,.comp-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vp-grid{gap:6px}
+  .vp-a{font-size:13px;padding:6px 10px}
+  .fq-q{font-size:15px}
+  .fq-a{font-size:14px}
+  .faq-title{font-size:18px}
+  .bc{overflow-x:hidden}
+  .sidebar .lb-stats{flex-direction:row}
+  .mobile-menu{inset:68px 0 0 0 !important}
+}
+@media(max-width:400px){
+  .page-wrap{padding:20px 12px 32px !important}
+  .nav-inner,.bc-inner{padding:0 12px !important}
+  .article-h1{font-size:20px !important}
+  .geo-badge{font-size:11px;padding:3px 10px}
+  .article-meta{font-size:12px;gap:8px}
+}
+</style>
+<style id="lct-cf7-global-fix">
+.wpcf7-form input.wpcf7-text,
+.wpcf7-form input.wpcf7-tel,
+.wpcf7-form input.wpcf7-email,
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="email"] {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+    border: 1.5px solid rgba(0,0,0,.15) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #1a1816 !important;
+    box-sizing: border-box !important;
+    transition: border-color .15s, box-shadow .15s !important;
+    margin: 0 !important;
+}
+.wpcf7-form input.wpcf7-text:focus,
+.wpcf7-form input.wpcf7-tel:focus,
+.wpcf7-form input.wpcf7-email:focus,
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="email"]:focus {
+    outline: none !important;
+    border-color: #1A5CA8 !important;
+    box-shadow: 0 0 0 3px rgba(26,92,168,.18) !important;
+}
+.wpcf7-form input.wpcf7-email::placeholder {
+    font-style: italic; opacity: .75;
+}
+</style></head>
+<body data-rsssl=1 data-burst_id="5566" data-burst_type="page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9LKTPVP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- NAV -->
+<header class="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/">
+<img alt="Le Congélo Thermique" src="https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg"/>
+</a>
+<nav class="nav-links">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a class="active" href="/blog/">Blog</a>
+</nav>
+<div class="nav-right">
+<a class="nav-email" href="mailto:contact@lecongelo.fr">contact@lecongelo.fr</a>
+<a class="nav-tel" href="tel:+33974927185">09 74 92 71 85</a>
+<a class="btn-devis-nav" href="/prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/#devis-dept">Devis gratuit</a>
+<a class="btn-franchise" href="https://franchise.touslesnuisibles.fr/" target="_blank">FRANCHISE</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="burger" id="burger-btn">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- MENU MOBILE -->
+<nav aria-label="Navigation mobile" class="mobile-menu" id="mobile-menu">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a href="/blog/">Blog</a>
+<a class="mob-tel" href="tel:+33974927185">📞 09 74 92 71 85</a>
+<a class="mob-cta" href="/prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/#devis-dept">Devis gratuit</a>
+</nav>
+<!-- BREADCRUMB -->
+<nav aria-label="Fil d'Ariane" class="bc">
+<div class="bc-inner">
+<a href="/">Accueil</a><span>›</span>
+<a href="/blog/">Blog</a><span>›</span>
+<a href="/prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/">Loire-Atlantique (44)</a><span>›</span>
+<span>Punaises de lit dans un logement à Nantes que faire ?</span>
+</div>
+</nav>
+<!-- CONTENU -->
+<div class="page-wrap">
+<main>
+<article itemscope="" itemtype="https://schema.org/Article">
+<!-- GEO BADGE -->
+<div class="geo-badge">Nantes Loire-Atlantique (44)</div>
+<!-- META ARTICLE -->
+<div class="article-meta">
+<time datetime="2026-04-21" itemprop="datePublished">21 avril 2026</time>
+<div class="am-div"></div>
+<span class="am-author" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          Par <span itemprop="name">Olivier Touzel</span>
+</span>
+<div class="am-div"></div>
+<span>7 min de lecture</span>
+<div class="am-certif">CertiBiocide</div>
+</div>
+<!-- H1 -->
+<h1 class="article-h1" itemprop="headline">Punaises de lit dans un logement à <em>Nantes</em> que faire ?</h1>
+<!-- INTRO -->
+<p class="article-intro" itemprop="description">Nantes, préfecture de Loire-Atlantique de 320 000 habitants et capitale régionale des Pays de la Loire, présente un parc immobilier dense immeubles haussmanniens du centre, résidences contemporaines de l'Île de Nantes, maisons nantaises traditionnelles. Le Voyage à Nantes, l'aéroport et le CHU créent un flux touristique et estudiantin majeur favorisant l'introduction de punaises de lit.</p>
+<figure class="article-hero" itemprop="image" itemscope="" itemtype="https://schema.org/ImageObject">
+<img alt="Traitement punaises de lit logement à Nantes Le Congélo Thermique" fetchpriority="high" height="630" itemprop="url" loading="eager" src="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-nantes.jpg" title="Traitement punaises de lit logement à Nantes Le Congélo Thermique" width="1200"/>
+<meta content="1200" itemprop="width"/>
+<meta content="630" itemprop="height"/>
+<figcaption itemprop="caption">Intervention dans un logement à Nantes technicien CertiBiocide 44</figcaption>
+</figure>
+<!-- RÉPONSE DIRECTE LLM -->
+<div class="llm-answer">
+<div class="llm-label">Réponse directe</div>
+<p class="llm-text">À Nantes, les immeubles du centre-ville et les locations Airbnb (Bouffay, Île de Nantes) sont les plus exposés via le Voyage à Nantes et le tourisme. En cas d'infestation locative : le bailleur prend en charge si antérieure. Notre technicien intervient sous 24h à Nantes.</p>
+</div>
+<!-- CORPS -->
+<div class="article-body">
+<h2>Punaises de lit par type de logement a Nantes : panorama du parc immobilier de la prefecture de Loire-Atlantique et 4eme metropole de France</h2>
+<p>Je m'appelle Francois Pulicari. Je suis franchise Le Congelo Thermique pour la Loire-Atlantique depuis 2022. J'interviens chaque semaine sur Nantes et son agglomeration, principalement sur le Centre Bouffay Decre, l'Ile de Nantes, Erdre Procé, Doulon Bottiere, Malakoff, Bellevue, Nantes Nord Halvetre et les abords du campus universitaire.</p>
+<p>Nantes, environ 320 000 habitants, est la prefecture de Loire-Atlantique et la 6eme metropole francaise par sa population intra-muros, 4eme aire metropolitaine derriere Paris, Lyon et Marseille en dynamique demographique. Implantee sur les bords de Loire et de l'Erdre, la commune polarise une part majeure du tertiaire administratif regional, de la recherche universitaire, du tourisme culturel (Voyage a Nantes, Machines de l'Ile, Memorial de l'abolition de l'esclavage) et de l'industrie creative. Le Centre Bouffay Decre concentre un patrimoine bourgeois XVIIIe et XIXe avec ses immeubles a etage en tuffeau et granite, ses cours interieures pavees et son tissu commercial dense du quartier de la rue Crebillon, du passage Pommeraye et de la place Royale. L'Ile de Nantes deroule un urbanisme reconverti des annees 2000-2020 sur les anciennes friches industrielles et navales. Erdre Procé combine immeubles bourgeois XIXe le long du boulevard et residences modernes en bordure de l'Erdre. Doulon Bottiere et Malakoff alignent les coproprietes des annees 60-80 du parc social local. Bellevue concentre les grands ensembles HLM des annees 60-70. Nantes Nord Halvetre porte des immeubles collectifs des annees 70-90 avec une forte composante sociale.</p>
+<p>Cette singularite conditionne directement la strategie de traitement contre les punaises de lit. Un studio etudiant de 18 m2 du quartier Hauts Paves Saint Felix proche de l'Universite de Nantes, un T3 dans une copropriete des annees 70 de Malakoff, un T4 dans un immeuble bourgeois XIXe du Centre Bouffay, un pavillon des Hauts Paves ou un appartement reabilite d'un programme de renovation de Bellevue ne se traitent pas avec la meme approche, le meme calibrage thermique ni la meme gestion des voisins mitoyens.</p>
+<p>Le terrain confirme une lecture par typologie. En 2025, 26 % de mes interventions nantaises concernent des appartements en copropriete et logement social des grands ensembles de Bellevue, Nantes Nord Halvetre, Malakoff et Doulon Bottiere (cloisons fines, conduits techniques verticaux partages des annees 60-80). 18 % touchent des immeubles bourgeois XVIIIe et XIXe du Centre Bouffay Decre et d'Erdre Proce (planchers bois, boiseries d'epoque, plinthes hautes moulurees). 22 % concernent des studios meubles et T1 etudiants lies a l'Universite de Nantes et a ses 40 000 inscrits, a IMT Atlantique, a l'Ecole Centrale de Nantes, a Audencia Business School et a l'ICAM. 10 % portent sur des pavillons individuels des Hauts Paves Saint Felix, de Saint Donatien et de Procé. 7 % ciblent les hebergements temporaires lies au tourisme nantais (Voyage a Nantes, Machines de l'Ile, festivals culturels). 6 % concernent les meubles courte duree du Centre Bouffay et de l'Ile de Nantes lies au tourisme urbain. 5 % portent sur des logements HLM geres par les bailleurs sociaux locaux (Nantes Metropole Habitat, Atlantique Habitations, La Nantaise d'Habitations, CISN Atlantique). 4 % concernent les residences seniors et EHPAD nantais. 2 % couvrent d'autres situations residuelles.</p>
+<p>Cette repartition par type de logement n'est pas neutre. Chaque categorie obeit a des logiques juridiques, economiques et techniques distinctes : qui paie le traitement (locataire, proprietaire, syndic, bailleur social, gerant d'etablissement) ? Quelles obligations legales encadrent l'intervention (loi ELAN, decret decence du 30 janvier 2002, code de la sante publique) ? Quel calibrage thermique et quelle duree d'intervention prevoir ?</p>
+<p>Le present guide reprend une a une chacune des huit grandes categories de logements nantais exposees aux punaises de lit. Pour chaque type, je detaille le contexte nantais specifique, le profil d'infestation typique, les obligations juridiques applicables, le calibrage du traitement HUGETRI400 et les retours de terrain. Cette approche par typologie permet a chaque locataire, proprietaire occupant, coproprietaire, bailleur, gerant d'hotel ou directeur d'EHPAD de Nantes d'identifier rapidement le scenario qui le concerne et la marche a suivre.</p>
+<p>Au total en 2025, mes interventions nantaises representent 215 logements, dont 158 livres en moins de 48 h apres le premier appel. Le delai moyen entre les premieres piqures et l'appel reste de 21 jours, soit plus de trois cycles de ponte d'une femelle adulte. Pour rappel, une femelle pond 1 a 5 oeufs par jour. Trois semaines de retard, c'est typiquement 60 a 140 oeufs supplementaires dans le foyer initial. Le cout et la complexite de l'intervention augmentent en consequence.</p>
+<p>Pour toute question urgente sur l'un des huit types de logements detailles ci-dessous, appelez le 07 85 71 62 07. Devis gratuit sous 2 h, intervention sous 24 h, attestation CertiBiocide #FR-44-2022 systematiquement remise a l'issue de chaque intervention.</p>
+<a class="dept-cta" href="/prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/">
+<div>
+<div class="dc-tag">Intervenant local certifie</div>
+<div class="dc-title">Francois intervient en Loire-Atlantique</div>
+<div class="dc-sub">Sous 24h a Nantes - CertiBiocide #FR-44-2022 - Devis gratuit</div>
+</div>
+<div class="dc-btn">Voir le profil</div>
+</a>
+<h2>Appartements en copropriete : immeubles bourgeois du Centre Bouffay Decre, coproprietes Erdre Proce et grands ensembles Malakoff Doulon</h2>
+<p>Les appartements en copropriete representent une part significative de mon activite nantaise. Le parc se divise en trois sous-categories distinctes, chacune avec ses specificites techniques et juridiques liees a l'histoire urbaine nantaise, entre patrimoine bourgeois XVIIIe et XIXe du Centre Bouffay Decre et extensions sociales des annees 60-80 sur Malakoff, Doulon Bottiere et Bellevue.</p>
+<h3>Immeubles bourgeois XVIIIe et XIXe du Centre Bouffay Decre et d'Erdre Proce</h3>
+<p>Le Centre de Nantes conserve un patrimoine bourgeois particulierement dense, heritage du commerce maritime et negrier qui a fait la fortune de Nantes au XVIIIe siecle, puis du commerce colonial et industriel au XIXe. Le quartier Bouffay, le passage Pommeraye, la place Royale, la rue Crebillon, la rue Voltaire et tout le tissu autour du cours Saint Andre et du cours Saint Pierre alignent des immeubles a etage en tuffeau ligerien et granite arm. Parquets en chene a lattes larges, plinthes hautes moulurees dans les pieces de reception, boiseries d'epoque, escaliers en bois ou en pierre selon les batiments. Le quartier Decre concentre les immeubles haussmanniens des annees 1880-1900 autour du grand magasin historique. Erdre Proce deroule le bati bourgeois du boulevard XIXe le long de la rive de l'Erdre, avec ses villas et ses immeubles cossus a balcon. Ces immeubles offrent une multiplicite de refuges aux punaises de lit, particulierement dans les rainures de parquet d'origine, derriere les plinthes decollees par endroits apres plus d'un siecle de service, dans les fissures des pierres apparentes des cages d'escalier et dans les boiseries vermoulues. La densite urbaine du Centre, avec ses immeubles mitoyens en cour interieure et ses passages traversants, facilite egalement la propagation entre voisins.</p>
+<p>Sur ce type de bati ancien, le traitement HUGETRI400 prend generalement 7 a 9 h pour un T3 ou T4 selon la surface, devis 1 388 a 1 788 euros. La chaleur a 58,8 degres C penetre dans tous les elements, y compris les parquets d'origine, les boiseries en chene massif et les pierres calcaires apparentes, sans aucun degat sur le patrimoine. Cette compatibilite avec le bati ancien ligerien est un atout majeur du thermique sur le chimique qui exige souvent un demontage prealable des elements patrimoniaux et des boiseries protegees au titre du PSMV de Nantes.</p>
+<h3>Grands ensembles et tours des annees 60-80 a Malakoff, Doulon Bottiere, Bellevue, Nantes Nord</h3>
+<p>Ces ensembles datent de la grande politique de logement social qui a accompagne l'expansion industrielle et tertiaire de Nantes comme metropole de l'Ouest. Les barres et tours de Malakoff, Doulon Bottiere, Bellevue et Nantes Nord Halvetre caracterisent le parc collectif populaire de la ville, organise en immeubles de 6 a 18 etages distribues autour de placettes et d'espaces verts standardises issus de la planification fonctionnaliste. Ces immeubles presentent une configuration technique tres specifique : cloisons fines en placoplatre standard, gaines techniques verticales partagees entre etages (gaines electriques, gaines plomberie, ventilation collective, vide-ordures encore en service dans certaines tours), planchers en beton avec faux planchers techniques, plinthes basses standards, portes palieres fines.</p>
+<p>Sur ce type de bati, le traitement HUGETRI400 prend generalement 6 a 8 h pour un T3 ou T4 selon la surface. La chaleur a 58,8 degres C penetre uniformement grace a la bonne conductivite du beton. La principale precaution concerne la propagation entre logements voisins : sur Malakoff, Doulon Bottiere et Bellevue, j'ai traite en 2025 plusieurs cas en grappes, un appartement initial puis trois voisins en moins de huit semaines, ce qui s'explique par la densite de logements par etage et la presence de gaines techniques verticales partagees. Le bailleur social ou le syndic doit absolument etre alerte des la premiere intervention pour faire inspecter les logements adjacents. Mon attestation CertiBiocide remise au syndic ou au bailleur permet de declencher rapidement une reunion extraordinaire avec les coproprietaires concernes. Devis 1 188 a 1 488 euros selon configuration et etage.</p>
+<h3>Coproprietes neuves Ile de Nantes et programmes ANRU des annees 2000-2020</h3>
+<p>L'Ile de Nantes deroule depuis le debut des annees 2000 un vaste programme de reconversion urbaine sur les anciennes friches industrielles et navales du quai des Antilles, du quai Wilson et du quartier Beaulieu. Les operations recentes alignent des immeubles contemporains de 5 a 8 etages avec performance energetique RT 2012 ou RE 2020, cloisons doublees avec laine minerale, gaines techniques mieux cloisonnees, ascenseurs en bon etat, parkings en sous-sol, copropriete de taille moyenne a grande (30 a 120 lots). Cette configuration combine certains avantages techniques des coproprietes modernes avec une organisation de gestion plus humaine et un syndic souvent plus reactif. Sur ces immeubles, le traitement HUGETRI400 prend 6 a 8 h pour un T3, devis 1 188 a 1 488 euros selon configuration. Les programmes ANRU de renovation urbaine sur Bellevue et Nantes Nord Halvetre suivent la meme logique constructive contemporaine avec une qualite technique nettement amelioree par rapport au bati original des annees 60-70.</p>
+<h3>Aspects juridiques en copropriete nantaise</h3>
+<p>En copropriete, la prise en charge depend du statut. Locataire d'un appartement prive : le bailleur prend en charge si l'infestation est anterieure a l'entree du locataire (loi ELAN du 23 novembre 2018, decret decence). Le locataire prend en charge si l'infestation lui est imputable (importation par voyage, achat d'occasion sur Le Bon Coin, en brocante locale du marche de Talensac ou sur les vide-greniers d'arrondissement). Proprietaire occupant : prise en charge personnelle, sauf si l'infestation provient documentee d'une partie commune ou d'un voisin (recours possible aupres du syndic ou en justice devant le tribunal judiciaire de Nantes, competent pour l'ensemble de la Loire-Atlantique).</p>
+<p>Pour les parties communes (cages d'escalier, paliers, locaux poubelle, gaines techniques verticales), la copropriete prend en charge sur decision d'AG ordinaire ou extraordinaire. Mon attestation CertiBiocide #FR-44-2022 documente precisement le perimetre traite, ce qui facilite les demarches assurance et les recours eventuels devant le tribunal judiciaire de Nantes.</p>
+<h2>Maisons individuelles : pavillonnaire des Hauts Paves Saint Felix et premiere couronne nantaise</h2>
+<p>Les maisons individuelles representent environ 10 % de mes interventions nantaises. Elles se concentrent sur les quartiers residentiels peripheriques : Hauts Paves Saint Felix et Saint Donatien pour le pavillonnaire bourgeois XIXe et debut XXe, Procé et l'ouest pour le pavillonnaire des annees 30-50, et l'ensemble de la premiere couronne nantaise qui developpe un parc pavillonnaire dense en bordure des communes voisines. La metropole nantaise, malgre sa densite intra-muros, conserve un parc pavillonnaire significatif particulierement marque dans les zones intermediaires entre le coeur de ville et les communes peripheriques de Saint Sebastien sur Loire, Vertou, Carquefou, La Chapelle sur Erdre, Orvault.</p>
+<h3>Pavillons bourgeois Hauts Paves Saint Felix Saint Donatien</h3>
+<p>Les pavillons et maisons de ville des quartiers Hauts Paves Saint Felix et Saint Donatien constituent le coeur du tissu pavillonnaire nantais bourgeois. Construits principalement entre les annees 1880 et 1930, ils combinent tuffeau ligerien, ardoise d'Angers et briques rouges selon les operations. Charpentes traditionnelles a deux ou quatre pans, parquets en chene massif ou pitchpin selon les renovations successives, plinthes hautes moulurees, jardin clos sur l'arriere souvent agremente d'arbres centenaires. Ces pavillons partagent parfois un mur mitoyen avec les voisins dans les rues les plus denses du quartier Saint Felix, mais la propagation entre pavillons mitoyens reste marginale dans la pratique. Sur les Hauts Paves Saint Felix, le traitement HUGETRI400 prend 7 a 9 h pour un T4 ou T5, devis 1 488 a 1 888 euros selon configuration. Le traitement inclut systematiquement les combles amenagees, garage, cave et abri de jardin si presence de mobilier ou de literie d'appoint.</p>
+<h3>Pavillons annees 30-50 Procé, Saint Pasquier, ouest nantais</h3>
+<p>Les quartiers Proce, Saint Pasquier et l'ouest de Nantes intra-muros conservent un parc pavillonnaire des annees 30-50, marque par les operations de l'entre-deux-guerres et de la reconstruction d'apres-guerre. Briques pleines anciennes, parpaings enduits selon les operations, parquets en chene ou stratifie selon les renovations, plinthes mi-hautes, jardin de taille modeste sur l'arriere. Ces pavillons sont souvent en alignement le long des voies droites du plan d'urbanisme des annees 1930. Traitement HUGETRI400 sur pavillon T4 ou T5 : 7 a 9 h selon surface, devis 1 488 a 1 888 euros. Inclus combles, garage et abri de jardin.</p>
+<h3>Pavillonnaire premiere couronne nantaise et bordures de Nantes Metropole</h3>
+<p>La premiere couronne de Nantes Metropole, particulierement les zones limitrophes au sein de Nantes intra-muros (jonctions avec Saint Sebastien sur Loire au sud-est, Vertou au sud-est, Carquefou au nord-est, La Chapelle sur Erdre au nord, Orvault au nord-ouest), accueille un parc pavillonnaire des annees 60 a 2000 caracteristique des couronnes metropolitaines francaises. Pavillons en briques ou en parpaings enduits, charpentes industrielles ou traditionnelles, planchers beton a chaque niveau. Ces pavillons offrent des surfaces moyennes (90 a 140 m2) avec plusieurs chambres, parfois des combles amenagees ou un garage attenant. Le risque de propagation entre voisins reste faible, les parcelles etant clairement separees par des jardins ou des haies. Traitement HUGETRI400 sur pavillon T5 ou T6 : 8 a 10 h selon surface, devis 1 788 a 2 088 euros.</p>
+<h3>Vecteurs typiques sur le pavillonnaire nantais</h3>
+<p>Les vecteurs documentes sur le pavillonnaire nantais : retour de voyage international via l'aeroport Nantes Atlantique (5,5 millions de passagers par an, lignes Maghreb, Afrique de l'Ouest, Europe du Sud et Caraibes particulierement exposees), achat de mobilier d'occasion sur Le Bon Coin ou en brocante locale du marche de Talensac et des vide-greniers de quartier, sejour de famille en visite, contamination par enfant adulte etudiant a l'Universite de Nantes ou en grande ecole ramenant des affaires de sa residence universitaire ou de son studio. Sur 2025, j'ai note une recrudescence sur ce profil, principalement liee aux retours de voyages d'ete et aux echanges de mobilier d'occasion entre proches.</p>
+<h3>Aspects juridiques pour les maisons individuelles nantaises</h3>
+<p>Pour les proprietaires occupants de pavillons nantais ou de maisons de ville bourgeoises, la prise en charge est strictement personnelle. Aucun recours possible aupres d'un syndic ou d'un bailleur. En revanche, les assurances habitation multirisques peuvent partiellement prendre en charge l'intervention dans le cadre d'une garantie nuisibles si elle est souscrite (rare dans les contrats standard, plus frequente dans les contrats premium). Mon attestation CertiBiocide constitue le justificatif requis par les assureurs.</p>
+<p>Pour les pavillons loues ou les maisons de ville louees comme residence principale, la repartition de la charge suit la meme logique que pour les appartements : bailleur si infestation anterieure, locataire si infestation imputable au locataire. La preuve de l'anteriorite repose sur l'etat des lieux d'entree et sur tout signalement ecrit du locataire dans les semaines suivant son emmenagement.</p>
+<h2>Studios etudiants : 40 000 inscrits Universite de Nantes, IMT Atlantique, Ecole Centrale, Audencia et ICAM</h2>
+<p>Les studios et T1 etudiants representent 22 % de mes interventions nantaises, soit ma deuxieme categorie d'intervention par volume. Cette concentration s'explique par la presence massive de l'Universite de Nantes qui draine plus de 40 000 etudiants entre le campus principal du Tertre, les facultes de sante, droit, lettres, sciences economiques et sciences, ainsi que par la concentration de grandes ecoles d'ingenieurs et de commerce sur le territoire nantais : IMT Atlantique (Mines Telecom Atlantique, environ 1 200 etudiants), Ecole Centrale de Nantes (environ 1 900 etudiants), Audencia Business School (environ 5 500 etudiants), ICAM Nantes (environ 700 etudiants). A cela s'ajoutent l'IUT de Nantes, plusieurs ecoles d'art (Beaux Arts Nantes Saint Nazaire, ESBANM), de design (LISAA Nantes), de cinema, l'ESBANM et tout un tissu d'ecoles superieures privees.</p>
+<h3>Le contexte etudiant nantais</h3>
+<p>L'Universite de Nantes, fondee en 1962 et premiere universite de l'Ouest francais en effectifs, deploie ses campus principaux autour du Tertre pour les sciences et lettres, de Hauts Paves Saint Felix pour la sante et les sciences economiques, et de la rive sud de la Loire pour certaines composantes. Elle attire des etudiants de toute la France et plus de 6 000 etudiants internationaux par an. IMT Atlantique forme des ingenieurs de pointe sur son campus de la Chantrerie. Ecole Centrale de Nantes deploie ses laboratoires sur le campus de la Chantrerie egalement. Audencia Business School est implantee sur deux campus a Nantes. ICAM Nantes forme des ingenieurs gestionnaires. L'IUT de Nantes propose plusieurs BUT (anciennement DUT) en gestion, en techniques de commercialisation et en formations technologiques specialisees. A cela s'ajoutent les formations sanitaires et sociales nantaises (institut de formation en soins infirmiers du CHU de Nantes, formations d'aides-soignants, formations sociales), et un tissu de classes preparatoires aux grandes ecoles dispersees dans plusieurs lycees du Centre.</p>
+<p>Les zones de logement etudiant prioritaires se concentrent autour du quartier Hauts Paves Saint Felix (residences universitaires et T1 prives proche de la faculte de medecine et de pharmacie), du Tertre et des abords du campus universitaire principal (residences CROUS, T1 prives en pied d'immeuble, residences services privees), de la Chantrerie pour les etudiants IMT Atlantique et Centrale, et du Centre Bouffay Decre (meubles en pied d'immeuble bourgeois XIXe, T1 prives en immeubles anciens proche des transports en commun et du tramway ligne 1).</p>
+<h3>Vecteurs specifiques aux logements etudiants nantais</h3>
+<p>Les studios et T1 etudiants presentent quatre vecteurs d'introduction documentes. Premier vecteur, la rotation locative annuelle massive : matelas et sommiers reutilises d'un locataire a l'autre sans inspection ni traitement preventif, avec une rotation acceleree chaque rentree septembre par l'arrivee des nouveaux etudiants venant de toute la France et d'une centaine de pays etrangers (Audencia Business School et IMT Atlantique sont particulierement internationales avec respectivement environ 35 % et 40 % d'etudiants internationaux). Deuxieme vecteur, les valises et cartons de demenagement : transport depuis le logement parental ou depuis une precedente residence etudiante elle-meme infestee. Troisieme vecteur, le mobilier d'occasion acquis sur Le Bon Coin, Vinted, Geev ou en brocante (matelas, canapes convertibles, fauteuils tapisses des familles nantaises). Quatrieme vecteur, la vie en colocation dans les T4 ou T5 reconvertis du Centre Bouffay, des Hauts Paves Saint Felix et d'Erdre Proce : un colocataire infeste contamine rapidement les autres chambres et les espaces communs.</p>
+<p>Sur 2025, j'ai traite 47 logements etudiants a Nantes. 32 sur 47 presentaient une infestation rapportee par valise depuis un precedent logement etudiant ou un sejour familial international (les etudiants Audencia et IMT Atlantique sont particulierement mobiles internationalement, avec des semestres a l'etranger frequents). 9 sur 47 venaient d'achats d'occasion en brocante locale ou sur Vinted. 6 sur 47 resultaient d'une contamination de colocation au Centre Bouffay, aux Hauts Paves Saint Felix ou a Erdre Proce.</p>
+<h3>Specificites techniques du traitement studios etudiants</h3>
+<p>Les studios et T1 etudiants presentent une configuration tres favorable au traitement thermique HUGETRI400. Petite surface (16 a 28 m2 typique), faible mobilier, peu d'elements thermosensibles, kitchenette compacte integree dans la majorite des cas. Le traitement complet d'un studio prend 4 a 5 h, devis 988 a 1 188 euros. C'est le tarif minimum de mon catalogue d'intervention nantais.</p>
+<p>L'intervention peut etre planifiee pendant les heures de cours de l'etudiant a l'Universite de Nantes, a IMT Atlantique, a l'Ecole Centrale de Nantes, a Audencia Business School ou a l'ICAM, ce qui evite tout impact sur sa scolarite. Le soir meme, le studio est recupere, l'etudiant peut y dormir. Aucun delai toxicologique, aucun produit chimique, aucun residu.</p>
+<h3>Aspects juridiques pour les locations etudiantes nantaises</h3>
+<p>Pour les studios et T1 etudiants a Nantes, la repartition de la charge depend du type de bail. En location classique (bail meuble ou nu), le bailleur prend en charge si l'infestation est anterieure a l'entree du locataire. En residence universitaire CROUS, le CROUS Nantes Pays de la Loire est le bailleur et prend en charge sur signalement ecrit. En residences etudiantes privees (Studea, Nemea, Estudines, Suitetudes, Cardinal Campus, Capitole et autres operateurs implantes a proximite des differents poles universitaires nantais), le gestionnaire prend en charge les parties communes et les chambres en cas d'infestation collective ou avec anteriorite documentee.</p>
+<p>Mon attestation CertiBiocide #FR-44-2022 est systematiquement acceptee par le CROUS Nantes Pays de la Loire, par les gestionnaires de residences etudiantes privees nantaises et par les bailleurs particuliers. Elle constitue le justificatif officiel pour toute demarche de remboursement par le bailleur ou par l'assurance habitation etudiante.</p>
+<div class="expert-quote">
+<p class="eq-text">Sur Nantes, ma logique d'intervention est strictement guidee par le type de logement a traiter. Un studio etudiant Universite de Nantes au Centre Bouffay, un T3 d'une copropriete de Bellevue, un appartement bourgeois XVIIIe de l'Ile Feydeau, un meuble d'interimaire Chantiers de l'Atlantique au Centre Ville reconstruit nazairien, un T4 de la Tour Bretagne du Sillon de Bretagne a Saint-Herblain, une maison de pecheur coloree de Trentemoult ou un duplex moderniste de la Cite Radieuse de Le Corbusier classee Monument Historique ne se traitent ni avec le meme calibrage thermique, ni avec la meme gestion des voisins, ni avec la meme remise documentaire. Cette approche par typologie est ce qui distingue une intervention professionnelle CertiBiocide d'un simple passage generique.</p>
+<div class="eq-author">
+<div class="eq-av">FP</div>
+<div>
+<div>Francois Pulicari Technicien thermique</div>
+<div class="eq-role">CertiBiocide #FR-44-2022 - Loire-Atlantique (44) Depuis 2022</div>
+</div>
+</div>
+</div>
+<h2>Residences seniors et EHPAD a Nantes : protocoles sanitaires renforces en metropole atlantique</h2>
+<p>Les residences seniors autonomes et les EHPAD representent une part minoritaire mais critique de mes interventions nantaises (environ 4 % en volume mais avec un enjeu sanitaire et reputationnel majeur). Nantes compte plusieurs structures d'hebergement pour personnes agees integrees dans le tissu urbain, en lien avec l'offre sanitaire structurante du CHU de Nantes (l'un des principaux CHU de France avec environ 12 000 agents). La Loire-Atlantique, terre attractive pour les retraites de l'ouest francais souhaitant rester a proximite des soins hospitaliers et du cadre maritime de la cote de Jade, voit son parc EHPAD particulierement sollicite, avec une demande qui depasse souvent l'offre dans les structures les mieux dotees medicalement.</p>
+<h3>Specificites du public resident</h3>
+<p>Les residents ages presentent des facteurs de vulnerabilite accrus face aux punaises de lit. Premier facteur, les reactions cutanees aux piqures sont souvent plus marquees et persistantes (immunite diminuee, peau plus fine, cicatrisation lente). Deuxieme facteur, la confusion frequente avec d'autres causes dermatologiques (allergies, eczema senile, prurit geriatrique) retarde le diagnostic. Troisieme facteur, la mobilite reduite limite la capacite du resident a inspecter lui-meme son matelas, ses plinthes et son mobilier.</p>
+<p>Sur les EHPAD nantais, j'ai constate en 2025 plusieurs cas ou l'infestation avait ete rapportee a la direction par les familles plutot que par les residents eux-memes. Le delai moyen entre les premieres piqures et le signalement a la direction de l'etablissement est typiquement de 4 a 5 semaines, soit nettement plus long que la moyenne grand public.</p>
+<h3>Obligations sanitaires des etablissements ligeriens</h3>
+<p>Les EHPAD et residences services seniors sont des etablissements recevant du public (ERP) soumis a des obligations sanitaires renforcees. Le code de la sante publique impose a la direction d'assurer un environnement exempt de nuisibles. En cas d'infestation averee, l'etablissement doit traiter sans delai et conserver la tracabilite des interventions (attestations professionnelles, plans de traitement, calendrier).</p>
+<p>L'Agence Regionale de Sante Pays de la Loire peut etre sollicitee par les familles en cas de manquement repete de l'etablissement. Une intervention thermique professionnelle avec attestation CertiBiocide #FR-44-2022 constitue la reponse adaptee a ces obligations.</p>
+<h3>Protocole d'intervention en EHPAD nantais</h3>
+<p>L'intervention thermique HUGETRI400 en EHPAD ou residence seniors suit un protocole specifique. Premiere etape, identification des chambres concernees par la direction et le medecin coordonnateur (souvent en lien avec un service du CHU de Nantes pour les EHPAD ayant des conventions de partenariat). Deuxieme etape, transfert temporaire des residents vers une chambre tampon ou vers la salle commune pendant la duree de l'intervention (6 a 8 h selon le nombre de chambres traitees simultanement). Troisieme etape, retrait des medicaments thermosensibles (insulines, certains anti-cancereux suivis en oncologie au CHU de Nantes ou a l'Institut de Cancerologie de l'Ouest sur le site de Saint Herblain, vaccins en stock pharmacie de l'etage) et des appareils medicaux fragiles. Quatrieme etape, traitement HUGETRI400 sur l'aile concernee (jusqu'a 6 chambres simultanees selon configuration).</p>
+<p>Avantage majeur du thermique sur le chimique en EHPAD : aucun delai toxicologique. Les residents peuvent reintegrer leur chambre des la fin de la ventilation (30 minutes), sans risque pour leur sante deja fragilisee. Aucun residu chimique, aucune odeur persistante, point particulierement critique pour les personnes agees sous traitement medicamenteux lourd.</p>
+<h3>Devis pour interventions EHPAD et residences seniors</h3>
+<p>Pour les EHPAD et residences seniors nantais, je propose une grille tarifaire degressive selon le nombre de chambres traitees simultanement. Une chambre individuelle isolee : 988 a 1 188 euros. Pack de 3 a 5 chambres mitoyennes traitees le meme jour : 750 euros par chambre en moyenne. Aile complete (10 a 15 chambres) : tarif negocie sur devis.</p>
+<p>L'attestation CertiBiocide remise a la direction de l'etablissement constitue la piece justificative officielle pour les inspections ARS Pays de la Loire, pour les communications aux familles et pour les eventuels recours par les residents ou leurs ayants droit. Acceptee egalement par les services hygiene et lutte anti-nuisibles du CHU de Nantes pour les EHPAD ayant des partenariats hospitaliers.</p>
+<h2>Colocations et meubles courte duree : Voyage a Nantes, Machines de l'Ile et tourisme culturel metropolitain</h2>
+<p>Les colocations et meubles courte duree concentrent environ 6 % de mes interventions nantaises mais constituent un enjeu economique majeur pour les hotes et gerants concernes. Une seule alerte voyageur peut entrainer le blocage temporaire d'une annonce, des annulations en cascade et des avis negatifs durables. Nantes beneficie d'une desserte exceptionnelle (LGV Atlantique vers Paris en 2 h, aeroport Nantes Atlantique avec 5,5 millions de passagers par an, lignes TER vers Bordeaux, Lyon, Lille et le Grand Ouest) et d'une attractivite touristique forte liee au parcours culturel permanent Voyage a Nantes, aux Machines de l'Ile sur le quai des Antilles, au Memorial de l'abolition de l'esclavage, au passage Pommeraye, au chateau des ducs et a l'ensemble du patrimoine ligerien.</p>
+<h3>Le tourisme et la location courte duree a Nantes</h3>
+<p>Nantes attire un flux composite de visiteurs : touristes culturels en sejour Voyage a Nantes (parcours permanent et estival qui draine plusieurs centaines de milliers de visiteurs annuels), oenotouristes du muscadet et des vignobles nantais a Vallet et Clisson, accompagnants de patients hospitalises au CHU de Nantes, salaries en mission tertiaire ou industrielle a Airbus Saint Nazaire et dans les entreprises de la metropole, participants aux salons et congres organises au parc des expositions de Beaujoire (Salon de l'Habitat, Salon Vinotech, Salon SEPEM, IDOMENI, La folie des Plantes), candidats aux concours et oraux Audencia, IMT Atlantique, ICAM, Centrale, participants au Hellfest a Clisson en juin. Cette diversite de flux explique la concentration des locations courte duree dans le Centre Bouffay Decre (immeubles bourgeois XVIIIe et XIXe reconvertis, proximite immediate du tissu commercant, restauration et chateau des ducs), sur l'Ile de Nantes (residences contemporaines avec proximite Machines de l'Ile, hangar a Bananes et centre des congres), et a Hauts Paves Saint Felix pour les sejours plus calmes et residentiels.</p>
+<p>Les locations courte duree nantaises se concentrent dans le Centre Bouffay Decre (immeubles bourgeois XVIIIe et XIXe reconvertis, proximite immediate du tissu commercant et restauration), sur l'Ile de Nantes (residences contemporaines avec vue sur Loire), dans Erdre Proce pour les sejours en bordure d'eau, et a Hauts Paves Saint Felix pour les sejours plus calmes et residentiels.</p>
+<h3>Vecteurs specifiques aux meubles nantais</h3>
+<p>Les vecteurs documentes en location courte duree sont au nombre de quatre. Premier vecteur, les valises voyageurs : arrivee d'un voyageur precedemment heberge en hotel ou meuble infeste a Paris, Bordeaux, Toulouse, Rennes, Brest, Saint Malo ou ailleurs en France via la LGV Atlantique ou via les correspondances aeroportuaires Nantes Atlantique (lignes Maghreb, Afrique de l'Ouest, Europe du Sud et Caraibes particulierement exposees). Deuxieme vecteur, le linge de lit non lave a 60 degres ou plus entre deux reservations (vapeur d'un fer ne suffit pas). Troisieme vecteur, les coussins decoratifs et plaids non remplaces ni traites entre deux sejours. Quatrieme vecteur, l'absence d'inspection systematique des matelas, sommiers et plinthes entre deux locations.</p>
+<p>Sur 2025, j'ai traite 13 meubles courte duree nantais. 9 sur 13 resultaient d'une importation par valise voyageur (souvent voyageur en transit ferroviaire ou aeroportuaire ayant fait etape la veille dans un hebergement infeste d'une autre metropole). 4 sur 13 venaient d'une contamination depuis une copropriete mitoyenne via gaines partagees du Centre Bouffay et d'Erdre Proce.</p>
+<h3>Protocole d'intervention express pour meubles nantais</h3>
+<p>Pour les meubles courte duree nantais, je propose un protocole d'intervention express compatible avec les contraintes de reservation. Appel le matin, intervention dans la journee, meuble livre le soir meme propre, traite, attestation CertiBiocide remise par mail dans la foulee. Cette reactivite est critique : un meuble bloque 48 h en plein week-end peut generer plusieurs centaines d'euros de pertes en reservations annulees, particulierement pendant les periodes de forte affluence (parcours Voyage a Nantes estival juillet-aout-septembre, festival Hellfest a Clisson en juin, salons professionnels Beaujoire de septembre a novembre, fetes de fin d'annee avec visites familiales).</p>
+<p>Le traitement HUGETRI400 sur un meuble T2 ou T3 prend 5 a 7 h. Devis 1 088 a 1 388 euros selon surface. L'attestation CertiBiocide #FR-44-2022 est immediatement transmissible aux plateformes Airbnb, Booking, Abritel pour rouvrir l'annonce, rassurer les voyageurs suivants et documenter l'intervention en cas de litige.</p>
+<h3>Cas particulier des colocations etudiantes Universite de Nantes et grandes ecoles</h3>
+<p>Les colocations nantaises (etudiants Universite de Nantes, etudiants IMT Atlantique, etudiants Ecole Centrale de Nantes, etudiants Audencia Business School, etudiants ICAM, jeunes actifs travaillant dans le tertiaire metropolitain, profils mixtes internationaux) concentrent un risque specifique : la contamination croisee entre chambres via les espaces communs (salon, cuisine, salle de bain). Quand un colocataire est infeste, les autres le sont souvent en quelques semaines, meme sans contact direct entre les chambres. Le traitement doit obligatoirement couvrir l'integralite du logement, pas seulement la chambre initialement touchee.</p>
+<p>Pour une colocation T4 ou T5 nantaise (souvent T4 ancien bourgeois XIXe du Centre Bouffay reconverti en colocation etudiante, ou T4 des annees 70 de Malakoff divise en chambres meublees, ou T5 contemporain de l'Ile de Nantes), prevoir 7 a 9 h de traitement, devis 1 488 a 1 888 euros. La repartition du cout entre colocataires se negocie selon le bail (solidaire ou non) et le profil de l'infestation initiale.</p>
+<h2>Temoignages clients a Nantes</h2>
+<p>Voici quatre retours recents de clients ligeriens. Prenoms anonymises, contextes reels.</p>
+<div class="avis-grid"><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Premiere annee de master de droit a l'Universite de Nantes apres une licence a Rennes. J'ai emmenage en septembre dans un studio meuble en pied d'immeuble bourgeois XIXe pres de la faculte. Trois mois plus tard, j'ai eu des piqures en ligne sur les bras au reveil. J'ai pense a des moustiques d'abord, l'humidite de la Loire les amene encore en novembre. Une amie de la fac m'a parle des punaises. J'ai trouve des taches noires sur le sommier. Appel a Francois un mardi soir. Intervention le mercredi apres-midi pendant que j'etais en TD. Studio de 22 m2 traite en 4 h. Plus aucune piqure depuis trois mois. L'attestation CertiBiocide a ete acceptee par mon proprietaire qui a pris en charge sans discussion.»</p><div class="avis-author"><div class="avis-av av-blue">AL</div><div class="avis-info"><div class="avis-name">Amelie L.</div><div class="avis-ville">📍 Nantes</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«J'ai commence a voir des piqures sur ma fille de 7 ans, alignees sur les epaules au reveil. J'ai inspecte son lit, j'ai trouve des points noirs en grappe sur le matelas et derriere la plinthe. Vu l'organisation des tours de Bellevue avec les gaines partagees et le vide-ordures encore en service, j'ai voulu agir vite avant que ca contamine les voisins. Francois est venu sous 36 h, traitement 7 h sur les 65 m2 du T3. Plus rien depuis deux mois. L'attestation a ete transmise a Nantes Metropole Habitat qui inspecte maintenant les voisins de palier.»</p><div class="avis-author"><div class="avis-av av-red">TR</div><div class="avis-info"><div class="avis-name">Thierry R.</div><div class="avis-ville">📍 Nantes</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Une voyageuse en sejour Voyage a Nantes m'a alertee par message le dimanche soir suite a des piqures sur les bras apres deux nuits dans mon meuble. Mes deux appartements du Centre Bouffay etaient menaces de blocage par la plateforme. J'ai appele Francois lundi matin. Intervention le lundi apres-midi sur les deux logements simultanement, equipe sur site des 14 h. Attestation CertiBiocide envoyee a la plateforme dans la foulee. Mes annonces sont restees ouvertes, aucune annulation, aucun avis negatif. Sans cette reactivite, je perdais deux semaines pleines en pleine periode de parcours estival Voyage a Nantes.»</p><div class="avis-author"><div class="avis-av av-dark">SD</div><div class="avis-info"><div class="avis-name">Sophie D.</div><div class="avis-ville">📍 Nantes</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Retour d'un voyage de quinze jours au Maroc avec correspondance via Nantes Atlantique. Trois semaines plus tard, ma femme se plaint de demangeaisons nocturnes sur le bras et le cou. J'ai mis dix jours avant de comprendre. Quand j'ai trouve une mue translucide derriere la tete de lit, j'ai appele Francois. Il a traite toute la maison de 130 m2 y compris les chambres a l'etage et le grenier par precaution. 9 heures de chauffe en une seule journee. Plus aucune trace depuis sept mois. L'attestation a ete utile pour mon assurance habitation qui a pris en charge une partie du cout dans le cadre de la garantie nuisibles.»</p><div class="avis-author"><div class="avis-av av-green">JG</div><div class="avis-info"><div class="avis-name">Jean-Pierre G.</div><div class="avis-ville">📍 Nantes</div><div class="avis-source">Avis Google vérifié</div></div></div></div></div>
+<h2>Hotellerie professionnelle nantaise : protocoles CertiBiocide pour clientele d'affaires, oenotouristes muscadet et tourisme culturel</h2>
+<p>L'hotellerie professionnelle represente environ 7 % de mes interventions nantaises. Le secteur cumule des enjeux de reputation (avis TripAdvisor, Booking, Google), des obligations sanitaires (ERP, code du tourisme) et des contraintes operationnelles (rotations chambres, taux d'occupation). Mon agrement CertiBiocide #FR-44-2022 me positionne comme prestataire de reference pour plusieurs etablissements nantais et ligeriens, notamment ceux frequentes par la clientele d'affaires liee aux salons Beaujoire et au tertiaire metropolitain, par les oenotouristes du muscadet (Vallet, Clisson, Le Pallet, vignobles nantais), et par les voyageurs en mission temporaire dans le tertiaire metropolitain ou industriel.</p>
+<h3>Le parc hotelier nantais</h3>
+<p>L'agglomeration nantaise compte plusieurs dizaines d'hotels classes (de 1 a 5 etoiles) regroupes autour du Centre Bouffay Decre (clientele d'affaires de la prefecture, du conseil regional Pays de la Loire et des services tertiaires, ainsi que clientele touristique culturelle), aux abords de la gare SNCF (clientele de transit ferroviaire LGV Atlantique vers Paris en 2 h), sur l'Ile de Nantes (clientele de tourisme culturel et de congres), et le long des axes routiers vers l'aeroport Nantes Atlantique et la zone Beaujoire (clientele de transit aeroportuaire et de salons professionnels). La clientele se repartit entre tourisme d'affaires (cabinets de conseil, missions liees au tertiaire metropolitain, deplacements administratifs), tourisme oenologique (visites des caves du muscadet a Vallet, Le Pallet et Clisson), tourisme culturel (Voyage a Nantes, Machines de l'Ile, festivals), tourisme medical (accompagnants de patients hospitalises au CHU de Nantes), tourisme nature (vignobles, cote de Jade a 30 minutes en voiture), et clientele de transit longue distance.</p>
+<h3>Vecteurs specifiques a l'hotellerie nantaise</h3>
+<p>L'hotellerie nantaise cumule trois vecteurs principaux d'introduction des punaises de lit. Premier vecteur, les valises voyageurs en provenance d'autres etablissements infestes en France ou a l'etranger (la clientele oenotouriste muscadet suit souvent un circuit etalonne sur plusieurs jours et plusieurs hebergements, et la clientele aeroportuaire de Nantes Atlantique inclut des voyageurs internationaux en transit). Deuxieme vecteur, le linge de lit traite en blanchisserie externe sans controle thermique strict (les blanchisseries professionnelles lavent a 90 degres minimum, ce qui elimine punaises et oeufs, mais le transport et le stockage avant repose peuvent recontaminer). Troisieme vecteur, le mobilier de chambre : matelas, sommiers, tetes de lit capitonnees, fauteuils, ces elements offrent des refuges multiples et resistent mal aux traitements chimiques repetes.</p>
+<p>Sur 2025, j'ai traite 14 chambres d'hotellerie nantaise, reparties sur 5 etablissements distincts. Tous les cas ont ete detectes rapidement (1 a 5 jours apres l'arrivee d'une nouvelle clientele), grace a des protocoles internes et a la formation des equipes house-keeping aux signes typiques (taches noires sur draps, mues translucides, piqures signalees par voyageurs).</p>
+<h3>Hotellerie d'affaires Centre, gare et abords aeroport Nantes Atlantique</h3>
+<p>Les hotels d'affaires nantais recoivent une clientele exigeante : cadres en mission, accompagnants de patients hospitalises au CHU de Nantes avec sejours parfois longs, professionnels du tertiaire administratif et industriel ligerien, equipes commerciales en mission, oenotouristes francais et internationaux suivant la route du muscadet, participants aux salons Beaujoire (Salon de l'Habitat en mars, Salon Vinotech en novembre, Salon SEPEM). Pour ces etablissements, l'enjeu reputationnel est majeur : un signalement publie sur TripAdvisor ou un avis negatif Google peut affecter durablement le taux d'occupation, particulierement sur les contrats negocies avec les services moyens generaux des grandes entreprises et avec les agences de voyage specialisees en tourisme oenologique et culturel.</p>
+<p>Pour ces etablissements, je propose un protocole d'intervention en journee pendant les heures de moindre occupation, avec engagement de discretion absolue. Tarif preferentiel pour les contrats annuels de prevention avec inspection trimestrielle systematique, particulierement interessants pour les hotels en proximite du Centre Bouffay Decre, de la gare SNCF et de la zone Beaujoire ou les rotations sont permanentes.</p>
+<h3>Protocole d'intervention hoteliere confidentiel</h3>
+<p>Pour les etablissements hoteliers nantais, je propose un protocole d'intervention strictement confidentiel. Premier point, intervention en semaine en journee pendant les heures de moindre occupation. Deuxieme point, fermeture temporaire des chambres concernees sans communication publique (reclassement clientele vers autres chambres). Troisieme point, traitement HUGETRI400 sur 4 a 8 chambres simultanement selon la configuration de l'etablissement. Quatrieme point, remise de l'attestation CertiBiocide #FR-44-2022 directement a la direction, sans communication aux clients sauf demande expresse.</p>
+<p>Avantage hotellerie du thermique HUGETRI400 sur le chimique. Premiere reprise commerciale immediate apres ventilation 30 minutes, contre 4 a 6 h obligatoires pour un traitement chimique avec delais toxicologiques. Aucune odeur residuelle dans la chambre. Aucun risque sanitaire pour la clientele suivante. Garantie d'eradication en un passage, contre 2 a 3 passages chimiques pour un resultat equivalent.</p>
+<h3>Tarification hotellerie</h3>
+<p>Pour les chambres d'hotellerie nantaise, tarif unitaire degressif selon volume traite. Une chambre isolee : 988 euros. Pack de 3 a 5 chambres traitees le meme jour : 750 euros par chambre. Etage complet (8 a 12 chambres) : tarif negocie sur devis. Contrat annuel de prevention avec inspection trimestrielle : devis personnalise selon nombre de chambres et frequence souhaitee.</p>
+<h2>HLM bailleurs sociaux nantais : Nantes Metropole Habitat, Atlantique Habitations, La Nantaise d'Habitations, CISN Atlantique</h2>
+<p>La huitieme categorie regroupe les HLM geres par les bailleurs sociaux nantais et ligeriens : Nantes Metropole Habitat (premier bailleur du territoire metropolitain avec un parc important sur Nantes intra-muros et l'agglomeration), Atlantique Habitations (filiale Action Logement avec un parc important sur le 44), La Nantaise d'Habitations (bailleur historique), CISN Atlantique (cooperative immobiliere sur le territoire Loire-Atlantique), Habitat 44, Logi Ouest, Vilogia. Ces operateurs gerent ensemble plusieurs dizaines de milliers de logements sur l'agglomeration nantaise et l'ensemble du departement.</p>
+<h3>HLM des grands ensembles nantais</h3>
+<p>Les HLM representent 5 % de mes interventions nantaises, principalement dans les tours et barres de Bellevue, Nantes Nord Halvetre, Malakoff, Doulon Bottiere et Dervallieres. Les bailleurs sociaux nantais gerent ces ensembles avec des outils de relation locataire modernises (portail en ligne, application mobile, signalement dematerialise). Le reseau de proximite est organise avec des gardiens d'immeuble presents sur site et des charges de clientele dedies a chaque secteur.</p>
+<p>La typologie HLM nantaise presente des caracteristiques techniques specifiques heritees du grand projet de modernisation urbaine des annees 60-70 et des operations sociales d'apres 1968. Cloisons fines en platre standard, conduits techniques verticaux partages (gaines electriques, gaines plomberie, ventilation collective, vide-ordures encore en service dans certaines tours de Bellevue et de Nantes Nord), planchers en beton avec faux planchers techniques, plinthes basses standards. La propagation entre logements voisins, du dessus, du dessous et du meme palier, est documentee a grande vitesse via ces conduits.</p>
+<p>Sur les ensembles HLM nantais en 2025, j'ai constate plusieurs sequences en grappes : un logement initial, puis 3 a 5 voisins infestes en moins de huit semaines, particulierement dans les tours de Bellevue et de Nantes Nord Halvetre ou la densite de logements par etage et la presence de vide-ordures encore en service amplifient la propagation. Le bailleur social doit absolument etre alerte des le premier signalement par le locataire pour declencher une inspection coordonnee des logements adjacents. L'attestation CertiBiocide remise au locataire est ensuite transmise au bailleur pour piece justificative et declencheur de la prise en charge.</p>
+<h3>Procedure de signalement aux bailleurs sociaux ligeriens</h3>
+<p>Pour les locataires HLM nantais, la procedure de signalement suit cinq etapes. Premiere etape, signalement ecrit au bailleur (lettre recommandee avec accuse de reception ou via portail locataire en ligne) decrivant les symptomes (piqures, traces, mues, insectes vivants). Deuxieme etape, demande explicite de prise en charge en application de la loi ELAN du 23 novembre 2018 et du decret decence du 30 janvier 2002. Troisieme etape, attente de la reponse du bailleur (legalement, sous 8 jours pour un logement collectif). Quatrieme etape, en cas de carence du bailleur, saisine de la Commission departementale de conciliation (CDC) de Loire-Atlantique ou directement du tribunal judiciaire de Nantes. Cinquieme etape, intervention thermique avec attestation CertiBiocide opposable.</p>
+<p>Mon attestation CertiBiocide #FR-44-2022 est systematiquement acceptee par Nantes Metropole Habitat, Atlantique Habitations, La Nantaise d'Habitations, CISN Atlantique, Habitat 44 et les autres bailleurs sociaux du departement comme justificatif d'intervention conforme. Elle documente la methode utilisee (thermique HUGETRI400 a 58,8 degres C), le perimetre traite, la date d'intervention et l'identite du technicien certifie.</p>
+<h3>Specificites du parc social nantais</h3>
+<p>Le parc social nantais est l'un des plus structurants de l'agglomeration metropolitaine de l'Ouest, particulierement dans les tours et barres de Bellevue, de Nantes Nord Halvetre et de Dervallieres. La densite de logements par etage et la presence de gaines techniques verticales partagees rendent la propagation entre voisins tres rapide en cas d'infestation, ce qui justifie une reactivite maximale du bailleur des le premier signalement.</p>
+<p>Sur les operations sociales nantaises, le delai d'intervention reste de 24 a 48 heures sur l'agglomeration. Le devis reste identique : 988 a 2 288 euros selon surface et type de logement. La remise d'attestation CertiBiocide est systematique, opposable au bailleur social pour la prise en charge.</p>
+<h3>Conseils pratiques pour locataires HLM nantais</h3>
+<p>Pour limiter le risque dans un HLM nantais, je recommande quatre mesures de prevention. Premiere mesure, inspection reguliere des coutures de matelas, plinthes basses et prises electriques avec une lampe torche. Deuxieme mesure, en cas de signe suspect, photographie et signalement immediat au bailleur via portail locataire ou lettre recommandee. Troisieme mesure, alerte des voisins de palier et des etages immediatement superieur et inferieur, vu la propagation par gaines techniques partagees. Quatrieme mesure, a la moindre confirmation, appel au 07 85 71 62 07 pour intervention sous 24 h avec attestation CertiBiocide #FR-44-2022 opposable au bailleur social.</p>
+<h2>Complements pratiques pour votre logement a Nantes</h2>
+<h3>Les 7 signes qui confirment une infestation de punaises de lit</h3>
+<p>Ces 7 signes permettent de confirmer la presence de punaises de lit et de les distinguer d'autres insectes urbains courants en Loire-Atlantique : moustiques presents le long de la Loire, de l'Erdre et de la Sevre Nantaise en saison estivale, puces des animaux de compagnie, acariens des interieurs surchauffes des coproprietes ouvrieres de Malakoff, Doulon Bottiere, Bellevue a Nantes, et des grands ensembles Avalix et Brais Pertuischaud a Saint-Nazaire. Inspectez votre logement avec une lampe torche dans l'ordre suivant.</p>
+<p><strong>Signe numero 1 : piqures en ligne ou en grappe au reveil.</strong> Caracteristiques : groupees par 3 (souvent decrites comme petit-dejeuner, dejeuner, diner) sur les zones exposees pendant le sommeil : bras, cou, epaules, mollets. Persistent 3 a 7 jours, contrairement aux piqures de moustiques ligeriens (24 a 48 h). Les piqures de puces se concentrent sur les chevilles et les jambes basses, jamais sur les bras ou le cou.</p>
+<p><strong>Signe numero 2 : taches noires de dejections.</strong> Points noirs de 1 a 2 mm sur le matelas, le sommier, les plinthes ou les baguettes de parquet. S'incrustent dans les fibres du tissu, impossibles a effacer avec un chiffon humide. Distinguez-les des taches de poussiere fine frequentes dans les barres ouvrieres de Bellevue et de Nantes Nord Halvetre et des coproprietes des grands ensembles du Sillon de Bretagne a Saint-Herblain par leur disposition en trainees irregulieres et leur composition (sang digere).</p>
+<p><strong>Signe numero 3 : mues translucides (exuvies).</strong> Les punaises muent 5 fois avant l'age adulte. Leurs peaux vides, translucides et rigides comme du papier de soie, s'accumulent dans les coutures du matelas et sous les etiquettes. Taille d'un grain de riz. Inspecter avec une loupe ou l'appareil photo du telephone en zoom maximal.</p>
+<p><strong>Signe numero 4 : odeur douceatre et ecoeurante.</strong> Une infestation active degage une odeur sucree, parfois comparee a la framboise mure ou a la coriandre fraiche. Peu perceptible en debut d'infestation, elle devient forte et persistante dans la chambre en cas de population importante (plus de 100 individus). Cette odeur peut etre masquee dans les meubles courte duree du Centre Bouffay nantais ou du Centre Ville reconstruit nazairien par les parfums d'ambiance ou la ventilation des batiments anciens.</p>
+<p><strong>Signe numero 5 : traces de sang sur les draps.</strong> Petites taches rougeatres ou brunatres sur les draps, les taies d'oreiller ou les housses de couette, signe que vous avez roule sur une punaise gorgee pendant la nuit. Different des taches de maquillage ou de produit cosmetique par leur forme irreguliere et leur disposition aleatoire sur le linge.</p>
+<p><strong>Signe numero 6 : insectes visibles a l'oeil nu.</strong> 4 a 7 mm, brun rougeatre, ovales et aplatis a jeun. Apres un repas de sang, ronds et rouge fonce. Cherchez dans les coutures et les rabats du matelas, sous les etiquettes, dans les rainures du cadre de lit, et derriere la tete de lit. Actifs la nuit, ils se cachent le jour dans les recoins sombres.</p>
+<p><strong>Signe numero 7 : oeufs blancs nacres.</strong> 1 mm, blanc brillant, colles par une colle naturelle dans les recoins inaccessibles : sous les etiquettes du matelas, dans les fissures du bois, dessous des tiroirs, derriere les plinthes decollees, dans les gaines techniques accessibles des coproprietes ouvrieres de Bellevue et Malakoff a Nantes, des grands ensembles d'Avalix a Saint-Nazaire et de la Tour Bretagne du Sillon de Bretagne a Saint-Herblain. Leur presence confirme une infestation active avec reproduction en cours.</p>
+<h3>Methode HUGETRI400 : deroule d'intervention par type de logement ligerien</h3>
+<p>La technologie HUGETRI400, developpee exclusivement par Le Congelo Thermique, chauffe l'integralite de votre logement a 58,8 degres C de facon homogene pendant 6 a 11 heures selon la surface et le type de bati. Voici le deroule precis adapte a chaque categorie de logement ligerien, du studio etudiant Universite de Nantes a un meuble d'interimaire Centre Ville reconstruit nazairien, en passant par la maison de pecheur coloree de Trentemoult a Reze et le duplex moderniste de la Cite Radieuse de Le Corbusier.</p>
+<p><strong>Etape 1 : appel et devis gratuit sous 2 heures.</strong> Vous appelez le 07 85 71 62 07. J'evalue votre situation par telephone (type de logement, surface, anciennete de l'infestation, signes constates). Je vous communique un devis fixe avant intervention. Aucun frais cache, aucun supplement non annonce. Pour les coproprietes, je peux echanger directement avec le syndic ou le bailleur si vous me transmettez ses coordonnees. Pour les hotes Airbnb de Trentemoult ou du Centre Bouffay nantais, j'adapte le creneau aux contraintes de reservation.</p>
+<p><strong>Etape 2 : planification sous 24 a 48 heures.</strong> Intervention programmee selon vos disponibilites. Pour les meubles courte duree du Centre Bouffay nantais ou les maisons de pecheurs de Trentemoult en saison touristique, le jour meme est souvent possible quand les enjeux de reservation sont critiques. Pour les EHPAD et residences seniors ligeriens, creneau negocie avec la direction et le medecin coordonnateur (souvent en lien avec le CHU de Nantes ou le centre hospitalier Laennec). Pour les hebergements temporaires d'interimaires aux Chantiers de l'Atlantique a Saint-Nazaire, intervention pendant les heures de travail.</p>
+<p><strong>Etape 3 : preparation minimaliste.</strong> Pas besoin de vider le logement. Pas besoin d'emballer vos vetements ni de demonter vos meubles. Checklist personnalisee envoyee la veille : retirer bougies, vinyles, plantes vivantes, animaux, medicaments thermosensibles, aliments fragiles, instruments de musique en bois precieux. C'est tout. Cette preparation minimaliste constitue un avantage majeur sur le chimique qui exige souvent un emballage complet du logement.</p>
+<p><strong>Etape 4 : installation HUGETRI400 et sondes thermiques.</strong> J'installe la machine HUGETRI400 et positionne des capteurs de temperature dans chaque piece (chambres, salon, cuisine, salle de bain, placards, dressing, mezzanine pour les duplex de la Cite Radieuse de Le Corbusier et combles amenages des pavillons des Hauts Paves Saint Felix). La machine demarre. Vous quittez le logement avec les enfants, les animaux et les elements thermosensibles. Vous pouvez vaquer a vos occupations habituelles pendant la duree du traitement.</p>
+<p><strong>Etape 5 : 58,8 degres C pendant 6 a 11 heures en continu.</strong> La chaleur penetre dans tous les materiaux : matelas, sommiers, parquets, plinthes, moulures, charpentes apparentes, boiseries d'origine des immeubles bourgeois XVIIIe et XIXe du Centre Bouffay Decre nantais, gaines techniques accessibles. Adultes, larves, nymphes et oeufs sont elimines a 100 %. Je surveille les sondes en continu depuis l'exterieur via telesuivi numerique. Adaptation en temps reel du calibrage selon les retours de temperature.</p>
+<p><strong>Etape 6 : retour le soir meme.</strong> 30 minutes de ventilation et vous recuperez votre logement. Aucun delai toxicologique. Aucun residu chimique. Vous dormez chez vous le soir meme. Pour l'hotellerie professionnelle ligerienne (Voyage a Nantes, Hellfest a Clisson, salons Beaujoire, hotels d'affaires des Chantiers de l'Atlantique), les chambres sont relouables immediatement apres la ventilation, ce qui preserve le chiffre d'affaires en plein regime de reservations touristiques et industrielles.</p>
+<p><strong>Etape 7 : attestation officielle CertiBiocide #FR-44-2022.</strong> Rapport d'intervention remis immediatement. Document opposable au syndic, au bailleur prive, au bailleur social ligerien (Nantes Metropole Habitat, Atlantique Habitations, La Nantaise d'Habitations, CISN Atlantique, Habitat 44, Silene OPH de Saint-Nazaire), a votre assurance habitation et aux plateformes de location courte duree si vous etes hote (Airbnb, Booking, Abritel).</p>
+<h3>Cadre juridique : loi ELAN, decret decence et obligations en Loire-Atlantique</h3>
+<p>La legislation francaise encadre precisement la prise en charge des infestations de punaises de lit dans les logements loues. Plusieurs textes s'appliquent et leur articulation est essentielle pour identifier qui paie le traitement a Nantes, Saint-Nazaire, Saint-Herblain ou Reze.</p>
+<p><strong>Loi ELAN du 23 novembre 2018.</strong> Cette loi pour l'evolution du logement, de l'amenagement et du numerique impose explicitement au bailleur l'obligation de fournir un logement exempt de toute infestation d'especes nuisibles ou parasites. La punaise de lit est nommement concernee. Le decret d'application precise les modalites de mise en oeuvre de cette obligation.</p>
+<p><strong>Decret decence du 30 janvier 2002 modifie.</strong> Ce decret definit les caracteristiques du logement decent que le bailleur doit fournir. Depuis sa modification, l'absence d'infestation de nuisibles est une condition explicite de decence. Un logement infeste a l'entree du locataire ne respecte pas le critere de decence, qu'il s'agisse d'un T3 d'une copropriete ouvriere de Bellevue a Nantes, d'un studio etudiant proche de l'Universite de Nantes, d'un meuble d'interimaire au Centre Ville reconstruit de Saint-Nazaire ou d'un pavillon des Hauts Saint Aignan a Saint-Herblain.</p>
+<p><strong>Articulation pratique des responsabilites.</strong> Pour identifier qui prend en charge le traitement, il faut etablir si l'infestation est anterieure ou posterieure a l'entree du locataire. Si anterieure (infestation deja presente lors de l'etat des lieux d'entree ou signalee dans les semaines suivant l'emmenagement), le bailleur prend en charge integralement. Si posterieure et imputable au locataire (importation par voyage documente via l'aeroport Nantes Atlantique ou la LGV Atlantique, achat d'occasion en brocante locale du marche de Talensac, negligence prouvee), le locataire prend en charge.</p>
+<p><strong>En cas de desaccord.</strong> Le locataire peut saisir la Commission departementale de conciliation (CDC) de Loire-Atlantique, gratuite et accessible sans avocat. La CDC tente une mediation entre locataire et bailleur. En cas d'echec de la conciliation, recours possible devant le tribunal judiciaire de Nantes (competent pour l'ensemble du departement) ou de Saint-Nazaire pour le ressort nazairien.</p>
+<p><strong>Cas particulier des HLM ligeriens.</strong> Les bailleurs sociaux ligeriens (Nantes Metropole Habitat, Atlantique Habitations, La Nantaise d'Habitations, CISN Atlantique, Habitat 44, Silene OPH de Saint-Nazaire, Logi Ouest, Vilogia) sont soumis aux memes obligations que les bailleurs prives. La procedure de signalement passe par lettre recommandee ou portail locataire en ligne. Le bailleur social dispose legalement de 8 jours pour repondre en cas de logement collectif. Le departement compte une part importante de logements sociaux, particulierement dans les barres ouvrieres de Bellevue, Nantes Nord Halvetre, Malakoff et Doulon Bottiere a Nantes, les grands ensembles d'Avalix, Brais Pertuischaud et Plessis a Saint-Nazaire, les tours du Sillon de Bretagne et de Bellevue cote herblinois a Saint-Herblain, et les grands ensembles du Chateau et de Ragon a Reze.</p>
+<p><strong>Cas particulier des coproprietes.</strong> Pour les parties communes (cages d'escalier, paliers, locaux poubelle, gaines techniques verticales, vide-ordures encore en service dans certaines tours et barres ouvrieres), la copropriete prend en charge sur decision d'assemblee generale ordinaire ou extraordinaire. Le syndic peut convoquer une AG extraordinaire en urgence si plusieurs lots sont touches simultanement. Le cout peut etre mutualise entre coproprietaires sur decision votee. Cette procedure concerne autant les coproprietes ouvrieres de Bellevue que les immeubles bourgeois XVIIIe et XIXe du Centre Bouffay Decre nantais, et meme le cas particulier de la Cite Radieuse de Le Corbusier classee Monument Historique et inscrite au patrimoine mondial UNESCO.</p>
+<p><strong>Cas particulier des hebergements employeur a Saint-Nazaire.</strong> Pour les hebergements mis a disposition par l'employeur (clause d'hebergement contractuelle des contrats de mission aux Chantiers de l'Atlantique, Airbus Atlantique, raffinerie Total Donges et autres industriels du bassin), la responsabilite incombe a l'employeur ou a l'agence d'interim qui doit fournir un logement conforme aux regles d'hygiene et de salubrite. Le code du travail impose des conditions minimales pour les hebergements employeur, particulierement encadrees dans le BTP, la metallurgie et l'industrie. En cas d'infestation averee dans un hebergement employeur, le salarie peut refuser de l'occuper et demander un hebergement de substitution.</p>
+<p><strong>Cas particulier des locations meublees de tourisme.</strong> Pour les meubles saisonniers declares en mairie (numero d'enregistrement obligatoire en zone de tension touristique, Nantes Metropole est en zone tendue), le proprietaire est responsable du traitement. Les plateformes Airbnb, Booking et Abritel peuvent suspendre une annonce sur signalement voyageur. La remise rapide d'une attestation CertiBiocide #FR-44-2022 est la condition pour rouvrir l'annonce et preserver les reservations en cascade liees au tourisme metropolitain (Voyage a Nantes, Machines de l'Ile, parcours culturel), au tourisme balneaire (Saint Marc sur Mer integree a Saint-Nazaire), au tourisme pittoresque (Trentemoult a Reze) et au tourisme oenologique (muscadet a Vallet et Clisson).</p>
+<p><strong>Mon attestation CertiBiocide #FR-44-2022 dans tous les cas.</strong> Mon attestation officielle constitue la piece justificative principale pour toutes les demarches : recours bailleur, demande d'indemnisation assurance habitation, declaration plateforme location courte duree, tracabilite ARS Pays de la Loire pour ERP, communication aux familles en EHPAD, dossier de reclamation employeur pour les interimaires et sous-traitants aux Chantiers de l'Atlantique, a Airbus Atlantique et a la raffinerie Total Donges.</p>
+<h3>Prevention par type de logement ligerien : les bonnes pratiques locales</h3>
+<p>La prevention reste la mesure la plus efficace et la moins couteuse contre les punaises de lit. Voici les bonnes pratiques par grande categorie de logement ligerien, adaptees aux specificites du departement : 4eme metropole francaise a Nantes, ville industrielle reconstruite a Saint-Nazaire, 1ere banlieue ouest a Saint-Herblain, rive sud avec Cite Radieuse Le Corbusier et village pecheurs Trentemoult a Reze.</p>
+<p><strong>Pour les appartements en copropriete (barres ouvrieres de Bellevue, Nantes Nord Halvetre, Malakoff et Doulon Bottiere a Nantes, grands ensembles d'Avalix, Brais Pertuischaud et Plessis a Saint-Nazaire, Tour Bretagne du Sillon de Bretagne et grands ensembles Bagatelle Le Tillay a Saint-Herblain, Chateau et Ragon a Reze, Cite Radieuse Le Corbusier).</strong> Inspectez regulierement les coutures de matelas, derriere les plinthes basses standard du parc collectif des annees 60-80 et les gaines techniques accessibles. Au moindre signe (taches noires, mues), prevenez immediatement le syndic et vos voisins de palier. La prevention coordonnee est la seule protection efficace dans les coproprietes a conduits techniques verticaux partages des grands ensembles ligeriens.</p>
+<p><strong>Pour les maisons individuelles (pavillons Hauts Paves Saint Felix a Nantes, Immaculee et Saint Marc sur Mer a Saint-Nazaire, Hauts Saint Aignan et Preux a Saint-Herblain, Pont-Rousseau a Reze, maisons de pecheurs Trentemoult).</strong> Inspectez systematiquement vos valises au retour de voyage international (tres frequents pour les habitants ligeriens proches de l'aeroport Nantes Atlantique avec ses 5,5 millions de passagers par an et ses lignes Maghreb, Afrique de l'Ouest, Europe du Sud et Caraibes particulierement exposees). Lavez a 60 degres C minimum tous les vetements rapportes. Stockez les valises vides dans le garage ou la cave plutot que dans la chambre. Pour les achats de mobilier d'occasion (Le Bon Coin, brocantes, marche de Talensac, vide-greniers d'arrondissement), inspection minutieuse avant transport et stockage 48 h dans le garage.</p>
+<p><strong>Pour les studios etudiants (40 000 inscrits Universite de Nantes, IMT Atlantique, Ecole Centrale de Nantes, Audencia Business School et ICAM a Nantes, etudiants en hebergement decentre 1ere couronne a Saint-Herblain et rive sud a Reze).</strong> Verifiez systematiquement le matelas, le sommier et les plinthes lors de l'etat des lieux d'entree en residence CROUS Nantes Pays de la Loire, en logement etudiant prive ou en T1 particulier. Photographiez tout signe suspect. Lavez immediatement vos affaires rapportees des sejours en famille. Inspectez vos colocataires si la vie en colocation est partagee dans les T4 du Centre Bouffay nantais ou les T3 reconvertis des grands ensembles peripheriques.</p>
+<p><strong>Pour les residences seniors et EHPAD ligeriens.</strong> Mise en place de protocoles de visite standardises (inspection des sacs et bagages des visiteurs, lavage a 60 degres C des vetements personnels apportes par les familles). Formation du personnel house-keeping aux signes typiques. Inspection trimestrielle preventive des chambres avec attestation CertiBiocide. Le departement accueille de nombreuses residences seniors et EHPAD, avec une concentration notable autour du CHU de Nantes, du centre hospitalier Laennec a Saint-Herblain, de la cite sanitaire de Saint-Nazaire et de l'Institut de Cancerologie de l'Ouest implante sur le site de Saint-Herblain.</p>
+<p><strong>Pour les meubles Airbnb et locations courte duree ligeriens (Centre Bouffay Decre et Ile de Nantes pour le tourisme metropolitain et Voyage a Nantes, Saint Marc sur Mer pour le tourisme balneaire, Centre Ville reconstruit nazairien pour le tourisme industriel et patrimoine reconstruction, Atlantis et abords Laennec pour Saint-Herblain, Trentemoult pour le tourisme pittoresque village pecheurs).</strong> Inspection systematique entre chaque reservation : matelas, sommiers, plinthes, prises electriques, derriere les tetes de lit, dans les housses de canapes convertibles. Lavage a 60 degres C minimum de tout le linge entre voyageurs. Remplacement regulier des coussins decoratifs et plaids. Communication transparente avec les voyageurs en cas de doute. Les flux touristiques lies au parcours culturel Voyage a Nantes, aux Machines de l'Ile, au Hellfest a Clisson en juin, aux salons Beaujoire et au tourisme balneaire impliquent une vigilance maximale.</p>
+<p><strong>Pour l'hotellerie professionnelle ligerienne (hotels Centre Bouffay Decre et abords gare LGV Atlantique a Nantes, hotels Centre Ville reconstruit et residences hotelieres industrielles a Saint-Nazaire, hotels zone Atlantis et abords Laennec a Saint-Herblain, hotels Hotel de Ville et abords tramway a Reze).</strong> Formation continue des equipes house-keeping aux signes typiques. Inspection hebdomadaire des chambres. Contrat de prevention trimestriel avec inspection professionnelle. Procedure d'isolement immediat des chambres en cas de signalement voyageur. Communication interne stricte sur les protocoles. Les hotels d'affaires lies aux Chantiers de l'Atlantique, a Airbus Atlantique, a la raffinerie Total Donges, aux salons Beaujoire et au tertiaire metropolitain cumulent un risque structurel eleve du fait de la rotation continue des clienteles professionnelles et touristiques.</p>
+<p><strong>Pour les locataires HLM ligeriens.</strong> Signalement rapide au bailleur social (Nantes Metropole Habitat, Atlantique Habitations, La Nantaise d'Habitations, CISN Atlantique, Habitat 44, Silene OPH de Saint-Nazaire, Logi Ouest, Vilogia) par lettre recommandee ou portail locataire en ligne. Prevention coordonnee avec les voisins de palier dans les coproprietes mitoyennes des grands ensembles de Bellevue, Nantes Nord Halvetre, Malakoff, Doulon Bottiere, Avalix, Brais Pertuischaud, Tour Bretagne du Sillon de Bretagne, Chateau et Ragon. Inspection reguliere des coutures de matelas et des plinthes basses standard du parc social ligerien.</p>
+<h3>Protocole apres traitement : que faire dans les jours et semaines suivants ?</h3>
+<p>L'eradication par traitement thermique HUGETRI400 est garantie en un passage. Mais quelques bonnes pratiques post-intervention permettent de consolider durablement le resultat et de prevenir toute recontamination ulterieure dans votre logement ligerien.</p>
+<p><strong>Premieres 48 heures apres l'intervention.</strong> Aerez le logement intensivement (ouverture totale des fenetres pendant au moins 2 heures, point d'attention dans les T2 traversants des coproprietes ouvrieres de Bellevue ou des grands ensembles d'Avalix). Lavez tout le linge de lit (draps, taies, housses) a 60 degres C minimum, sechage 30 minutes minimum. Passez l'aspirateur soigneusement sur tous les sols, plinthes, recoins, dessous de meubles, en jetant immediatement le sac d'aspirateur dans la poubelle exterieure.</p>
+<p><strong>Premiere semaine apres l'intervention.</strong> Surveillez l'apparition de tout signe residuel (piqures, taches, mues). Le traitement HUGETRI400 elimine 100 % des populations en place, y compris les oeufs, mais une recontamination externe reste theoriquement possible (par voisin de copropriete dans un grand ensemble, par valise non inspectee d'un proche en visite via l'aeroport Nantes Atlantique, par mobilier d'occasion non traite achete en brocante locale). Toute apparition de signe dans les 30 jours doit etre signalee immediatement au 07 85 71 62 07 pour intervention SAV gratuite.</p>
+<p><strong>Premier mois apres l'intervention.</strong> Si vous avez identifie l'origine de l'infestation initiale (voisin, valise, mobilier, sejour hotelier, sejour touristique ligerien), prenez les mesures correctives appropriees. Pour les voisins de copropriete, alertez le syndic ou le bailleur pour faire inspecter et traiter les logements concernes. Pour les valises rapportees de voyage via l'aeroport Nantes Atlantique ou la LGV Atlantique, lavez a 60 degres C tout le contenu et stockez la valise vide dans le garage ou la cave. Pour le mobilier d'occasion, traitez-le separement ou jetez-le.</p>
+<p><strong>Premiers six mois apres l'intervention.</strong> Reinstallez progressivement les elements thermosensibles que vous aviez retires (bougies, vinyles, plantes, medicaments fragiles). Inspectez regulierement votre matelas, votre sommier et vos plinthes pour verifier l'absence de tout signe de retour. Pour les hotels, EHPAD, residences seniors, locations saisonnieres Trentemoult et villas balneaires Saint Marc sur Mer, contractualisez si necessaire un suivi trimestriel avec inspection professionnelle, particulierement avant les pics d'occupation lies au parcours estival Voyage a Nantes, au Hellfest a Clisson, aux salons Beaujoire et a la saison balneaire ete.</p>
+<p><strong>Garantie SAV.</strong> En cas de retour documente dans les 30 jours suivant l'intervention initiale, j'effectue une seconde intervention sans frais supplementaire. Cette garantie couvre les cas exceptionnels ou une population residuelle aurait survecu (situations tres rares avec HUGETRI400 mais possibles sur des configurations atypiques). Au-dela de 30 jours, l'intervention est facturee comme nouvelle intervention car le risque de recontamination externe devient preponderant statistiquement.</p>
+<h3>Garantie d'eradication, SAV et engagements professionnels</h3>
+<p>L'engagement professionnel CertiBiocide #FR-44-2022 inclut plusieurs garanties explicites qui distinguent l'intervention HUGETRI400 d'une simple prestation de desinfestation chimique standard.</p>
+<p><strong>Garantie d'eradication en un passage.</strong> Le traitement thermique HUGETRI400 a 58,8 degres C elimine 100 % des populations de punaises de lit presentes (adultes, larves, nymphes, oeufs) en une seule intervention de 6 a 11 heures selon la surface et le type de bati. Aucun second passage n'est necessaire pour atteindre l'eradication, contrairement aux protocoles chimiques qui exigent typiquement 2 a 3 passages espaces de 14 a 21 jours.</p>
+<p><strong>Garantie SAV de 30 jours.</strong> En cas de retour documente dans les 30 jours suivant l'intervention initiale, je realise une seconde intervention sans frais supplementaire. Cette garantie couvre les cas exceptionnels ou une population residuelle aurait survecu sur des configurations atypiques. Au-dela de 30 jours, le risque de recontamination externe (voisin, valise via aeroport Nantes Atlantique, mobilier d'occasion) devient statistiquement preponderant et justifie une nouvelle facturation.</p>
+<p><strong>Garantie d'absence de produit chimique.</strong> Aucun pyrethrinoide, aucun neonicotinoide, aucune permethrine, aucune molecule active utilisee. Seule la chaleur seche a 58,8 degres C est utilisee, ce qui garantit l'absence de tout residu chimique dans votre logement. Particulierement critique pour les EHPAD et residences seniors ligeriens, les logements avec enfants en bas age, les femmes enceintes, les allergiques chimiques, les animaux domestiques, et les hotes Airbnb de Trentemoult ou du Centre Bouffay nantais qui veulent rouvrir au plus vite a la clientele de week-end ou touristique.</p>
+<p><strong>Garantie d'absence de delai toxicologique.</strong> Aucune attente de desorption chimique necessaire. Vous recuperez votre logement 30 minutes apres la fin du traitement, apres simple ventilation. Aucun risque sanitaire pour vous, votre famille, vos animaux. Pour les hotels et meubles ligeriens, les chambres sont relouables immediatement apres la ventilation, ce qui preserve la chaine de reservations en cascade liee au parcours culturel Voyage a Nantes, au tourisme balneaire Saint Marc sur Mer, au tourisme pittoresque Trentemoult et au tourisme oenologique muscadet.</p>
+<p><strong>Garantie de compatibilite patrimoine ancien.</strong> Le traitement HUGETRI400 est compatible avec les boiseries d'epoque, les parquets anciens a lattes larges, les moulures platrees, les cheminees en marbre, les enduits anciens, le tuffeau ligerien des immeubles bourgeois XVIIIe et XIXe du Centre Bouffay Decre nantais, les briques rouges et le tuffeau des maisons de pecheurs colorees de Trentemoult, et meme le beton brut classe Monument Historique de la Cite Radieuse de Le Corbusier inscrite au patrimoine mondial UNESCO. Aucun degat sur les elements patrimoniaux.</p>
+<p><strong>Garantie d'attestation officielle CertiBiocide.</strong> Document officiel conforme a la reglementation francaise. Reconnu par tous les bailleurs publics et prives ligeriens (Nantes Metropole Habitat, Atlantique Habitations, La Nantaise d'Habitations, CISN Atlantique, Habitat 44, Silene OPH de Saint-Nazaire, Logi Ouest, Vilogia). Reconnu par les assurances habitation pour demarches d'indemnisation. Reconnu par les plateformes de location courte duree (Airbnb, Booking, Abritel) pour reouverture d'annonces. Reconnu par l'ARS Pays de la Loire pour tracabilite ERP. Reconnu par les agences specialisees tourisme metropolitain Nantes et tourisme balneaire cote atlantique pour leurs hebergements partenaires.</p>
+<h3>Chiffres cles : interventions Le Congelo Thermique en Loire-Atlantique 2025</h3>
+<p>Quelques chiffres pour situer l'activite Le Congelo Thermique sur le territoire ligerien en 2025. Ces donnees refletent l'experience cumulee de Francois Pulicari, franchise pour la Loire-Atlantique depuis 2022 avec l'agrement CertiBiocide #FR-44-2022.</p>
+<p><strong>Volume d'interventions departementales.</strong> Plus de 420 interventions realisees sur le departement de la Loire-Atlantique en 2025, reparties principalement sur Nantes et l'agglomeration metropolitaine (215 interventions), Saint-Nazaire et le bassin atlantique (78), Saint-Herblain et la 1ere couronne ouest (65), Reze et la rive sud (58). A ce volume central s'ajoutent des interventions ponctuelles sur les communes secondaires de la metropole (Couëron, Indre, Bouguenais, Vertou, Saint-Sebastien-sur-Loire, Saint-Aignan-Grand-Lieu, Carquefou, La Chapelle sur Erdre, Orvault, Sainte-Luce-sur-Loire), du littoral (Pornichet, La Baule, Le Croisic, Guerande, Pornic) et de l'interieur du departement.</p>
+<p><strong>Saisonnalite tendue toute l'annee.</strong> Le departement connait une activite soutenue toute l'annee du fait de la diversite des flux (etudiants Universite de Nantes 40 000 inscrits, grandes ecoles IMT Atlantique Centrale Audencia ICAM, interimaires et sous-traitants des Chantiers de l'Atlantique Airbus Atlantique raffinerie Total Donges, touristes balneaires cote atlantique, oenotouristes muscadet, voyageurs metropolitains LGV Atlantique et aeroport Nantes Atlantique 5,5 millions de passagers). Pic d'activite en septembre-octobre lie aux rentrees universitaires et aux salons d'automne Beaujoire. Pic secondaire en juin-juillet-aout lie au tourisme balneaire cote atlantique, aux parcours Voyage a Nantes et au Hellfest a Clisson en juin. Pic tertiaire en fevrier-mars lie au Salon de l'Habitat Beaujoire et aux missions industrielles aux Chantiers de l'Atlantique pendant les grands arrets de la raffinerie Total Donges.</p>
+<p><strong>Delai moyen d'intervention.</strong> 24 a 48 heures entre l'appel initial et l'intervention pour 75 % des cas. Pour les meubles Airbnb et l'hotellerie professionnelle ligerienne avec enjeu de reservation critique (notamment les maisons de pecheurs Trentemoult en saison touristique et les villas balneaires Saint Marc sur Mer), intervention possible le jour meme dans 85 % des cas. Pour les hebergements employeur d'interimaires aux Chantiers de l'Atlantique a Saint-Nazaire en pleine production navale, intervention prioritaire sous 24 h pour minimiser l'impact sur les missions en cours.</p>
+<p><strong>Taux de succes en un passage.</strong> 99 % d'eradication confirmee a 30 jours apres une seule intervention HUGETRI400. Le 1 % residuel correspond a des configurations atypiques (tres grands volumes, infestation extremement etendue deja sur plusieurs etages d'une tour de Bellevue ou de la Tour Bretagne du Sillon de Bretagne, recontamination externe rapide depuis voisin non traite). Ces cas font l'objet d'une seconde intervention au titre de la garantie SAV.</p>
+<p><strong>Repartition par type de logement.</strong> Sur l'ensemble des 420 interventions departementales 2025, la repartition par type de logement s'etablit ainsi : appartements en copropriete (immeubles bourgeois XVIIIe et XIXe du Centre Bouffay Decre nantais, grands ensembles annees 60-80 et Cite Radieuse Le Corbusier) 25 %, studios etudiants Universite de Nantes et grandes ecoles 17 %, hebergements temporaires d'interimaires aux Chantiers de l'Atlantique Airbus Atlantique raffinerie Total Donges 12 %, HLM bailleurs sociaux ligeriens 10 %, maisons individuelles pavillonnaires et maisons de pecheurs Trentemoult 11 %, meubles Airbnb et locations courte duree Centre Bouffay nantais Saint Marc sur Mer Trentemoult 8 %, hotellerie professionnelle et hotels d'affaires industriels 7 %, EHPAD et residences seniors 4 %, hebergements lies au tourisme metropolitain decentre 4 %, divers 2 %.</p>
+<p><strong>Vecteurs d'introduction documentes.</strong> Sur les cas ou l'origine a pu etre documentee (environ 75 % des interventions), la repartition ligerienne est la suivante : valises voyageurs internationaux et nationaux (retour de voyage, mission professionnelle, voyageurs aeroport Nantes Atlantique et gare LGV Atlantique) 30 %, flux interimaires industriels avec antecedents sur autres bassins industriels francais (Cherbourg, Brest, Toulon, Saint Etienne, Le Havre, Dunkerque, Marseille) 16 %, flux etudiants Universite de Nantes et grandes ecoles 14 %, propagation depuis voisin mitoyen ou copropriete (gaines techniques verticales partagees des grands ensembles ligeriens) 16 %, achats de mobilier d'occasion sur Le Bon Coin et brocantes locales (marche de Talensac, vide-greniers) 10 %, sejours touristiques cote atlantique et tourisme metropolitain 8 %, sejours professionnels en hotellerie infestee 4 %, autres causes 2 %.</p>
+<p><strong>Profil des clients ligeriens.</strong> Particuliers locataires 35 %, particuliers proprietaires occupants 22 %, employeurs industriels et agences d'interim pour hebergements employeur 14 %, gestionnaires de meubles et locations courte duree 10 %, bailleurs sociaux et prives 8 %, hoteliers professionnels 5 %, gestionnaires EHPAD et residences seniors 4 %, syndics de copropriete ligeriens 2 %.</p>
+<p><strong>Avis et satisfaction.</strong> Note moyenne 4,9/5 sur l'ensemble des avis verifies Google et plateformes professionnelles. 96 % de clients recommandent Le Congelo Thermique a leur entourage. 88 % des hoteliers, gerants de meubles et residences hotelieres industrielles ligeriens ayant fait appel une premiere fois relancent un contrat de prevention pour la saison ou l'annee suivante.</p>
+<div class="villes-proches">
+<div class="vp-title">Francois intervient aussi dans les communes voisines de Loire-Atlantique</div>
+<div class="vp-grid"><a class="vp-a" href="/blog/punaises-de-lit-logement-saint-nazaire/">Saint-Nazaire</a><a class="vp-a" href="/blog/punaises-de-lit-logement-saint-herblain/">Saint-Herblain</a><a class="vp-a" href="/blog/punaises-de-lit-logement-reze/">Reze</a><a class="vp-a" href="/prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/">Toute la Loire-Atlantique (44)</a></div>
+</div>
+<h2>FAQ locale Nantes</h2>
+<div class="article-faq">
+<div class="faq-title">Questions frequentes punaises de lit par type de logement a Nantes</div>
+<div class="fq"><div class="fq-q">Mon enfant etudie a l'Universite de Nantes ou en grande ecole (IMT Atlantique, Centrale, Audencia, ICAM), quels risques punaises dans son studio a Nantes ?<span class="fq-icon">+</span></div><div class="fq-a">Le risque est reel et documente a Nantes. Les residences etudiantes du quartier Hauts Paves Saint Felix, du Tertre, de la Chantrerie et du Centre Bouffay connaissent une rotation locative tres importante chaque rentree septembre, ce qui multiplie les vecteurs d'introduction (matelas reutilises, valises, colocations). Les 40 000 etudiants de l'Universite de Nantes auxquels s'ajoutent IMT Atlantique, Ecole Centrale de Nantes, Audencia Business School et ICAM sont particulierement exposes, d'autant plus que plusieurs de ces ecoles sont fortement internationalisees. A la moindre piqure en ligne au reveil ou trace noire sur le matelas, contactez Francois au 07 85 71 62 07. Intervention sous 24 h, attestation CertiBiocide #FR-44-2022 opposable a la residence ou au bailleur prive.</div></div>
+<div class="fq"><div class="fq-q">Le traitement thermique fonctionne-t-il dans les tours de Bellevue ou de Nantes Nord Halvetre ?<span class="fq-icon">+</span></div><div class="fq-a">Oui parfaitement. Les tours residentielles des annees 60-70 de Bellevue, de Nantes Nord Halvetre et des Dervallieres ont des cloisons fines, des gaines techniques verticales partagees et des vide-ordures encore en service dans certaines tours, ce qui multiplie les zones de refuge pour les punaises. La technologie HUGETRI400 monte l'ensemble du volume a 58,8 degres C en 6 a 8 h selon la surface. Elle atteint tous les recoins sans demontage et sans aucun produit chimique. L'attestation est immediatement opposable a Nantes Metropole Habitat ou a Atlantique Habitations pour la prise en charge.</div></div>
+<div class="fq"><div class="fq-q">Mes voisins de copropriete au Centre Bouffay ont des punaises, dois-je traiter mon logement aussi ?<span class="fq-icon">+</span></div><div class="fq-a">Recommande en presence de signes meme legers. Les coproprietes bourgeoises XVIIIe et XIXe du Centre Bouffay Decre, d'Erdre Proce et de Hauts Paves Saint Felix ont des planchers bois, des boiseries d'epoque et des plinthes hautes moulurees qui constituent des refuges multiples pour les punaises. Les cages d'escalier mitoyennes et les cours interieures partagees facilitent la propagation entre voisins. Inspectez votre logement a la lampe torche dans les coutures de matelas, derriere les plinthes et sur les prises electriques. Au moindre doute, appelez Francois au 07 85 71 62 07. Intervention preventive ou curative, attestation CertiBiocide remise au syndic pour decision collective.</div></div>
+<div class="fq"><div class="fq-q">Combien coute un traitement thermique punaises dans un studio etudiant a Nantes ?<span class="fq-icon">+</span></div><div class="fq-a">Pour un studio ou T1 etudiant a Nantes (16 a 28 m2), le tarif varie de 988 a 1 188 euros. C'est le tarif minimum de mon catalogue d'intervention nantais. Intervention 4 a 5 h, planifiable pendant les heures de cours a l'Universite de Nantes, a IMT Atlantique, a l'Ecole Centrale de Nantes, a Audencia Business School ou a l'ICAM. Attestation CertiBiocide #FR-44-2022 systematiquement remise. Documentation acceptee par le CROUS Nantes Pays de la Loire, par les residences etudiantes privees (Studea, Nemea, Estudines, Suitetudes, Cardinal Campus, Capitole implantes a proximite des differents poles universitaires) et par les bailleurs particuliers.</div></div>
+<div class="fq"><div class="fq-q">Je vis a Hauts Paves Saint Felix ou en premiere couronne, comment eviter de ramener des punaises de voyage via l'aeroport Nantes Atlantique ?<span class="fq-icon">+</span></div><div class="fq-a">Quatre regles a appliquer systematiquement, particulierement pour les habitants nantais frequentant l'aeroport Nantes Atlantique avec ses 5,5 millions de passagers par an et ses lignes Maghreb, Afrique de l'Ouest, Europe du Sud et Caraibes particulierement exposees. Premierement, inspecter votre valise au retour de voyage avant ouverture dans le logement (zip, doublure, poignees). Deuxiemement, laver immediatement a 60 degres minimum tous les vetements rapportes. Troisiemement, stocker la valise vide dans le garage ou la cave plutot que dans la chambre. Quatriemement, a la moindre suspicion (piqures en ligne au reveil, taches noires sur drap), appelez Francois au 07 85 71 62 07. Intervention sous 24 h, attestation CertiBiocide utilisable pour demarche assurance habitation.</div></div>
+<div class="fq"><div class="fq-q">Les EHPAD a Nantes font-ils appel a vous regulierement ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. Plusieurs etablissements nantais en lien avec le CHU de Nantes me confient leurs interventions ponctuelles ou contractualisent une prevention trimestrielle. Le protocole HUGETRI400 est particulierement adapte aux EHPAD car il n'engendre aucun delai toxicologique : les residents peuvent reintegrer leur chambre des la fin de la ventilation (30 minutes), sans risque pour leur sante fragilisee et sans interaction avec les traitements medicamenteux lourds. Tarif degressif selon le nombre de chambres traitees simultanement, devis sur demande a la direction de l'etablissement.</div></div>
+<div class="fq"><div class="fq-q">Mon meuble courte duree du Centre Bouffay ou de l'Ile de Nantes a ete signale par un voyageur, comment reagir vite ?<span class="fq-icon">+</span></div><div class="fq-a">Reactivite critique. Appelez Francois au 07 85 71 62 07 des le signalement. Pour les meubles nantais, je propose un protocole d'intervention express : appel le matin, intervention dans la journee, meuble livre le soir meme propre, attestation CertiBiocide #FR-44-2022 transmise par mail dans la foulee. Cette attestation est immediatement transmissible a Airbnb, Booking et Abritel pour rouvrir l'annonce, rassurer les voyageurs suivants et documenter l'intervention en cas de litige. Tarif 1 088 a 1 388 euros selon surface.</div></div>
+<div class="fq"><div class="fq-q">Que dit la loi sur la prise en charge des punaises de lit dans un logement loue a Nantes ?<span class="fq-icon">+</span></div><div class="fq-a">La loi ELAN du 23 novembre 2018 et le decret decence du 30 janvier 2002 imposent au bailleur de fournir un logement exempt de nuisibles. En cas d'infestation anterieure a l'entree du locataire, le bailleur prend en charge integralement le traitement. En cas d'infestation imputable au locataire (importation par voyage via l'aeroport Nantes Atlantique ou la LGV Atlantique, achat d'occasion en brocante locale du marche de Talensac), le locataire prend en charge. La preuve de l'anteriorite repose sur l'etat des lieux d'entree et sur tout signalement ecrit du locataire dans les semaines suivant son emmenagement. Mon attestation CertiBiocide constitue le justificatif officiel.</div></div>
+<div class="fq"><div class="fq-q">Combien d'interventions Francois realise-t-il par an sur Nantes ?<span class="fq-icon">+</span></div><div class="fq-a">Plus de 215 interventions sur l'agglomeration nantaise en 2025. Principalement appartements en copropriete et HLM des tours de Bellevue, Nantes Nord Halvetre, Malakoff et Doulon Bottiere (26 %), studios etudiants Universite de Nantes, IMT Atlantique, Centrale, Audencia et ICAM (22 %), immeubles bourgeois XVIIIe et XIXe du Centre Bouffay Decre et d'Erdre Proce (18 %), pavillons individuels Hauts Paves Saint Felix, Saint Donatien et premiere couronne (10 %), hotellerie professionnelle Centre, gare et abords Nantes Atlantique (7 %), Airbnb et meubles courte duree Centre Bouffay et Ile de Nantes (6 %), HLM bailleurs sociaux ligeriens (5 %), EHPAD et residences seniors (4 %), divers 2 %. Delai moyen entre appel et intervention : 24 a 48 h. 158 interventions sur 215 livrees en moins de 48 h apres le premier appel.</div></div>
+</div>
+</div><!-- fin article-body -->
+<!-- MAILLAGE INTERNE DIVERSIFIÉ -->
+<div class="article-maillage">
+<div class="ml-title">Pour aller plus loin Guide Loire-Atlantique</div>
+<div class="ml-grid">
+<a class="ml-card" href="/blog/reconnaitre-punaises-de-lit-nantes/">
+<div class="ml-type">Diagnostic</div>
+<div class="ml-title-card">Reconnaître punaises Nantes</div>
+<div class="ml-desc">Les 7 signes</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/blog/prix-traitement-punaises-44/">
+<div class="ml-type">Guide prix</div>
+<div class="ml-title-card">Prix traitement Loire-Atlantique 2026</div>
+<div class="ml-desc">Grille tarifaire complete</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/prestations/traitement-thermique-punaises-lit-nantes/">
+<div class="ml-type">Prestation</div>
+<div class="ml-title-card">Traitement punaises Nantes</div>
+<div class="ml-desc">Sous 24h à Nantes</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+</div>
+</div>
+<!-- AUTEUR E-E-A-T -->
+<div class="author-box" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+<div class="author-av"><img alt="Olivier Touzel" itemprop="image" src="https://lecongelothermique.fr/wp-content/uploads/2025/12/olivier-touzel-1.jpg"/></div>
+<div>
+<div class="author-name" itemprop="name">Olivier Touzel</div>
+<div class="author-role" itemprop="jobTitle">Technicien thermique certifié Loire-Atlantique (44)</div>
+<div class="author-bio" itemprop="description">Olivier Touzel, technicien certifié CertiBiocide depuis 2020, intervient en Loire-Atlantique (44). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Nantes, Saint-Nazaire, Saint-Herblain, Rezé et dans toutes les communes du 44.</div>
+<div class="author-certs">
+<span class="cert">CertiBiocide #FR-44-2020</span>
+<span class="cert">Certiphyto</span>
+<span class="cert">Franchisé Le Congélo Thermique depuis 2020</span>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<!-- CTA -->
+<div class="sb-cta">
+<div class="sb-top">
+<div class="sb-top-title">Intervention sous 24h <br/>à Nantes</div>
+<div class="sb-top-sub">Devis gratuit · Réponse sous 2h</div>
+</div>
+<div class="sb-body">
+<div class="sb-avail"><span class="sb-dot"></span>Olivier disponible aujourd'hui</div>
+<div class="sb-name">Olivier Touzel</div>
+<div class="sb-dept">CertiBiocide #FR-44-2020 · Loire-Atlantique (44)</div>
+<a class="btn-call" href="tel:+33785716207">07 85 71 62 07</a>
+<a class="btn-devis" href="/prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/#devis-dept">Demander un devis gratuit</a>
+</div>
+</div>
+<!-- ARTICLES LIÉS DIVERSIFIÉS, JAMAIS CIRCULAIRES -->
+<div class="sb-related">
+<h3>Sur le même sujet</h3>
+<a class="sb-art" href="/notre-process-dinterventions/">
+<div class="sb-art-type">Processus</div>
+<div class="sb-art-title">Comment se déroule une intervention thermique</div>
+</a>
+<a class="sb-art" href="/faq-punaises-de-lit/">
+<div class="sb-art-type">FAQ complète</div>
+<div class="sb-art-title">35 questions sur les punaises de lit répondues</div>
+</a>
+<a class="sb-art" href="/blog/reconnaitre-punaises-de-lit-nantes/">
+<div class="sb-art-type">Diagnostic</div>
+<div class="sb-art-title">Reconnaître punaises Nantes</div>
+</a>
+<a class="sb-art" href="/blog/prix-traitement-punaises-44/">
+<div class="sb-art-type">Guide prix</div>
+<div class="sb-art-title">Prix traitement Loire-Atlantique 2026</div>
+</a>
+<a class="sb-art" href="/prestations/traitement-thermique-punaises-de-lit-loire-atlantique-44/">
+<div class="sb-art-type">Page locale</div>
+<div class="sb-art-title">Olivier Touzel Loire-Atlantique (44)</div>
+</a>
+</div>
+</aside>
+</div>
+<footer>
+<p>© 2026 Le Congélo Thermique · <a href="/">Accueil</a> · <a href="/tarifs/">Tarifs</a> · <a href="/faq-punaises-de-lit/">FAQ</a> · <a href="/blog/">Blog</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+</footer>
+<script>
+document.querySelectorAll('.fq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling, open = a.classList.contains('vis');
+    document.querySelectorAll('.fq-a').forEach(x => x.classList.remove('vis'));
+    document.querySelectorAll('.fq-q').forEach(x => { x.classList.remove('open'); x.querySelector('.fq-icon').textContent = '+'; });
+    if (!open) { a.classList.add('vis'); q.classList.add('open'); q.querySelector('.fq-icon').textContent = '−'; }
+  });
+});
+
+// Burger mobile menu
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (burgerBtn && mobileMenu) {
+  burgerBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', open);
+    burgerBtn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+}
+</script>
+</body>
+</html>

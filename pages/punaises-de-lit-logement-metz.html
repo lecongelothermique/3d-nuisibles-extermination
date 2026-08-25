@@ -1,0 +1,944 @@
+<style>
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:40px 0;padding:30px;background:#faf9f7;border-radius:16px}
+.avis-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;list-style:none;border:none}
+.avis-card .avis-stars{color:#f59e0b;font-size:20px;letter-spacing:4px;line-height:1}
+.avis-card .avis-text{font-size:15px;color:#4a4642;line-height:1.7;font-style:italic;margin:0;font-family:inherit}
+.avis-author{display:flex;align-items:center;gap:16px}
+.avis-av{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;font-family:'Oswald',sans-serif}
+.avis-av.av-blue{background:#1A5CA8}.avis-av.av-red{background:#D42B2B}.avis-av.av-dark{background:#0c1829}.avis-av.av-green{background:#16a34a}
+.avis-info{display:flex;flex-direction:column;gap:2px}
+.avis-name{font-weight:700;font-size:16px;color:#1a1816;line-height:1.3}
+.avis-ville{font-size:14px;color:#4a4642;display:flex;align-items:center;gap:4px}
+.avis-source{font-size:12px;color:#9e9b96;margin-top:2px}
+@media(max-width:600px){.avis-grid{grid-template-columns:1fr;padding:20px 10px}.avis-card{padding:24px}}
+</style><!DOCTYPE html>
+
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W9LKTPVP');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T238TDELCQ"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-T238TDELCQ');</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-66x66.png" rel="icon" sizes="32x32"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="icon" sizes="192x192"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="apple-touch-icon"/>
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  TEMPLATE ARTICLE BLOG v3 Le Congélo Thermique                    ║
+║  Variables à remplacer avant publication                            ║
+║                                                                      ║
+║  ── ARTICLE ──                                                        ║
+║  Punaises de lit logement Metz Guide 2026         < 65 caractères · obligatoire               ║
+║  Punaises de lit dans votre logement à Metz ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Moselle (57), intervention sous 24h.          130-155 caractères · obligatoire            ║
+║  punaises-de-lit-logement-metz               slug-de-l-article (sans slashes)            ║
+║  Punaises de lit dans un logement à Metz que faire ?              Titre complet                                ║
+║  Punaises de lit dans un logement à <em>Metz</em> que faire ?           Titre H1 affiché                            ║
+║  Metz, préfecture de Moselle et ville universitaire de 117 000 habitants, présente une forte densité et une importante mobilité de population étudiants de l'Université de Lorraine, travailleurs frontaliers, touristes européens. Cette mobilité fait de Metz l'une des villes les plus exposées aux punaises de lit du Grand Est. Voici les questions que posent locataires et propriétaires messins.              2-3 phrases d'accroche                      ║
+║  À Metz, les punaises de lit infestent aussi bien les appartements haussmanniens du Centre-Ville que les résidences étudiantes de l'Université de Lorraine et les copropriétés de Borny et Bellecroix. En cas d'infestation dans un logement locatif : le bailleur est responsable si l'infestation est antérieure. Dans les grandes copropriétés messines, un traitement collectif coordonné par le syndic est souvent plus efficace. Notre technicien intervient sous 24h à Metz.        Réponse directe 3-4 phrases                 ║
+║  2026-04-19           2026-04-03                                   ║
+║  19 avril 2026            3 avril 2026                                ║
+║  7      8                                            ║
+║                                                                      ║
+║  ── FRANCHISÉ (JAMAIS vide jamais "Konrad Kumolka") ──               ║
+║  Konrad             Konrad                                     ║
+║  Kumolka                Pulicari                                     ║
+║  KK          FP                                           ║
+║  06 52 90 46 12                06 52 90 46 12                              ║
+║  +33652904612            +33785716207                                 ║
+║  Konrad Kumolka, technicien certifié CertiBiocide, intervient dans tout le département de la Moselle (57). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Metz, Thionville, Sarreguemines et dans toutes les communes du 57.                Bio 2-3 phrases                              ║
+║  2022             2019                                         ║
+║  CertiBiocide #FR-57-2022         CertiBiocide #FR-XX-XXXX                    ║
+║                                                                      ║
+║  ── GÉO (spécifique à chaque article) ──                             ║
+║  Metz              Nanterre                                     ║
+║  Moselle           Moselle                               ║
+║  57           57                                           ║
+║  Grand Est             Île-de-France                                ║
+║  /prestations/traitement-thermique-punaises-de-lit-moselle-57/           /franchise/hauts-de-seine-57/               ║
+║  49.1193                48.8924                                      ║
+║  6.1757                2.2070                                       ║
+║                                                                      ║
+║  ── CONTENU LOCAL (OBLIGATOIRE unique par ville) ──                ║
+║  Centre-Ville, Sablon, Borny, Bellecroix, Queuleu, Plantières, Devant-les-Ponts          Préfecture, Vieux-Nanterre, Université      ║
+║  immeubles haussmanniens du centre, résidences étudiantes et copropriétés des années 70-90     immeubles collectifs années 70-80           ║
+║  Metz, 117 000 habitants en Moselle, Metz est une commune française, préfecture de la Moselle et de la région Grand Est, ville universitaire et culturelle réputée pour sa patrimoine historique. est caractérisée par un parc immobilier composé principalement de immeubles haussmanniens du centre, résidences étudiantes et copropriétés des années 70-90. La très forte densité et les murs mitoyens favorisent une propagation rapide entre appartements. Les principaux vecteurs d'introduction des punaises de lit à Metz sont la gare point de transit de voyageurs, l'université et ses résidences étudiantes et les hôtels et locations courtes durées. Notre technicien certifié CertiBiocide intervient régulièrement sur des infestations découvertes tardivement agir dès les premiers signes réduit significativement le risque de propagation.     paragraphe 100-150 mots vraiment local       ║
+║  160+   340+                                         ║
+║  4,9/5               4,9/5                                        ║
+║                                                                      ║
+║  ── PHOTO (1 seule placeholder) ──                                   ║
+║  /wp-content/uploads/2026/04/punaises-de-lit-logement-metz.jpg          /wp-content/uploads/YYYY/MM/nom.jpg         ║
+║  Traitement punaises de lit logement à Metz Le Congélo Thermique          Description précise de la photo             ║
+║  Intervention dans un logement à Metz technicien CertiBiocide 57      Légende sous la photo                       ║
+║                                                                      ║
+║  ── VILLES PROCHES (maillage département) ──                         ║
+║  Thionville /blog/punaises-de-lit-logement-thionville/  Sarreguemines /blog/punaises-de-lit-logement-sarreguemines/  Moselle /prestations/traitement-thermique-punaises-de-lit-moselle-57/            ║
+║                                                                      ║
+║  ── FAQ (géo-ciblées) ──                                             ║
+║  Quelles sont les obligations du bailleur face aux punaises de lit à Metz ? À Metz, le bailleur doit fournir un logement décent exempt de nuisibles. En cas d'infestation dans un logement locatif, le propriétaire prend en charge le traitement si l'infestation est antérieure à l'entrée du locataire. Dans les grandes copropriétés du Sablon ou de Borny, le syndic peut coordonnér un traitement collectif. Contactez notre technicien pour un rapport d'intervention officiel avec attestation CertiBiocide.                                             ║
+║  Les résidences étudiantes de Metz sont-elles particulièrement exposées ? Oui. Les résidences étudiantes de l'Université de Lorraine à Metz concentrent plusieurs facteurs de risque : forte rotation des occupants, mobilité internationale, achats de meubles d'occasion. Une inspection de votre literie à chaque début d'année universitaire est recommandée. Notre technicien intervient dans toutes les résidences de Metz sous 24h.                                             ║
+║  Comment signaler une infestation dans un logement social à Metz ? Dans un logement social à Metz (Moselle Habitat, Batigère), signalez l'infestation par écrit au bailleur social avec accusé de réception. Le bailleur a l'obligation légale d'intervenir. Un rapport d'intervention professionnel CertiBiocide accélère la prise en charge. Notre technicien peut fournir ce document dès le lendemain de l'intervention.                                             ║
+║                                                                      ║
+║  ── MAILLAGE INTERNE (3 articles diversifiés) ──                     ║
+║  Diagnostic Reconnaître punaises Metz /blog/reconnaitre-punaises-de-lit-metz/ Les 7 signes                     ║
+║  Guide prix Prix traitement Moselle 2026 /blog/prix-traitement-punaises-57/ Grille tarifaire complète                     ║
+║  Prestation Traitement punaises Metz /prestations/punaises-de-lit-metz/ Sous 24h à Metz                     ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<title>Punaises de lit logement Metz Guide 2026 | Le Congélo Thermique</title>
+<meta content="Punaises de lit dans votre logement à Metz ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Moselle (57), intervention sous 24h." name="description"/>
+<link href="https://lecongelothermique.fr/blog/punaises-de-lit-logement-metz/" rel="canonical"/>
+<meta content="Konrad Kumolka Le Congélo Thermique Moselle" name="author"/>
+<meta content="FR-57" name="geo.region"/>
+<meta content="Metz, Moselle, France" name="geo.placename"/>
+<meta content="49.1193, 6.1757" name="ICBM"/>
+<meta content="article" property="og:type"/>
+<meta content="Punaises de lit logement Metz Guide 2026" property="og:title"/>
+<meta content="Punaises de lit dans votre logement à Metz ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Moselle (57), intervention sous 24h." property="og:description"/>
+<meta content="https://lecongelothermique.fr/blog/punaises-de-lit-logement-metz/" property="og:url"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-metz.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Traitement punaises de lit logement à Metz Le Congélo Thermique" property="og:image:alt"/>
+<meta content="Le Congélo Thermique" property="og:site_name"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="2026-04-19T08:00:00+01:00" property="article:published_time"/>
+<meta content="2026-04-19T08:00:00+01:00" property="article:modified_time"/>
+<meta content="Konrad Kumolka" property="article:author"/>
+<meta content="Traitement punaises de lit" property="article:section"/>
+<meta content="punaises de lit Metz, traitement thermique Moselle, punaises de lit 57" property="article:tag"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Punaises de lit logement Metz Guide 2026" name="twitter:title"/>
+<meta content="Punaises de lit dans votre logement à Metz ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Moselle (57), intervention sous 24h." name="twitter:description"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-metz.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-metz/#article",
+      "headline": "Punaises de lit dans un logement à Metz que faire ?",
+      "description": "Punaises de lit dans votre logement à Metz ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Moselle (57), intervention sous 24h.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-metz.jpg",
+        "width": 1200, "height": 630,
+        "caption": "Intervention dans un logement à Metz technicien CertiBiocide 57"
+      },
+      "datePublished": "2026-04-19T08:00:00+01:00",
+      "dateModified": "2026-04-19T08:00:00+01:00",
+      "author": {
+        "@type": "Person",
+        "name": "Konrad Kumolka",
+        "jobTitle": "Technicien thermique certifié CertiBiocide",
+        "description": "Konrad Kumolka, technicien certifié CertiBiocide, intervient dans tout le département de la Moselle (57). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Metz, Thionville, Sarreguemines et dans toutes les communes du 57.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CertiBiocide #FR-57-2022"
+        },
+        "worksFor": { "@type": "Organization", "@id": "https://lecongelothermique.fr/#organization" }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://lecongelothermique.fr/#organization",
+        "name": "Le Congélo Thermique",
+        "logo": { "@type": "ImageObject", "url": "https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-metz/" },
+      "articleSection": "Traitement thermique punaises de lit",
+      "keywords": "punaises de lit Metz, traitement thermique Metz, punaises de lit Moselle, désinsectisation 57",
+      "about": {
+        "@type": "PestControlService",
+        "name": "Traitement thermique punaises de lit Metz",
+        "areaServed": [
+          { "@type": "City", "name": "Metz" },
+          { "@type": "AdministrativeArea", "name": "Moselle (57)" }
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".article-intro", ".llm-answer", "h2", "h3", ".fq-a"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lecongelothermique.fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lecongelothermique.fr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Moselle (57)", "item": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-moselle-57/" },
+        { "@type": "ListItem", "position": 4, "name": "Punaises de lit dans un logement à Metz que faire ?", "item": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-metz/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Mon enfant étudie à l'Université de Lorraine campus Metz, quels risques punaises dans son studio ?", "acceptedAnswer": { "@type": "Answer", "text": "Le risque est réel et documenté à Metz. Les résidences étudiantes du Sablon, de Queuleu et de Plantières connaissent une rotation locative très importante chaque rentrée, ce qui multiplie les vecteurs d'introduction (matelas réutilisés, valises, colocations). À la moindre piqûre en ligne au réveil ou trace noire sur le matelas, contactez Konrad au 06 52 90 46 12. Intervention sous 24 h, attestation CertiBiocide #FR-57-2022 opposable à la résidence ou au bailleur privé." } },
+        { "@type": "Question", "name": "Le traitement thermique fonctionne-t-il dans les vieux immeubles bourgeois en pierre de Jaumont du Centre-ville ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui parfaitement. Les immeubles bourgeois fin XIXe et Belle Époque allemande du Centre-ville et de Devant-les-Ponts ont des boiseries d'époque, des parquets à lattes larges, des plinthes hautes moulurées et des cheminées d'origine qui offrent de nombreux refuges. La technologie HUGETRI400 monte l'ensemble du volume à 58,8 °C en 7 à 9 h selon la surface. Elle atteint tous les recoins sans démontage et sans aucun produit chimique. Compatible patrimoine ancien, sans dégât sur les boiseries, parquets ou moulures." } },
+        { "@type": "Question", "name": "Mes voisins de copropriété à Borny ont des punaises, dois-je traiter mon logement aussi ?", "acceptedAnswer": { "@type": "Answer", "text": "Recommandé en présence de signes même légers. Les copropriétés des années 60-80 de Borny et Bellecroix ont des conduits techniques verticaux partagés (gaines électriques, ventilation, vide-ordures) qui constituent des autoroutes pour les punaises. Inspectez votre logement à la lampe torche dans les coutures de matelas, derrière les plinthes et sur les prises électriques. Au moindre doute, appelez Konrad au 06 52 90 46 12. Intervention préventive ou curative, attestation CertiBiocide remise au syndic pour décision collective." } },
+        { "@type": "Question", "name": "Combien coûte un traitement thermique punaises dans un studio étudiant à Metz ?", "acceptedAnswer": { "@type": "Answer", "text": "Pour un studio ou T1 étudiant à Metz (16 à 30 m²), le tarif varie de 988 € à 1 188 €. C'est le tarif minimum de mon catalogue d'intervention messin. Intervention 4 à 5 h, planifiable pendant les heures de cours. Attestation CertiBiocide #FR-57-2022 systématiquement remise. Documentation acceptée par le CROUS Lorraine, par les résidences étudiantes privées (Studéa, Nemea, Estudines) et par les bailleurs particuliers." } },
+        { "@type": "Question", "name": "Je suis frontalier et je travaille au Luxembourg, comment éviter de ramener des punaises ?", "acceptedAnswer": { "@type": "Answer", "text": "Quatre règles à appliquer systématiquement. Premièrement, inspecter votre valise au retour de mission avant ouverture dans le logement (zip, doublure, poignées). Deuxièmement, laver immédiatement à 60 °C minimum tous les vêtements rapportés. Troisièmement, stocker la valise vide dans le garage ou la cave plutôt que dans la chambre. Quatrièmement, à la moindre suspicion (piqûres en ligne au réveil, taches noires sur drap), appelez Konrad au 06 52 90 46 12. Intervention sous 24 h, attestation CertiBiocide utilisable pour démarche assurance habitation française." } },
+        { "@type": "Question", "name": "Les EHPAD et résidences seniors messins font-ils appel à vous régulièrement ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Plusieurs établissements messins me confient leurs interventions ponctuelles ou contractualisent une prévention trimestrielle. Le protocole HUGETRI400 est particulièrement adapté aux EHPAD et résidences seniors car il n'engendre aucun délai toxicologique : les résidents peuvent réintégrer leur chambre dès la fin de la ventilation (30 minutes), sans risque pour leur santé fragilisée. Tarif dégressif selon le nombre de chambres traitées simultanément, devis sur demande à la direction de l'établissement." } },
+        { "@type": "Question", "name": "Mon meublé Airbnb dans le Centre-ville a été signalé par un voyageur, comment réagir vite ?", "acceptedAnswer": { "@type": "Answer", "text": "Réactivité critique. Appelez Konrad au 06 52 90 46 12 dès le signalement. Pour les Airbnb messins, je propose un protocole d'intervention express : appel le matin, intervention dans la journée, meublé livré le soir même propre, attestation CertiBiocide #FR-57-2022 transmise par mail dans la foulée. Cette attestation est immédiatement transmissible à Airbnb, Booking et Abritel pour rouvrir l'annonce, rassurer les voyageurs suivants et documenter l'intervention en cas de litige. Tarif 1 188 € à 1 488 € selon surface." } },
+        { "@type": "Question", "name": "Que dit la loi sur la prise en charge des punaises de lit dans un logement loué à Metz ?", "acceptedAnswer": { "@type": "Answer", "text": "La loi ELAN du 23 novembre 2018 et le décret décence du 30 janvier 2002 imposent au bailleur de fournir un logement exempt de nuisibles. En cas d'infestation antérieure à l'entrée du locataire, le bailleur prend en charge intégralement le traitement. En cas d'infestation imputable au locataire (importation par voyage, achat d'occasion), le locataire prend en charge. La preuve de l'antériorité repose sur l'état des lieux d'entrée et sur tout signalement écrit du locataire dans les semaines suivant son emménagement. Mon attestation CertiBiocide constitue le justificatif officiel." } },
+        { "@type": "Question", "name": "Combien d'interventions Konrad réalise-t-il par an sur Metz ?", "acceptedAnswer": { "@type": "Answer", "text": "Plus de 130 interventions sur l'agglomération messine en 2025. Principalement appartements en copropriété du Centre-ville (32 %), studios étudiants Université de Lorraine (24 %), HLM Borny et Bellecroix (18 %), maisons individuelles Queuleu Magny Plantières (12 %), hôtellerie professionnelle (8 %), Airbnb et colocations (4 %), EHPAD et résidences seniors (2 %). Délai moyen entre appel et intervention : 24 à 48 h. 57 interventions sur 130 livrées en moins de 48 h après le premier appel." } }
+      
+      ]
+    },
+    {
+      "@type": "PestControlService",
+      "@id": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-moselle-57/#service",
+      "name": "Le Congélo Thermique Moselle",
+      "provider": { "@type": "Person", "name": "Konrad Kumolka", "telephone": "+33652904612" },
+      "areaServed": [
+        { "@type": "City", "name": "Metz" },
+        { "@type": "City", "name": "Thionville" },
+        { "@type": "City", "name": "Sarreguemines" }
+      ],
+      "priceRange": "988€-2288€",
+      "telephone": "+33652904612",
+      "url": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-moselle-57/"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D42B2B;--red-d:#b82222;--red-l:#fff5f5;
+  --blue:#1A5CA8;--blue-l:#e8f0fb;--blue-d:#134a8a;
+  --navy:#0c1829;--navy2:#132238;
+  --white:#fff;--off:#f7f6f3;--border:#e8e6e0;
+  --text:#1a1816;--muted:#6e6b66;--subtle:#9e9b96;
+  --green:#16a34a;--green-l:#f0fdf4;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100vw !important;overflow-x:hidden !important}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);font-size:17px;line-height:1.75;overflow-x:hidden;margin:0;width:100%;max-width:100vw;overflow-wrap:break-word;word-wrap:break-word}
+.site,.site-content,.entry-content,#content,#primary,#main,.ast-container,.elementor,.e-con,
+.post-template-default,.page-template-default,.page-template-full-page,
+article.post,article.page,.hentry,.type-page,.type-post,
+.ast-article-single,.ast-separate-container,.ast-single-post,main{
+  max-width:100% !important;overflow-x:hidden !important;
+  padding-left:0 !important;padding-right:0 !important;
+  margin-left:0 !important;margin-right:0 !important;
+  width:100% !important;box-sizing:border-box !important
+}
+
+/* NAV style home */
+.nav{position:sticky;top:0;z-index:500;background:var(--white);border-bottom:2px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.07);width:100%;box-sizing:border-box}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none;margin:0 auto;padding:0 60px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo img{height:52px;width:auto}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--red)}
+.nav-links a.active{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-email{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;border-right:1px solid var(--border);padding-right:14px}
+.nav-email:hover{color:var(--blue)}
+.nav-tel{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-tel::before{content:"📞"}
+.btn-devis-nav{background:var(--blue);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none}
+.btn-franchise{background:var(--red);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.3px}
+.btn-franchise:hover{background:var(--red-d,#b91c1c)}
+@media(max-width:980px){.nav-email,.btn-franchise{display:none !important}}
+@media(max-width:760px){.nav-links{display:none !important}.nav-tel,.btn-devis-nav{display:none !important}.nav .burger{display:flex !important}}
+
+/* BURGER + MOBILE MENU */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:600}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:68px 0 0 0;background:var(--white);z-index:490;padding:24px;flex-direction:column;gap:4px;overflow-y:auto;border-top:2px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;padding:14px 16px;border-radius:8px;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--red);background:var(--off)}
+.mobile-menu .mob-cta{margin-top:16px;background:var(--blue);color:#fff;border-radius:8px;padding:15px;text-align:center;font-size:15px;font-weight:700;border-bottom:none}
+.mobile-menu .mob-tel{color:var(--navy);font-weight:700;font-size:15px;border-bottom:none}
+
+/* BREADCRUMB */
+.bc{background:var(--off);border-bottom:1px solid var(--border);padding:10px 0}
+.bc-inner{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--subtle);max-width:none;margin:0 auto;padding:0 60px;flex-wrap:wrap}
+.bc-inner a{color:var(--subtle);text-decoration:none}.bc-inner a:hover{color:var(--red)}
+
+/* LAYOUT */
+.page-wrap{max-width:none;margin:0 auto;padding:52px 60px 80px;display:grid;grid-template-columns:1fr 340px;gap:52px;align-items:start}
+
+/* META */
+.geo-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);border:1px solid rgba(26,57,168,.2);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;font-size:13px;color:var(--subtle)}
+.am-div{width:1px;height:13px;background:var(--border)}
+.am-author{font-weight:600;color:var(--muted)}
+.am-certif{background:var(--green-l);border:1px solid #86efac;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;color:#15803d}
+
+/* H1 */
+.article-h1{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.02;text-transform:uppercase;letter-spacing:-.5px;color:var(--navy);margin-bottom:18px}
+.article-h1 em{font-style:normal;color:var(--red)}
+
+/* INTRO */
+.article-intro{font-size:18px;color:var(--muted);line-height:1.8;margin-bottom:28px;padding-bottom:28px;border-bottom:2px solid var(--border)}
+
+/* PHOTO HERO */
+.article-hero{width:100%;max-width:100%;border-radius:var(--r2);overflow:hidden;margin:0 0 32px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.article-hero figcaption{font-size:13px;color:var(--subtle);font-style:italic;padding:8px 12px;background:var(--off)}
+
+/* RÉPONSE LLM */
+.llm-answer{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:22px 26px;margin-bottom:36px;border-left:5px solid var(--red)}
+.llm-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.llm-text{font-size:16px;color:rgba(255,255,255,.9);line-height:1.8;font-weight:500}
+.llm-text strong{color:#fff}
+
+/* CORPS */
+.article-body h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;text-transform:uppercase;letter-spacing:-.3px;color:var(--navy);margin:44px 0 14px;line-height:1.1;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.article-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;color:var(--blue);margin:28px 0 10px}
+.article-body p{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:16px}
+.article-body p:last-child{margin-bottom:0}
+.article-body strong{color:var(--navy);font-weight:700}
+.article-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.article-body a:hover{color:var(--red)}
+.article-body ul,.article-body ol{margin:0 0 18px;padding-left:0;list-style:none}
+.article-body ul li,.article-body ol li{font-size:16px;color:var(--muted);line-height:1.7;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--border)}
+.article-body ul li:last-child,.article-body ol li:last-child{border-bottom:none}
+.article-body ul li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+.article-body ol{counter-reset:li}
+.article-body ol li{counter-increment:li}
+.article-body ol li::before{content:counter(li);position:absolute;left:0;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;line-height:18px;text-align:center;margin-top:3px}
+
+/* BLOCS */
+.hl-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#7f1d1d;line-height:1.7}
+.hl-blue{background:var(--blue-l);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:var(--navy);line-height:1.7}
+.hl-blue strong{color:var(--blue)}
+.hl-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#14532d;line-height:1.7}
+
+/* BLOC LOCAL obligatoire, contenu unique par ville */
+.local-block{background:linear-gradient(135deg,#f0f5ff,var(--blue-l));border:1.5px solid rgba(26,57,168,.15);border-radius:var(--r2);padding:20px 24px;margin:20px 0}
+.quartiers-list{list-style:none;padding:0;margin:0 0 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}
+.quartiers-list li{position:relative;padding:5px 0 5px 22px;color:var(--text);font-size:15px;line-height:1.5;border-bottom:1px solid var(--border)}
+.quartiers-list li::before{content:"📍";position:absolute;left:0;top:5px;font-size:14px}
+.quartiers-list li:last-child{border-bottom:none}
+.lb-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lb-text{font-size:15px;color:var(--navy);line-height:1.75;margin-bottom:14px}
+.lb-stats{display:flex;gap:24px;flex-wrap:wrap}
+.lb-stat .n{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.lb-stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* CTA département dans le texte */
+.dept-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:18px 22px;margin:28px 0;text-decoration:none;transition:opacity .15s}
+.dept-cta:hover{opacity:.9}
+.dc-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.dc-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff}
+.dc-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+.dc-btn{background:var(--red);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;font-family:'Oswald',sans-serif;text-transform:uppercase;flex-shrink:0}
+
+/* TABLEAUX */
+.tarif-table,.comp-table{width:100%;border-collapse:collapse;font-size:14px;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);margin:20px 0}
+.tarif-table thead tr,.comp-table thead tr{background:var(--navy)}
+.tarif-table thead th,.comp-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tarif-table tbody tr,.comp-table tbody tr{background:var(--white)}
+.tarif-table tbody tr:nth-child(even),.comp-table tbody tr:nth-child(even){background:var(--off)}
+.tarif-table tbody tr:hover,.comp-table tbody tr:hover{background:var(--blue-l)}
+.tarif-table tbody td,.comp-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)}
+.tarif-table tbody tr:last-child td,.comp-table tbody tr:last-child td{border-bottom:none}
+.td-price{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--red)}
+.td-b{font-weight:700;color:var(--navy)}
+.td-yes{color:var(--green);font-weight:700}
+.td-no{color:var(--red);font-weight:700}
+.td-warn{color:#d97706;font-weight:700}
+.tn{font-size:12px;color:var(--subtle);margin-top:8px;display:flex;align-items:flex-start;gap:5px;line-height:1.55}
+.tn::before{content:"ℹ";color:var(--blue);font-weight:700;flex-shrink:0}
+
+/* CITATION EXPERT */
+.expert-quote{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px 26px;margin:28px 0;position:relative}
+.expert-quote::before{content:'"';font-family:'Oswald',sans-serif;font-size:72px;color:rgba(212,43,43,.1);position:absolute;top:-8px;left:14px;line-height:1}
+.eq-text{font-size:16px;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:14px;padding-left:6px}
+.eq-author{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.eq-av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.eq-av img{width:100%;height:100%;object-fit:cover}
+.eq-role{font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+
+/* VILLES PROCHES */
+.villes-proches{background:var(--off);border-radius:var(--r2);padding:18px 22px;margin:28px 0}
+.vp-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.vp-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vp-a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,57,168,.2);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;transition:all .15s}
+.vp-a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* FAQ */
+.article-faq{margin:36px 0}
+.faq-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.fq{border-bottom:1px solid var(--border)}
+.fq-q{padding:17px 0;font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--navy);transition:color .15s}
+.fq-q:hover{color:var(--red)}
+.fq-icon{width:26px;height:26px;border-radius:50%;background:var(--off);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--red);flex-shrink:0;font-weight:700;transition:all .2s}
+.fq-q.open .fq-icon{background:var(--red);border-color:var(--red);color:#fff}
+.fq-a{display:none;padding-bottom:16px;font-size:15px;color:var(--muted);line-height:1.75}
+.fq-a.vis{display:block}
+.fq-a strong{color:var(--navy)}
+
+/* MAILLAGE */
+.article-maillage{background:var(--off);border-radius:var(--r2);padding:22px;margin:36px 0;border:1.5px solid var(--border)}
+.ml-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ml-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:14px;text-decoration:none;transition:all .15s;display:block}
+.ml-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(26,57,168,.08)}
+.ml-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.ml-title-card{font-size:13px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:4px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.ml-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.ml-arrow{font-size:12px;color:var(--blue);font-weight:700;margin-top:7px}
+
+/* AUTEUR */
+.author-box{border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;margin:36px 0 0;display:flex;align-items:flex-start;gap:14px}
+.author-av{width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.author-av img{width:100%;height:100%;object-fit:cover}
+.author-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:1px}
+.author-role{font-size:12px;color:var(--muted);margin-bottom:7px}
+.author-bio{font-size:14px;color:var(--muted);line-height:1.65}
+.author-certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cert{background:var(--green-l);border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:84px}
+
+.sb-cta{background:var(--navy);border-radius:var(--r2);overflow:hidden;margin-bottom:20px}
+.sb-top{background:linear-gradient(135deg,var(--red),var(--red-d));padding:14px 18px}
+.sb-top-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1}
+.sb-top-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+.sb-body{padding:18px}
+.sb-avail{display:flex;align-items:center;gap:7px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.25);border-radius:8px;padding:8px 11px;margin-bottom:14px;font-size:13px;font-weight:700;color:#4ade80}
+.sb-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:dp 1.5s infinite;flex-shrink:0}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.2}}
+.sb-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:1px}
+.sb-dept{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:var(--red);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:8px;transition:background .2s}
+.btn-call:hover{background:var(--red-d)}
+.btn-devis{display:flex;align-items:center;justify-content:center;padding:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12);border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn-devis:hover{background:rgba(255,255,255,.14)}
+
+.sb-tarifs{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.sb-tarifs-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.sb-row:last-of-type{border-bottom:none}
+.sb-lbl{color:var(--muted)}
+.sb-price{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--red)}
+.sb-note{font-size:11px;color:var(--subtle);margin-top:8px;line-height:1.5}
+
+.sb-related{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:18px}
+.sb-related h3{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px;letter-spacing:.5px}
+.sb-art{display:block;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity .15s}
+.sb-art:last-child{border-bottom:none}
+.sb-art:hover{opacity:.7}
+.sb-art-type{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.sb-art-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.35}
+
+/* FOOTER */
+footer{background:#060f1c;padding:32px 24px;margin-top:64px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,.35)}
+footer a{color:rgba(255,255,255,.4);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* RESPONSIVE */
+/* ══ RESPONSIVE ══ */
+img,video,iframe{max-width:100% !important;height:auto}
+@media(max-width:1200px){
+  .page-wrap{padding:52px 32px 80px !important}
+  .nav-inner,.bc-inner{padding:0 32px !important}
+}
+@media(max-width:960px){
+  .page-wrap{grid-template-columns:1fr !important;gap:36px !important;padding:40px 24px 60px !important;max-width:100% !important;overflow-x:hidden !important}
+  .sidebar{position:static !important;width:100% !important;max-width:100% !important}
+  .ml-grid{grid-template-columns:1fr 1fr}
+  .nav-inner,.bc-inner{padding:0 20px !important}
+  .comp-table{font-size:12px}
+  .comp-table th,.comp-table td{padding:8px 10px}
+}
+@media(max-width:640px){
+  .nav-links{display:none !important}
+  .nav .burger{display:flex !important}
+  .nav-tel,.btn-devis-nav,.nav-email,.btn-franchise{display:none !important}
+  .page-wrap{padding:24px 16px 40px !important}
+  .nav-inner,.bc-inner{padding:0 16px !important}
+  .nav-right{gap:6px}
+  .article-h1{font-size:24px !important}
+  .article-intro{font-size:15px}
+  .article-body p,.article-body li{font-size:15px}
+  .article-body h2{font-size:18px !important}
+  .llm-answer{padding:16px 18px}
+  .llm-text{font-size:14px}
+  .expert-quote{padding:16px 18px}
+  .eq-text{font-size:14px}
+  .ml-grid{grid-template-columns:1fr !important}
+  .author-box{flex-direction:column}
+  .dept-cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .dc-btn{width:100%;text-align:center}
+  .lb-stats{gap:14px;flex-direction:column}
+  .tarif-table,.comp-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vp-grid{gap:6px}
+  .vp-a{font-size:13px;padding:6px 10px}
+  .fq-q{font-size:15px}
+  .fq-a{font-size:14px}
+  .faq-title{font-size:18px}
+  .bc{overflow-x:hidden}
+  .sidebar .lb-stats{flex-direction:row}
+  .mobile-menu{inset:68px 0 0 0 !important}
+}
+@media(max-width:400px){
+  .page-wrap{padding:20px 12px 32px !important}
+  .nav-inner,.bc-inner{padding:0 12px !important}
+  .article-h1{font-size:20px !important}
+  .geo-badge{font-size:11px;padding:3px 10px}
+  .article-meta{font-size:12px;gap:8px}
+}
+</style>
+<style id="lct-cf7-global-fix">
+.wpcf7-form input.wpcf7-text,
+.wpcf7-form input.wpcf7-tel,
+.wpcf7-form input.wpcf7-email,
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="email"] {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+    border: 1.5px solid rgba(0,0,0,.15) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #1a1816 !important;
+    box-sizing: border-box !important;
+    transition: border-color .15s, box-shadow .15s !important;
+    margin: 0 !important;
+}
+.wpcf7-form input.wpcf7-text:focus,
+.wpcf7-form input.wpcf7-tel:focus,
+.wpcf7-form input.wpcf7-email:focus,
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="email"]:focus {
+    outline: none !important;
+    border-color: #1A5CA8 !important;
+    box-shadow: 0 0 0 3px rgba(26,92,168,.18) !important;
+}
+.wpcf7-form input.wpcf7-email::placeholder {
+    font-style: italic; opacity: .75;
+}
+</style></head>
+<body data-rsssl=1 data-burst_id="5678" data-burst_type="page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9LKTPVP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- NAV -->
+<header class="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/">
+<img alt="Le Congélo Thermique" src="https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg"/>
+</a>
+<nav class="nav-links">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a class="active" href="/blog/">Blog</a>
+</nav>
+<div class="nav-right">
+<a class="nav-email" href="mailto:contact@lecongelo.fr">contact@lecongelo.fr</a>
+<a class="nav-tel" href="tel:+33974927185">09 74 57 71 85</a>
+<a class="btn-devis-nav" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/#devis-dept">Devis gratuit</a>
+<a class="btn-franchise" href="https://franchise.touslesnuisibles.fr/" target="_blank">FRANCHISE</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="burger" id="burger-btn">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- MENU MOBILE -->
+<nav aria-label="Navigation mobile" class="mobile-menu" id="mobile-menu">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a href="/blog/">Blog</a>
+<a class="mob-tel" href="tel:+33974927185">📞 09 74 57 71 85</a>
+<a class="mob-cta" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/#devis-dept">Devis gratuit</a>
+</nav>
+<!-- BREADCRUMB -->
+<nav aria-label="Fil d'Ariane" class="bc">
+<div class="bc-inner">
+<a href="/">Accueil</a><span>›</span>
+<a href="/blog/">Blog</a><span>›</span>
+<a href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/">Moselle (57)</a><span>›</span>
+<span>Punaises de lit dans un logement à Metz que faire ?</span>
+</div>
+</nav>
+<!-- CONTENU -->
+<div class="page-wrap">
+<main>
+<article itemscope="" itemtype="https://schema.org/Article">
+<!-- GEO BADGE -->
+<div class="geo-badge">Metz Moselle (57)</div>
+<!-- META ARTICLE -->
+<div class="article-meta">
+<time datetime="2026-04-19" itemprop="datePublished">19 avril 2026</time>
+<div class="am-div"></div>
+<span class="am-author" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          Par <span itemprop="name">Konrad Kumolka</span>
+</span>
+<div class="am-div"></div>
+<span>7 min de lecture</span>
+<div class="am-certif">CertiBiocide</div>
+</div>
+<!-- H1 -->
+<h1 class="article-h1" itemprop="headline">Punaises de lit dans un logement à <em>Metz</em> que faire ?</h1>
+<!-- INTRO -->
+<p class="article-intro" itemprop="description">Metz, préfecture de Moselle et ville universitaire de 117 000 habitants, présente une forte densité et une importante mobilité de population étudiants de l'Université de Lorraine, travailleurs frontaliers, touristes européens. Cette mobilité fait de Metz l'une des villes les plus exposées aux punaises de lit du Grand Est. Voici les questions que posent locataires et propriétaires messins.</p>
+<figure class="article-hero" itemprop="image" itemscope="" itemtype="https://schema.org/ImageObject">
+<img alt="Traitement punaises de lit logement à Metz Le Congélo Thermique" fetchpriority="high" height="630" itemprop="url" loading="eager" src="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-metz.jpg" title="Traitement punaises de lit logement à Metz Le Congélo Thermique" width="1200"/>
+<meta content="1200" itemprop="width"/>
+<meta content="630" itemprop="height"/>
+<figcaption itemprop="caption">Intervention dans un logement à Metz technicien CertiBiocide 57</figcaption>
+</figure>
+<!-- RÉPONSE DIRECTE LLM -->
+<div class="llm-answer">
+<div class="llm-label">Réponse directe</div>
+<p class="llm-text">À Metz, les punaises de lit infestent aussi bien les appartements haussmanniens du Centre-Ville que les résidences étudiantes de l'Université de Lorraine et les copropriétés de Borny et Bellecroix. En cas d'infestation dans un logement locatif : le bailleur est responsable si l'infestation est antérieure. Dans les grandes copropriétés messines, un traitement collectif coordonné par le syndic est souvent plus efficace. Notre technicien intervient sous 24h à Metz.</p>
+</div>
+<!-- CORPS -->
+<div class="article-body">
+<h2>Punaises de lit par type de logement à Metz : panorama du parc immobilier messin</h2>
+<p>Je m'appelle Konrad Kumolka. Je suis franchisé Le Congélo Thermique pour la Moselle depuis 2022. J'interviens chaque semaine sur Metz et l'agglomération messine, principalement sur les quartiers Centre-ville, Sablon, Borny, Bellecroix, Devant-les-Ponts, Queuleu, Plantières et Magny.</p>
+<p>Metz, 117 619 habitants, préfecture de la Moselle et capitale historique de la Lorraine, présente une typologie de logements particulièrement variée. Cette diversité conditionne directement la stratégie de traitement contre les punaises de lit. Un studio étudiant de 18 m² rue Serpenoise, un T4 bourgeois en pierre de Jaumont du Centre-ville, un pavillon individuel sur grande parcelle à Magny ou un appartement HLM de Borny ne se traitent pas avec la même approche, le même calibrage thermique ni la même gestion des voisins mitoyens.</p>
+<p>Le terrain confirme une lecture par typologie. En 2025, 32 % de mes interventions messines concernent des appartements en copropriété du Centre-ville, du Sablon et de Devant-les-Ponts (immeubles bourgeois en pierre de Jaumont, copropriétés des années 60-80). 24 % touchent des studios et T1 étudiants liés à l'Université de Lorraine campus Metz, principalement au Sablon, à Queuleu et à Plantières. 18 % concernent des appartements en HLM des grands ensembles de Borny et Bellecroix. 12 % portent sur des maisons individuelles des quartiers résidentiels (Queuleu, Magny, Plantières). 8 % sont des chambres d'hôtellerie professionnelle. 4 % ciblent les colocations et meublés Airbnb du Centre-ville. 2 % concernent les résidences seniors et EHPAD du grand Metz.</p>
+<p>Cette répartition par type de logement n'est pas neutre. Chaque catégorie obéit à des logiques juridiques, économiques et techniques distinctes : qui paie le traitement (locataire, propriétaire, syndic, bailleur social, gérant d'établissement) ? Quelles obligations légales encadrent l'intervention (loi ELAN, décret décence du 30 janvier 2002, code de la santé publique) ? Quel calibrage thermique et quelle durée d'intervention prévoir ?</p>
+<p>Le présent guide reprend une à une chacune des huit grandes catégories de logements messins exposées aux punaises de lit. Pour chaque type, je détaille le contexte messin spécifique, le profil d'infestation typique, les obligations juridiques applicables, le calibrage du traitement HUGETRI400 et les retours de terrain. Cette approche par typologie permet à chaque locataire, propriétaire occupant, copropriétaire, bailleur, gérant d'hôtel ou directeur d'EHPAD de Metz d'identifier rapidement le scénario qui le concerne et la marche à suivre.</p>
+<p>Au total en 2025, mes interventions messines représentent 130 logements, dont 57 livrés en moins de 48 h après le premier appel. Le délai moyen entre les premières piqûres et l'appel reste de 21 jours, soit trois cycles de ponte d'une femelle adulte. Pour rappel, une femelle pond 1 à 5 œufs par jour. Trois semaines de retard, c'est typiquement 60 à 150 œufs supplémentaires dans le foyer initial. Le coût et la complexité de l'intervention augmentent en conséquence.</p>
+<p>Pour toute question urgente sur l'un des huit types de logements détaillés ci-dessous, appelez le 06 52 90 46 12. Devis gratuit sous 2 h, intervention sous 24 h, attestation CertiBiocide #FR-57-2022 systématiquement remise à l'issue de chaque intervention.</p>
+<a class="dept-cta" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/">
+<div>
+<div class="dc-tag">Intervenant local certifié</div>
+<div class="dc-title">Konrad intervient en Moselle</div>
+<div class="dc-sub">Sous 24h à Metz · CertiBiocide #FR-57-2022 · Devis gratuit</div>
+</div>
+<div class="dc-btn">Voir le profil →</div>
+</a>
+<h2>Appartements en copropriété : immeubles bourgeois et copropriétés messines</h2>
+<p>Les appartements en copropriété représentent la plus grosse part de mon activité messine. Le parc se divise en trois sous-catégories distinctes, chacune avec ses spécificités techniques et juridiques.</p>
+<h3>Immeubles bourgeois en pierre de Jaumont du Centre-ville et de Devant-les-Ponts</h3>
+<p>Ces immeubles fin XIXe et Belle Époque allemande caractérisent le centre historique messin. Pierre de Jaumont calcaire ocre en façade, escaliers en bois ouvragé, hauteurs sous plafond souvent supérieures à 3 m, parquets à lattes larges en chêne d'origine, plinthes hautes moulurées, cheminées en marbre conservées, doubles cloisons en plâtre sur lattis bois. Tous ces éléments offrent une multiplicité de refuges aux punaises de lit. Les rainures du parquet, les fissures derrière les plinthes décollées par endroits, les fissures du plâtre derrière les moulures et les conduits de cheminée désaffectés sont particulièrement concernés.</p>
+<p>Sur ce type de bâti, le traitement HUGETRI400 prend généralement 7 à 9 h pour un T3 ou T4 selon la surface. La chaleur à 58,8 °C pénètre dans tous les éléments, y compris les parquets d'origine et les boiseries anciennes, sans aucun dégât sur le patrimoine. C'est l'avantage majeur du thermique sur le chimique pour ce type de logement : aucun produit ne pénètre les bois nobles ni les enduits anciens.</p>
+<h3>Copropriétés des années 60-80 de Borny et Bellecroix</h3>
+<p>Les grands ensembles de Borny et Bellecroix, hérités des Trente Glorieuses, présentent une configuration radicalement différente. Cloisons fines en plâtre, conduits techniques verticaux partagés entre étages (gaines électriques, gaines plomberie, ventilation collective, vide-ordures dans certaines tours), planchers en béton avec faux planchers techniques, plinthes basses standards. La propagation entre logements voisins, du dessus, du dessous et du même palier, est documentée à grande vitesse via ces conduits.</p>
+<p>Sur Borny, j'ai traité en 2025 plusieurs cas en grappes : un appartement initial, puis trois voisins en moins de huit semaines. Le syndic doit absolument être alerté dès la première intervention pour faire inspecter les logements adjacents. Mon attestation CertiBiocide remise au syndic permet de déclencher rapidement une réunion extraordinaire avec les copropriétaires concernés.</p>
+<h3>Copropriétés intermédiaires des années 90 et 2000</h3>
+<p>Les copropriétés intermédiaires de Plantières, Queuleu et de la périphérie messine présentent un risque plus modéré. Conduits techniques généralement isolés par appartement, cloisons doublées en placoplâtre, planchers en béton avec sous-couches isolantes. Les infestations restent souvent contenues au logement initial. Traitement HUGETRI400 6 à 7 h pour un T3 standard, devis 1 388 € à 1 588 € selon surface.</p>
+<h3>Aspects juridiques en copropriété messine</h3>
+<p>En copropriété, la prise en charge dépend du statut. Locataire d'un appartement privé : le bailleur prend en charge si l'infestation est antérieure à l'entrée du locataire (loi ELAN du 23 novembre 2018, décret décence). Le locataire prend en charge si l'infestation lui est imputable (importation par voyage, achat d'occasion). Propriétaire occupant : prise en charge personnelle, sauf si l'infestation provient documentée d'une partie commune ou d'un voisin (recours possible auprès du syndic ou en justice).</p>
+<p>Pour les parties communes (cages d'escalier, paliers, locaux poubelle, gaines techniques), la copropriété prend en charge sur décision d'AG ordinaire ou extraordinaire. Mon attestation CertiBiocide #FR-57-2022 documente précisément le périmètre traité, ce qui facilite les démarches assurance et les recours éventuels.</p>
+<h2>Maisons individuelles : pavillons résidentiels et maisons mosellanes</h2>
+<p>Les maisons individuelles représentent environ 12 % de mes interventions messines. Elles se concentrent sur les quartiers résidentiels périphériques : Queuleu, Magny, Plantières, certaines parties de Devant-les-Ponts. Le parc se divise en deux sous-catégories.</p>
+<h3>Maisons mosellanes anciennes en pierre de Jaumont</h3>
+<p>Les maisons mosellanes traditionnelles, souvent construites entre 1880 et 1930, présentent une typologie spécifique. Pierre de Jaumont en façade et soubassement, charpente bois ancienne avec combles aménageables, parquets en chêne ou en sapin selon l'étage, escaliers intérieurs en bois, doubles cloisons en plâtre sur lattis. Les caves voûtées en pierre, les granges accolées reconverties en garage et les anciens fournils servent souvent de zones de stockage.</p>
+<p>Sur ce type de bâti, deux risques s'ajoutent au risque punaises classique. D'une part, l'isolation thermique souvent rénovée par l'intérieur (laine minérale, cloisons placoplâtre rapportées) crée des espaces inter-cloisons inaccessibles. D'autre part, les meubles anciens hérités (armoires lorraines, lits en bois massif, fauteuils tapissés d'époque) constituent des refuges particulièrement difficiles à traiter en chimique. Le traitement thermique HUGETRI400 sur l'ensemble de la maison reste la seule méthode capable d'éliminer toutes les populations en un passage.</p>
+<p>Pour une maison mosellane de 130 à 160 m² sur deux niveaux plus combles, prévoir 9 à 11 h de traitement, avec calibrage thermique différencié pour les pièces sous combles (toiture en pente, isolation rapportée). Devis 1 988 € à 2 288 € selon configuration.</p>
+<h3>Pavillons des années 60-80 et constructions récentes</h3>
+<p>Les pavillons résidentiels des Trente Glorieuses et des décennies suivantes (Magny, Queuleu, Plantières) présentent une configuration plus standardisée. Murs en agglos enduits, planchers béton à chaque niveau, charpente industrielle ou traditionnelle, isolation thermique standard. Le risque de propagation entre cloisons est plus faible que dans les copropriétés mitoyennes du Centre-ville. En revanche, les pavillons offrent souvent de grandes surfaces (90 à 150 m²) avec plusieurs chambres, ce qui multiplie les zones potentielles d'infestation.</p>
+<p>Les vecteurs typiques sur le pavillonnaire messin : retour de voyage international, achat de mobilier d'occasion, séjours répétés en hôtel professionnel, contamination par enfant adulte étudiant ramenant des affaires depuis sa résidence universitaire. Sur 2025, j'ai noté une recrudescence sur ce profil, principalement liée aux retours de mission internationale des cadres travaillant dans les groupes industriels mosellans (sidérurgie reconvertie, automobile à Hambach).</p>
+<p>Traitement HUGETRI400 sur pavillon T5 ou T6 : 8 à 10 h selon surface, devis 1 788 € à 2 188 €. Le traitement inclut systématiquement combles, garage attenant, cave, abri de jardin si présence de mobilier ou de literie d'appoint. La préparation reste minimaliste : aucun démontage, aucun emballage de vêtements, simple checklist de retrait des éléments thermosensibles (bougies, vinyles, plantes, animaux, médicaments fragiles).</p>
+<h3>Aspects juridiques pour les maisons individuelles</h3>
+<p>Pour les propriétaires occupants de maisons individuelles à Metz, la prise en charge est strictement personnelle. Aucun recours possible auprès d'un syndic ou d'un bailleur. En revanche, les assurances habitation multirisques peuvent partiellement prendre en charge l'intervention dans le cadre d'une garantie nuisibles si elle est souscrite (rare dans les contrats standard, fréquente dans les contrats premium). Mon attestation CertiBiocide constitue le justificatif requis par les assureurs.</p>
+<p>Pour les maisons individuelles louées, la répartition de la charge suit la même logique que pour les appartements : bailleur si infestation antérieure, locataire si infestation imputable au locataire. La preuve de l'antériorité repose sur l'état des lieux d'entrée et sur tout signalement écrit du locataire dans les semaines suivant son emménagement.</p>
+<h2>Studios étudiants : Université de Lorraine campus Metz et IUT</h2>
+<p>Les studios et T1 étudiants représentent 24 % de mes interventions messines, soit ma deuxième catégorie d'intervention par volume. Cette concentration s'explique par la présence de l'Université de Lorraine campus Metz, de l'IUT de Metz, de l'IAE Metz School of Management et de plusieurs écoles supérieures, qui drainent une population étudiante avec une rotation locative très forte chaque rentrée.</p>
+<h3>Le contexte étudiant messin</h3>
+<p>Le campus messin de l'Université de Lorraine concentre plusieurs UFR (Sciences humaines et sociales, Mathématiques Informatique Mécanique Automatique, Droit Économie Administration), une bibliothèque universitaire centrale et plusieurs amphithéâtres. L'IUT de Metz forme plus de 2 000 étudiants en DUT et licences professionnelles. Les résidences CROUS Saulcy, Bridoux et Verlaine accueillent les étudiants boursiers, les autres se logent en colocation ou en studio privé.</p>
+<p>Les zones de logement étudiant prioritaires se concentrent au Sablon (proximité campus), à Queuleu (résidences récentes), à Plantières (colocations en pavillons divisés), au Centre-ville (studios bourgeois divisés en T1 étudiants) et autour de la gare TGV de Metz-Ville (résidences étudiantes type Studéa, Nemea, Estudines).</p>
+<h3>Vecteurs spécifiques aux logements étudiants</h3>
+<p>Les studios et T1 étudiants présentent quatre vecteurs d'introduction documentés. Premier vecteur, la rotation locative annuelle : matelas et sommiers réutilisés d'un locataire à l'autre sans inspection ni traitement préventif. Deuxième vecteur, les valises et cartons de déménagement : transport depuis le logement parental ou depuis une précédente résidence étudiante elle-même infestée. Troisième vecteur, le mobilier d'occasion acquis sur Le Bon Coin, Vinted ou en brocante (matelas, canapés convertibles, fauteuils tapissés). Quatrième vecteur, la vie en colocation : un colocataire infesté contamine rapidement les autres chambres et les espaces communs.</p>
+<p>Sur 2025, j'ai traité 31 logements étudiants à Metz. 20 sur 31 présentaient une infestation rapportée par valise depuis un précédent logement étudiant ou un séjour familial. 7 sur 31 venaient d'achats d'occasion. 4 sur 31 résultaient d'une contamination de colocation.</p>
+<h3>Spécificités techniques du traitement studios étudiants</h3>
+<p>Les studios et T1 étudiants présentent une configuration très favorable au traitement thermique HUGETRI400. Petite surface (16 à 30 m² typique), faible mobilier, peu d'éléments thermosensibles, absence de cuisine équipée complexe dans la majorité des cas. Le traitement complet d'un studio prend 4 à 5 h, devis 988 € à 1 188 €. C'est le tarif minimum de mon catalogue d'intervention messin.</p>
+<p>L'intervention peut être planifiée pendant les heures de cours de l'étudiant, ce qui évite tout impact sur sa scolarité. Le soir même, le studio est récupéré, l'étudiant peut y dormir. Aucun délai toxicologique, aucun produit chimique, aucun résidu.</p>
+<h3>Aspects juridiques pour les locations étudiantes</h3>
+<p>Pour les studios et T1 étudiants à Metz, la répartition de la charge dépend du type de bail. En location classique (bail meublé ou nu), le bailleur prend en charge si l'infestation est antérieure à l'entrée du locataire. En résidence universitaire CROUS Saulcy, Bridoux ou Verlaine, le CROUS Lorraine est le bailleur et prend en charge sur signalement écrit. En résidences étudiantes privées (Studéa, Nemea, Estudines), le gestionnaire prend en charge les parties communes et les chambres en cas d'infestation collective ou avec antériorité documentée.</p>
+<p>Mon attestation CertiBiocide #FR-57-2022 est systématiquement acceptée par le CROUS Lorraine, par les gestionnaires de résidences étudiantes privées et par les bailleurs particuliers. Elle constitue le justificatif officiel pour toute démarche de remboursement par le bailleur ou par l'assurance habitation étudiante.</p>
+<div class="expert-quote">
+<p class="eq-text">Sur Metz, ma logique d'intervention est strictement guidée par le type de logement à traiter. Un studio étudiant, un pavillon mitoyen ou une chambre d'hôtel ne se traitent ni avec le même calibrage thermique, ni avec la même gestion des voisins, ni avec la même remise documentaire. Cette approche par typologie est ce qui distingue une intervention professionnelle CertiBiocide d'un simple passage générique.</p>
+<div class="eq-author">
+<div class="eq-av">KK</div>
+<div>
+<div>Konrad Kumolka Technicien thermique</div>
+<div class="eq-role">CertiBiocide #FR-57-2022 · Moselle (57) Depuis 2022</div>
+</div>
+</div>
+</div>
+<h2>Résidences seniors et EHPAD : protocoles et obligations sanitaires</h2>
+<p>Les résidences seniors autonomes et les EHPAD représentent une part minoritaire mais critique de mes interventions messines (environ 2 % en volume mais avec un enjeu sanitaire et réputationnel majeur). L'agglomération messine compte plusieurs EHPAD publics et privés, ainsi que des résidences services seniors récentes.</p>
+<h3>Spécificités du public résident</h3>
+<p>Les résidents âgés présentent des facteurs de vulnérabilité accrus face aux punaises de lit. Premier facteur, les réactions cutanées aux piqûres sont souvent plus marquées et persistantes (immunité diminuée, peau plus fine, cicatrisation lente). Deuxième facteur, la confusion fréquente avec d'autres causes dermatologiques (allergies, eczéma sénile, prurit gériatrique) retarde le diagnostic. Troisième facteur, la mobilité réduite limite la capacité du résident à inspecter lui-même son matelas, ses plinthes et son mobilier.</p>
+<p>Sur les EHPAD messins, j'ai constaté en 2025 plusieurs cas où l'infestation avait été rapportée à la direction par les familles plutôt que par les résidents eux-mêmes. Le délai moyen entre les premières piqûres et le signalement à la direction de l'établissement est typiquement de 4 à 5 semaines, soit nettement plus long que la moyenne grand public.</p>
+<h3>Obligations sanitaires des établissements</h3>
+<p>Les EHPAD et résidences services seniors sont des établissements recevant du public (ERP) soumis à des obligations sanitaires renforcées. Le code de la santé publique impose à la direction d'assurer un environnement exempt de nuisibles. En cas d'infestation avérée, l'établissement doit traiter sans délai et conserver la traçabilité des interventions (attestations professionnelles, plans de traitement, calendrier).</p>
+<p>Les Agences Régionales de Santé (ARS Grand Est) peuvent être sollicitées par les familles en cas de manquement répété de l'établissement. Une intervention thermique professionnelle avec attestation CertiBiocide #FR-57-2022 constitue la réponse adaptée à ces obligations.</p>
+<h3>Protocole d'intervention en EHPAD</h3>
+<p>L'intervention thermique HUGETRI400 en EHPAD ou résidence seniors suit un protocole spécifique. Première étape, identification des chambres concernées par la direction et le médecin coordonnateur. Deuxième étape, transfert temporaire des résidents vers une chambre tampon ou vers la salle commune pendant la durée de l'intervention (6 à 8 h selon le nombre de chambres traitées simultanément). Troisième étape, retrait des médicaments thermosensibles (insulines, certains anti-cancéreux, vaccins en stock pharmacie de l'étage) et des appareils médicaux fragiles. Quatrième étape, traitement HUGETRI400 sur l'aile concernée (jusqu'à 6 chambres simultanées selon configuration).</p>
+<p>Avantage majeur du thermique sur le chimique en EHPAD : aucun délai toxicologique. Les résidents peuvent réintégrer leur chambre dès la fin de la ventilation (30 minutes), sans risque pour leur santé déjà fragilisée. Aucun résidu chimique, aucune odeur persistante.</p>
+<h3>Devis pour interventions EHPAD et résidences seniors</h3>
+<p>Pour les EHPAD et résidences seniors messins, je propose une grille tarifaire dégressive selon le nombre de chambres traitées simultanément. Une chambre individuelle isolée : 988 € à 1 188 €. Pack de 3 à 5 chambres mitoyennes traitées le même jour : 750 € par chambre en moyenne. Aile complète (10 à 15 chambres) : tarif négocié sur devis.</p>
+<p>L'attestation CertiBiocide remise à la direction de l'établissement constitue la pièce justificative officielle pour les inspections ARS, pour les communications aux familles et pour les éventuels recours par les résidents ou leurs ayants droit.</p>
+<h2>Colocations et meublés Airbnb : tourisme messin et locations courte durée</h2>
+<p>Les colocations et meublés Airbnb concentrent environ 4 % de mes interventions messines mais constituent un enjeu économique majeur pour les hôtes et gérants concernés. Une seule alerte voyageur peut entraîner le blocage temporaire d'une annonce, des annulations en cascade et des avis négatifs durables.</p>
+<h3>Le tourisme messin et la location courte durée</h3>
+<p>Metz attire un flux touristique régulier (centre culturel Metz, marchés de Noël messins parmi les plus réputés de France, patrimoine historique de la Lorraine impériale, gastronomie). À cela s'ajoute le tourisme d'affaires lié aux groupes industriels mosellans, à l'Université de Lorraine et aux institutions régionales. Les locations courte durée se concentrent au Centre-ville (rue Serpenoise, place Saint-Louis, Outre-Seille, quartier Pontiffroy), à Devant-les-Ponts et autour de la gare TGV de Metz-Ville.</p>
+<p>Les meublés Airbnb messins accueillent typiquement des séjours de 2 à 5 nuits pour le tourisme de loisirs et de 1 à 3 semaines pour les missions professionnelles. Cette rotation rapide multiplie les vecteurs d'introduction des punaises : valises arrivant de toute l'Europe, France, Allemagne, Luxembourg, Belgique, et plus largement du monde entier via la gare TGV directe vers Paris et Francfort.</p>
+<h3>Vecteurs spécifiques aux meublés Airbnb</h3>
+<p>Les vecteurs documentés en location courte durée sont au nombre de quatre. Premier vecteur, les valises voyageurs : arrivée d'un voyageur précédemment hébergé en hôtel ou meublé infesté. Deuxième vecteur, le linge de lit non lavé à 60 °C ou plus entre deux réservations (vapeur d'un fer ne suffit pas). Troisième vecteur, les coussins décoratifs et plaids non remplacés ni traités entre deux séjours. Quatrième vecteur, l'absence d'inspection systématique des matelas, sommiers et plinthes entre deux locations.</p>
+<p>Sur 2025, j'ai traité 5 meublés Airbnb messins. 3 sur 5 résultaient d'une importation par valise voyageur, identifiée a posteriori grâce au signalement du voyageur suivant. 2 sur 5 venaient d'une contamination depuis une copropriété mitoyenne via gaines partagées.</p>
+<h3>Protocole d'intervention express pour Airbnb</h3>
+<p>Pour les meublés Airbnb messins, je propose un protocole d'intervention express compatible avec les contraintes de réservation. Appel le matin, intervention dans la journée, meublé livré le soir même propre, traité, attestation CertiBiocide remise par mail dans la foulée. Cette réactivité est critique : un meublé bloqué 48 h en plein week-end de marché de Noël peut générer plusieurs centaines d'euros de pertes en réservations annulées.</p>
+<p>Le traitement HUGETRI400 sur un meublé T2 ou T3 prend 5 à 7 h. Devis 1 188 € à 1 488 € selon surface. L'attestation CertiBiocide #FR-57-2022 est immédiatement transmissible aux plateformes Airbnb, Booking, Abritel pour rouvrir l'annonce, rassurer les voyageurs suivants et documenter l'intervention en cas de litige.</p>
+<h3>Cas particulier des colocations</h3>
+<p>Les colocations messines (étudiantes, jeunes actifs, profils mixtes) concentrent un risque spécifique : la contamination croisée entre chambres via les espaces communs (salon, cuisine, salle de bain). Quand un colocataire est infesté, les autres le sont souvent en quelques semaines, même sans contact direct entre les chambres. Le traitement doit obligatoirement couvrir l'intégralité du logement, pas seulement la chambre initialement touchée.</p>
+<p>Pour une colocation T4 ou T5 messine (Sablon, Plantières, Centre-ville), prévoir 7 à 9 h de traitement, devis 1 588 € à 1 988 €. La répartition du coût entre colocataires se négocie selon le bail (solidaire ou non) et le profil de l'infestation initiale.</p>
+<h2>Témoignages clients à Metz</h2>
+<p>Voici quatre retours récents de clients metzois. Prénoms anonymisés, contextes réels.</p>
+<div class="avis-grid"><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«J'ai découvert des piqûres en ligne sur mes avant-bras au réveil. Trois nuits de suite. J'ai cherché sur internet, j'ai trouvé des taches noires en grappe sur mon sommier. J'ai appelé Konrad un mardi matin. Il est venu le mercredi en journée pendant que j'étais en cours sur le campus. Une intervention de 4 h, j'ai dormi chez une amie. Le soir même je rentrais. Plus aucune piqûre depuis trois mois. L'attestation a été acceptée par mon proprio sans la moindre discussion.»</p><div class="avis-author"><div class="avis-av av-blue">CB</div><div class="avis-info"><div class="avis-name">Camille B.</div><div class="avis-ville">📍 Metz</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Mission de quatre mois à Metz. Après trois semaines dans mon meublé du Centre-ville, j'ai eu des piqûres en ligne sur le bras gauche au réveil. J'ai pensé à des moustiques. Au bout d'une semaine, j'ai trouvé une punaise vivante sur le drap. Appel à Konrad le jeudi soir. Intervention le vendredi en journée pendant que j'étais en réunion sur site. Le soir je rentrais, plus rien depuis. Mon employeur a pris en charge sur attestation officielle, le bailleur du meublé a aussi été responsabilisé.»</p><div class="avis-author"><div class="avis-av av-red">PM</div><div class="avis-info"><div class="avis-name">Pierre M.</div><div class="avis-ville">📍 Metz</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Une voyageuse m'a alertée par message le dimanche soir suite à des piqûres sur ses bras. Mes deux annonces sur le centre de Metz étaient menacées de blocage par la plateforme. J'ai appelé Konrad lundi 7 h. Intervention le lundi après-midi sur les deux appartements simultanément. Attestation CertiBiocide envoyée à la plateforme dans la foulée. Mes annonces sont restées ouvertes, aucune annulation, aucun avis négatif. Sans cette réactivité, je perdais une saison entière de réservations.»</p><div class="avis-author"><div class="avis-av av-dark">SH</div><div class="avis-info"><div class="avis-name">Sophie H.</div><div class="avis-ville">📍 Metz</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Retour d'un voyage de trois semaines en Asie du Sud-Est. Trois semaines plus tard, ma femme se plaint de démangeaisons nocturnes sur le bras et le cou. J'ai mis deux semaines avant de comprendre. Quand j'ai trouvé une mue translucide derrière la tête de lit, j'ai compris. Konrad a traité toute la maison y compris la chambre d'amis et le salon par précaution. 9 heures de chauffe sur 140 m². Plus aucune trace depuis huit mois. L'attestation a été utile pour mon assurance habitation qui a pris en charge une partie du coût.»</p><div class="avis-author"><div class="avis-av av-green">JR</div><div class="avis-info"><div class="avis-name">Jean R.</div><div class="avis-ville">📍 Metz</div><div class="avis-source">Avis Google vérifié</div></div></div></div></div>
+<h2>Hôtellerie professionnelle messine : protocoles CertiBiocide et confidentialité</h2>
+<p>L'hôtellerie professionnelle représente environ 8 % de mes interventions messines. Le secteur cumule des enjeux de réputation (avis TripAdvisor, Booking, Google), des obligations sanitaires (ERP, code du tourisme) et des contraintes opérationnelles (rotations chambres, taux d'occupation). Mon agrément CertiBiocide #FR-57-2022 me positionne comme prestataire de référence pour plusieurs établissements messins.</p>
+<h3>Le parc hôtelier messin</h3>
+<p>L'agglomération messine compte plusieurs dizaines d'hôtels classés (de 1 à 5 étoiles) et plusieurs établissements indépendants ou hôtels boutique. La concentration hôtelière se situe au Centre-ville (proximité gare TGV de Metz-Ville et patrimoine historique), à Devant-les-Ponts (établissements d'affaires), autour des zones d'activité périphériques (hôtels d'étape pour cadres en mission) et près de l'aéroport Metz-Nancy-Lorraine. La clientèle se répartit entre tourisme de loisirs (week-ends, marchés de Noël), tourisme d'affaires (clientèle française, allemande, luxembourgeoise) et clientèle ferroviaire en escale TGV.</p>
+<h3>Vecteurs spécifiques à l'hôtellerie</h3>
+<p>L'hôtellerie messine cumule trois vecteurs principaux d'introduction des punaises de lit. Premier vecteur, les valises voyageurs en provenance d'autres établissements infestés (parfois à plusieurs centaines ou milliers de kilomètres). Deuxième vecteur, le linge de lit traité en blanchisserie externe sans contrôle thermique strict (les blanchisseries professionnelles lavent à 90 °C minimum, ce qui élimine punaises et œufs, mais le transport et le stockage avant repose peuvent recontaminer). Troisième vecteur, le mobilier de chambre : matelas, sommiers, têtes de lit capitonnées, fauteuils, ces éléments offrent des refuges multiples et résistent mal aux traitements chimiques répétés.</p>
+<p>Sur 2025, j'ai traité 11 chambres d'hôtellerie messine, réparties sur 4 établissements distincts. Tous les cas ont été détectés rapidement (1 à 5 jours après l'arrivée d'une nouvelle clientèle), grâce à des protocoles de gouvernement interne et à la formation des équipes house-keeping aux signes typiques (taches noires sur draps, mues translucides, piqûres signalées par voyageurs).</p>
+<h3>Protocole d'intervention hôtelière confidentiel</h3>
+<p>Pour les établissements hôteliers messins, je propose un protocole d'intervention strictement confidentiel. Premier point, intervention en semaine en journée pendant les heures de moindre occupation. Deuxième point, fermeture temporaire des chambres concernées sans communication publique (reclassement clientèle vers autres chambres). Troisième point, traitement HUGETRI400 sur 4 à 8 chambres simultanément selon la configuration de l'établissement. Quatrième point, remise de l'attestation CertiBiocide #FR-57-2022 directement à la direction, sans communication aux clients sauf demande expresse.</p>
+<p>Avantage hôtellerie du thermique HUGETRI400 sur le chimique. Première reprise commerciale immédiate après ventilation 30 minutes, contre 4 à 6 h obligatoires pour un traitement chimique avec délais toxicologiques. Aucune odeur résiduelle dans la chambre. Aucun risque sanitaire pour la clientèle suivante. Garantie d'éradication en un passage, contre 2 à 3 passages chimiques pour un résultat équivalent.</p>
+<h3>Tarification hôtellerie</h3>
+<p>Pour les chambres d'hôtellerie messine, tarif unitaire dégressif selon volume traité. Une chambre isolée : 988 €. Pack de 3 à 5 chambres traitées le même jour : 750 € par chambre. Étage complet (8 à 12 chambres) : tarif négocié sur devis. Contrat annuel de prévention avec inspection trimestrielle : devis personnalisé selon nombre de chambres et fréquence souhaitée.</p>
+<p>Pour les groupes hôteliers exploitant plusieurs établissements en Moselle (Metz, Thionville, Sarreguemines, Forbach, Saint-Avold, Sarrebourg), je propose un contrat-cadre avec tarif unique sur l'ensemble des sites. Cette mutualisation permet une réactivité maximale et une gestion centralisée des attestations CertiBiocide.</p>
+<h2>HLM bailleurs sociaux et logements transfrontaliers Luxembourg</h2>
+<p>La huitième catégorie regroupe deux profils de logements aux logiques distinctes mais souvent croisées sur Metz et la Moselle : les HLM gérés par les bailleurs sociaux (Moselis, Présence Habitat 57, Batigère, Logiest, ICF Habitat) et les logements occupés par des frontaliers travaillant au Luxembourg.</p>
+<h3>HLM des grands ensembles messins</h3>
+<p>Les HLM représentent 18 % de mes interventions messines, principalement dans les grands ensembles de Borny et Bellecroix, ainsi que dans les opérations plus récentes du Sablon, de Plantières et de la périphérie. Les bailleurs sociaux mosellans Moselis (premier bailleur social du département), Présence Habitat 57, Batigère, Logiest et ICF Habitat gèrent ensemble plusieurs dizaines de milliers de logements sur l'agglomération messine.</p>
+<p>La typologie HLM messine présente des caractéristiques techniques spécifiques. Cloisons fines en plâtre, conduits techniques verticaux partagés (gaines électriques, gaines plomberie, ventilation collective, vide-ordures dans certaines tours anciennes), planchers en béton avec faux planchers techniques, plinthes basses standards. La propagation entre logements voisins, du dessus, du dessous et du même palier, est documentée à grande vitesse via ces conduits.</p>
+<p>Sur Borny et Bellecroix en 2025, j'ai constaté plusieurs séquences en grappes : un logement initial, puis 2 à 4 voisins infestés en moins de huit semaines. Le bailleur social doit absolument être alerté dès le premier signalement par le locataire pour déclencher une inspection coordonnée des logements adjacents. L'attestation CertiBiocide remise au locataire est ensuite transmise au bailleur pour pièce justificative et déclencheur de la prise en charge.</p>
+<h3>Procédure de signalement au bailleur social</h3>
+<p>Pour les locataires HLM messins, la procédure de signalement suit cinq étapes. Première étape, signalement écrit au bailleur (lettre recommandée avec accusé de réception ou via portail locataire en ligne) décrivant les symptômes (piqûres, traces, mues, insectes vivants). Deuxième étape, demande explicite de prise en charge en application de la loi ELAN du 23 novembre 2018 et du décret décence du 30 janvier 2002. Troisième étape, attente de la réponse du bailleur (légalement, sous 8 jours pour un logement collectif). Quatrième étape, en cas de carence du bailleur, saisine de la Commission départementale de conciliation (CDC) ou directement de la juridiction compétente. Cinquième étape, intervention thermique avec attestation CertiBiocide opposable.</p>
+<p>Mon attestation CertiBiocide #FR-57-2022 est systématiquement acceptée par Moselis, Présence Habitat 57, Batigère, Logiest et ICF Habitat comme justificatif d'intervention conforme. Elle documente la méthode utilisée (thermique HUGETRI400 à 58,8 °C), le périmètre traité, la date d'intervention et l'identité du technicien certifié.</p>
+<h3>Logements transfrontaliers Luxembourg</h3>
+<p>La Moselle compte environ 100 000 travailleurs frontaliers transitant quotidiennement vers le Grand-Duché de Luxembourg, principalement via les gares de Thionville, Hettange-Grande et Audun-le-Tiche. Une part importante de ces frontaliers réside à Metz et dans son agglomération, profitant de la liaison TER directe Metz-Luxembourg et de la gare TGV de Metz-Ville pour les trajets occasionnels vers Luxembourg-Ville.</p>
+<p>Cette mobilité quotidienne crée des vecteurs spécifiques d'introduction des punaises de lit. Premier vecteur, l'hébergement professionnel temporaire au Luxembourg (hôtels, meublés, chambres d'hôtes) pour les frontaliers en mission de plusieurs jours sur place. Deuxième vecteur, les espaces collectifs de transport (rames TER, trains CFL, bus transfrontaliers) où les valises et sacs côtoient ceux d'autres voyageurs européens. Troisième vecteur, les achats de mobilier d'occasion ou neuf au Luxembourg ou en Sarre allemande (rapportés par camion ou utilitaire personnel).</p>
+<p>Sur Metz en 2025, j'ai identifié 8 cas de logements de frontaliers contaminés via l'un de ces vecteurs. Sur ces 8 cas, 5 résultaient d'un séjour professionnel au Luxembourg (hôtel d'affaires luxembourgeois infesté), 2 d'un achat de mobilier d'occasion à Luxembourg-Ville, 1 d'une contamination en train CFL.</p>
+<h3>Conseils prévention pour frontaliers Luxembourg</h3>
+<p>Pour limiter le risque, je recommande aux frontaliers messins quatre mesures de prévention. Première mesure, inspection systématique de la valise au retour de mission (zip, doublure intérieure, poignées) avant ouverture dans le logement. Deuxième mesure, lavage immédiat à 60 °C minimum de tous les vêtements rapportés (programme intensif machine, séchage 30 minutes minimum). Troisième mesure, stockage de la valise vide dans le garage ou la cave plutôt que dans la chambre ou un placard chauffé. Quatrième mesure, à la moindre suspicion (piqûres en ligne au réveil, taches noires sur drap), appel immédiat au 06 52 90 46 12, intervention sous 24 h avec attestation CertiBiocide #FR-57-2022 utilisable pour démarche assurance habitation française et luxembourgeoise selon le contrat.</p>
+<h2>Compléments pratiques pour votre logement à Metz</h2>
+<h3>Les 7 signes qui confirment une infestation de punaises de lit</h3>
+<p>Ces 7 signes permettent de confirmer la présence de punaises de lit et de les distinguer d'autres insectes courants en Moselle : moustiques, puces, acariens. Inspectez votre logement avec une lampe torche dans l'ordre suivant.</p>
+<p><strong>Signe numéro 1 : piqûres en ligne ou en grappe au réveil.</strong> Caractéristiques : groupées par 3 (souvent décrites comme petit-déjeuner, déjeuner, dîner) sur les zones exposées pendant le sommeil : bras, cou, épaules, mollets. Persistent 3 à 7 jours, contrairement aux piqûres de moustiques (24 à 48 h). Les piqûres de puces se concentrent sur les chevilles et les jambes basses, jamais sur les bras ou le cou.</p>
+<p><strong>Signe numéro 2 : taches noires de déjections.</strong> Points noirs de 1 à 2 mm sur le matelas, le sommier, les plinthes ou les baguettes de parquet. S'incrustent dans les fibres du tissu, impossibles à effacer avec un chiffon humide. Distinguez-les des taches de rouille par leur disposition en traînées irrégulières et leur composition (sang digéré).</p>
+<p><strong>Signe numéro 3 : mues translucides (exuvies).</strong> Les punaises muent 5 fois avant l'âge adulte. Leurs peaux vides, translucides et rigides comme du papier de soie, s'accumulent dans les coutures du matelas et sous les étiquettes. Taille d'un grain de riz. Inspecter avec une loupe ou l'appareil photo du téléphone en zoom maximal.</p>
+<p><strong>Signe numéro 4 : odeur douceâtre et écœurante.</strong> Une infestation active dégage une odeur sucrée, parfois comparée à la framboise mûre ou à la coriandre fraîche. Peu perceptible en début d'infestation, elle devient forte et persistante dans la chambre en cas de population importante (plus de 100 individus).</p>
+<p><strong>Signe numéro 5 : traces de sang sur les draps.</strong> Petites taches rougeâtres ou brunâtres sur les draps, les taies d'oreiller ou les housses de couette, signe que vous avez roulé sur une punaise gorgée pendant la nuit. Différent des taches de maquillage ou de produit cosmétique par leur forme irrégulière et leur disposition aléatoire sur le linge.</p>
+<p><strong>Signe numéro 6 : insectes visibles à l'œil nu.</strong> 4 à 7 mm, brun rougeâtre, ovales et aplatis à jeun. Après un repas de sang, ronds et rouge foncé. Cherchez dans les coutures et les rabats du matelas, sous les étiquettes, dans les rainures du cadre de lit, et derrière la tête de lit. Actifs la nuit, ils se cachent le jour dans les recoins sombres.</p>
+<p><strong>Signe numéro 7 : œufs blancs nacrés.</strong> 1 mm, blanc brillant, collés par une colle naturelle dans les recoins inaccessibles : sous les étiquettes du matelas, dans les fissures du bois, dessous des tiroirs, derrière les plinthes décollées. Leur présence confirme une infestation active avec reproduction en cours.</p>
+<h3>Méthode HUGETRI400 : déroulé d'intervention par type de logement</h3>
+<p>La technologie HUGETRI400, développée exclusivement par Le Congélo Thermique, chauffe l'intégralité de votre logement à 58,8 °C de façon homogène pendant 6 à 11 heures selon la surface et le type de bâti. Voici le déroulé précis adapté à chaque catégorie de logement mosellan.</p>
+<p><strong>Étape 1 : appel et devis gratuit sous 2 heures.</strong> Vous appelez le 06 52 90 46 12. J'évalue votre situation par téléphone (type de logement, surface, ancienneté de l'infestation, signes constatés). Je vous communique un devis fixe avant intervention. Aucun frais caché, aucun supplément non annoncé. Pour les copropriétés, je peux échanger directement avec le syndic ou le bailleur si vous me transmettez ses coordonnées.</p>
+<p><strong>Étape 2 : planification sous 24 à 48 heures.</strong> Intervention programmée selon vos disponibilités. Pour les meublés Airbnb, locations courte durée et hôtellerie professionnelle, le jour même est souvent possible quand les enjeux de réservation sont critiques. Pour les EHPAD et résidences seniors, créneau négocié avec la direction et le médecin coordonnateur. Pour les communes rurales du Pays de Sarrebourg, créneau dédié en journée complète.</p>
+<p><strong>Étape 3 : préparation minimaliste.</strong> Pas besoin de vider le logement. Pas besoin d'emballer vos vêtements ni de démonter vos meubles. Checklist personnalisée envoyée la veille : retirer bougies, vinyles, plantes vivantes, animaux, médicaments thermosensibles, aliments fragiles, instruments de musique en bois précieux. C'est tout. Cette préparation minimaliste constitue un avantage majeur sur le chimique qui exige souvent un emballage complet du logement.</p>
+<p><strong>Étape 4 : installation HUGETRI400 et sondes thermiques.</strong> J'installe la machine HUGETRI400 et positionne des capteurs de température dans chaque pièce (chambres, salon, cuisine, salle de bain, placards, dressing). La machine démarre. Vous quittez le logement avec les enfants, les animaux et les éléments thermosensibles. Vous pouvez vaquer à vos occupations habituelles pendant la durée du traitement.</p>
+<p><strong>Étape 5 : 58,8 °C pendant 6 à 11 heures en continu.</strong> La chaleur pénètre dans tous les matériaux : matelas, sommiers, parquets, plinthes, moulures, cheminées d'origine, gaines techniques accessibles. Adultes, larves, nymphes et œufs sont éliminés à 100 %. Je surveille les sondes en continu depuis l'extérieur via télésuivi numérique. Adaptation en temps réel du calibrage selon les retours de température.</p>
+<p><strong>Étape 6 : retour le soir même.</strong> 30 minutes de ventilation et vous récupérez votre logement. Aucun délai toxicologique. Aucun résidu chimique. Vous dormez chez vous le soir même. Pour l'hôtellerie professionnelle, les chambres sont relouables immédiatement après la ventilation.</p>
+<p><strong>Étape 7 : attestation officielle CertiBiocide #FR-57-2022.</strong> Rapport d'intervention remis immédiatement. Document opposable au syndic, au bailleur privé, au bailleur social (Moselis, Présence Habitat 57, Batigère, Logiest, ICF Habitat), à votre assurance habitation et aux plateformes de location courte durée si vous êtes hôte (Airbnb, Booking, Abritel).</p>
+<h3>Cadre juridique : loi ELAN, décret décence et obligations en Moselle</h3>
+<p>La législation française encadre précisément la prise en charge des infestations de punaises de lit dans les logements loués. Plusieurs textes s'appliquent et leur articulation est essentielle pour identifier qui paie le traitement à Metz, Thionville, Sarreguemines, Forbach, Saint-Avold ou Sarrebourg.</p>
+<p><strong>Loi ELAN du 23 novembre 2018.</strong> Cette loi pour l'évolution du logement, de l'aménagement et du numérique impose explicitement au bailleur l'obligation de fournir un logement exempt de toute infestation d'espèces nuisibles ou parasites. La punaise de lit est nommément concernée. Le décret d'application précise les modalités de mise en œuvre de cette obligation.</p>
+<p><strong>Décret décence du 30 janvier 2002 modifié.</strong> Ce décret définit les caractéristiques du logement décent que le bailleur doit fournir. Depuis sa modification, l'absence d'infestation de nuisibles est une condition explicite de décence. Un logement infesté à l'entrée du locataire ne respecte pas le critère de décence.</p>
+<p><strong>Articulation pratique des responsabilités.</strong> Pour identifier qui prend en charge le traitement, il faut établir si l'infestation est antérieure ou postérieure à l'entrée du locataire. Si antérieure (infestation déjà présente lors de l'état des lieux d'entrée ou signalée dans les semaines suivant l'emménagement), le bailleur prend en charge intégralement. Si postérieure et imputable au locataire (importation par voyage documenté, achat d'occasion, négligence prouvée), le locataire prend en charge.</p>
+<p><strong>En cas de désaccord.</strong> Le locataire peut saisir la Commission départementale de conciliation (CDC) Moselle, gratuite et accessible sans avocat. La CDC tente une médiation entre locataire et bailleur. En cas d'échec de la conciliation, recours possible devant le tribunal judiciaire de Metz, Thionville ou Sarreguemines selon la localisation du logement.</p>
+<p><strong>Cas particulier des HLM.</strong> Les bailleurs sociaux mosellans (Moselis, Présence Habitat 57, Batigère, Logiest, ICF Habitat) sont soumis aux mêmes obligations que les bailleurs privés. La procédure de signalement passe par lettre recommandée ou portail locataire. Le bailleur social dispose légalement de 8 jours pour répondre en cas de logement collectif.</p>
+<p><strong>Cas particulier des copropriétés.</strong> Pour les parties communes (cages d'escalier, paliers, locaux poubelle, gaines techniques), la copropriété prend en charge sur décision d'assemblée générale ordinaire ou extraordinaire. Le syndic peut convoquer une AG extraordinaire en urgence si plusieurs lots sont touchés simultanément. Le coût peut être mutualisé entre copropriétaires sur décision votée.</p>
+<p><strong>Mon attestation CertiBiocide #FR-57-2022 dans tous les cas.</strong> Mon attestation officielle constitue la pièce justificative principale pour toutes les démarches : recours bailleur, demande d'indemnisation assurance, déclaration plateforme location courte durée, traçabilité ARS pour ERP, communication aux familles en EHPAD, dossier de réclamation employeur pour les frontaliers en mission.</p>
+<h3>Prévention par type de logement : les bonnes pratiques mosellanes</h3>
+<p>La prévention reste la mesure la plus efficace et la moins coûteuse contre les punaises de lit. Voici les bonnes pratiques par grande catégorie de logement mosellan.</p>
+<p><strong>Pour les appartements en copropriété (immeubles bourgeois, copropriétés ouvrières).</strong> Inspectez régulièrement les coutures de matelas, derrière les plinthes hautes et les rainures de parquet. Au moindre signe (taches noires, mues), prévenez immédiatement le syndic et vos voisins de palier. La prévention coordonnée est la seule protection efficace dans les copropriétés mitoyennes mosellanes.</p>
+<p><strong>Pour les maisons individuelles (pavillons résidentiels, maisons mosellanes).</strong> Inspectez systématiquement vos valises au retour de voyage international. Lavez à 60 °C minimum tous les vêtements rapportés. Stockez les valises vides dans le garage ou la cave plutôt que dans la chambre. Pour les achats de mobilier d'occasion (Le Bon Coin, Vinted, brocantes locales, Flohmarkt sarrois), inspection minutieuse avant transport et stockage 48 h dans le garage avant rentrer.</p>
+<p><strong>Pour les studios étudiants (Université de Lorraine, IUT, résidences CROUS).</strong> Vérifiez systématiquement le matelas, le sommier et les plinthes lors de l'état des lieux d'entrée. Photographiez tout signe suspect. Lavez immédiatement vos affaires rapportées des séjours en famille. Inspectez vos colocataires si la vie en colocation est partagée.</p>
+<p><strong>Pour les résidences seniors et EHPAD.</strong> Mise en place de protocoles de visite standardisés (inspection des sacs et bagages des visiteurs, lavage à 60 °C des vêtements personnels apportés par les familles). Formation du personnel house-keeping aux signes typiques. Inspection trimestrielle préventive des chambres avec attestation CertiBiocide.</p>
+<p><strong>Pour les meublés Airbnb et locations courte durée.</strong> Inspection systématique entre chaque réservation : matelas, sommiers, plinthes, prises électriques, derrière les têtes de lit. Lavage à 60 °C minimum de tout le linge entre voyageurs. Remplacement régulier des coussins décoratifs et plaids. Communication transparente avec les voyageurs en cas de doute.</p>
+<p><strong>Pour l'hôtellerie professionnelle.</strong> Formation continue des équipes house-keeping aux signes typiques. Inspection hebdomadaire des chambres. Contrat de prévention trimestriel avec inspection professionnelle. Procédure d'isolement immédiat des chambres en cas de signalement voyageur. Communication interne stricte sur les protocoles.</p>
+<p><strong>Pour les frontaliers Luxembourg et Sarre allemande.</strong> Inspection systématique de la valise au retour de mission avant ouverture dans le logement. Lavage immédiat à 60 °C minimum de tous les vêtements rapportés. Stockage de la valise vide dans le garage ou la cave. Vigilance accrue lors des achats de mobilier d'occasion outre-frontière.</p>
+<h3>Protocole après traitement : que faire dans les jours et semaines suivants ?</h3>
+<p>L'éradication par traitement thermique HUGETRI400 est garantie en un passage. Mais quelques bonnes pratiques post-intervention permettent de consolider durablement le résultat et de prévenir toute recontamination ultérieure.</p>
+<p><strong>Premières 48 heures après l'intervention.</strong> Aérez le logement intensivement (ouverture totale des fenêtres pendant au moins 2 heures). Lavez tout le linge de lit (draps, taies, housses) à 60 °C minimum, séchage 30 minutes minimum. Passez l'aspirateur soigneusement sur tous les sols, plinthes, recoins, dessous de meubles, en jetant immédiatement le sac d'aspirateur dans la poubelle extérieure.</p>
+<p><strong>Première semaine après l'intervention.</strong> Surveillez l'apparition de tout signe résiduel (piqûres, taches, mues). Le traitement HUGETRI400 élimine 100 % des populations en place, y compris les œufs, mais une recontamination externe reste théoriquement possible (par voisin, par valise non inspectée, par mobilier d'occasion non traité). Toute apparition de signe dans les 30 jours doit être signalée immédiatement au 06 52 90 46 12 pour intervention SAV gratuite.</p>
+<p><strong>Premier mois après l'intervention.</strong> Si vous avez identifié l'origine de l'infestation initiale (voisin, valise, mobilier), prenez les mesures correctives appropriées. Pour les voisins, alertez le syndic ou le bailleur pour faire inspecter et traiter les logements concernés. Pour les valises, lavez à 60 °C tout le contenu et stockez la valise vide dans le garage. Pour le mobilier d'occasion, traitez-le séparément ou jetez-le.</p>
+<p><strong>Premiers six mois après l'intervention.</strong> Réinstallez progressivement les éléments thermosensibles que vous aviez retirés (bougies, vinyles, plantes, médicaments fragiles). Inspectez régulièrement votre matelas, votre sommier et vos plinthes pour vérifier l'absence de tout signe de retour. Pour les hôtels, EHPAD et résidences seniors, contractualisez si nécessaire un suivi trimestriel avec inspection professionnelle.</p>
+<p><strong>Garantie SAV.</strong> En cas de retour documenté dans les 30 jours suivant l'intervention initiale, j'effectue une seconde intervention sans frais supplémentaire. Cette garantie couvre les cas exceptionnels où une population résiduelle aurait survécu (situations très rares avec HUGETRI400 mais possibles sur des configurations atypiques). Au-delà de 30 jours, l'intervention est facturée comme nouvelle intervention car le risque de recontamination externe devient prépondérant statistiquement.</p>
+<h3>Garantie d'éradication, SAV et engagements professionnels</h3>
+<p>L'engagement professionnel CertiBiocide #FR-57-2022 inclut plusieurs garanties explicites qui distinguent l'intervention HUGETRI400 d'une simple prestation de désinfestation chimique standard.</p>
+<p><strong>Garantie d'éradication en un passage.</strong> Le traitement thermique HUGETRI400 à 58,8 °C élimine 100 % des populations de punaises de lit présentes (adultes, larves, nymphes, œufs) en une seule intervention de 6 à 11 heures selon la surface et le type de bâti. Aucun second passage n'est nécessaire pour atteindre l'éradication, contrairement aux protocoles chimiques qui exigent typiquement 2 à 3 passages espacés de 14 à 21 jours.</p>
+<p><strong>Garantie SAV de 30 jours.</strong> En cas de retour documenté dans les 30 jours suivant l'intervention initiale, je réalise une seconde intervention sans frais supplémentaire. Cette garantie couvre les cas exceptionnels où une population résiduelle aurait survécu sur des configurations atypiques. Au-delà de 30 jours, le risque de recontamination externe (voisin, valise, mobilier) devient statistiquement prépondérant et justifie une nouvelle facturation.</p>
+<p><strong>Garantie d'absence de produit chimique.</strong> Aucun pyréthrinoïde, aucun néonicotinoïde, aucun perméthrine, aucune molécule active utilisée. Seule la chaleur sèche à 58,8 °C est utilisée, ce qui garantit l'absence de tout résidu chimique dans votre logement. Particulièrement critique pour les EHPAD, résidences seniors, logements avec enfants en bas âge, femmes enceintes, allergiques chimiques, animaux domestiques.</p>
+<p><strong>Garantie d'absence de délai toxicologique.</strong> Aucune attente de désorption chimique nécessaire. Vous récupérez votre logement 30 minutes après la fin du traitement, après simple ventilation. Aucun risque sanitaire pour vous, votre famille, vos animaux. Pour les hôtels, les chambres sont relouables immédiatement après la ventilation.</p>
+<p><strong>Garantie de compatibilité patrimoine ancien.</strong> Le traitement HUGETRI400 est compatible avec les boiseries d'époque, les parquets anciens à lattes larges, les moulures plâtrées, les cheminées en marbre, les enduits anciens, les pierres calcaires, les grès vosgiens, les colombages mosellans. Aucun dégât sur les éléments patrimoniaux. Adapté aux immeubles bourgeois mosellans en pierre de Jaumont, aux fermes lorraines en grès vosgien et aux maisons mosellanes traditionnelles.</p>
+<p><strong>Garantie d'attestation officielle CertiBiocide.</strong> Document officiel conforme à la réglementation française. Reconnu par tous les bailleurs publics et privés mosellans (Moselis, Présence Habitat 57, Batigère, Logiest, ICF Habitat). Reconnu par les assurances habitation pour démarches d'indemnisation. Reconnu par les plateformes de location courte durée (Airbnb, Booking, Abritel) pour réouverture d'annonces. Reconnu par l'ARS Grand Est pour traçabilité ERP.</p>
+<h3>Chiffres clés : interventions Le Congélo Thermique en Moselle 2025</h3>
+<p>Quelques chiffres pour situer l'activité Le Congélo Thermique sur le territoire mosellan en 2025. Ces données reflètent l'expérience cumulée de Konrad Kumolka, franchisé pour la Moselle depuis 2022 avec l'agrément CertiBiocide #FR-57-2022.</p>
+<p><strong>Volume d'interventions départementales.</strong> Plus de 345 interventions réalisées sur le département de la Moselle en 2025, réparties principalement sur Metz (130 interventions), Thionville (87), Forbach (62), Sarreguemines (56), Saint-Avold (38), Sarrebourg (32). À ce volume central s'ajoutent des interventions ponctuelles sur les communes secondaires (Yutz, Hayange, Behren-lès-Forbach, Stiring-Wendel, Creutzwald, etc.).</p>
+<p><strong>Délai moyen d'intervention.</strong> 24 à 48 heures entre l'appel initial et l'intervention pour 70 % des cas. Pour les meublés Airbnb et l'hôtellerie professionnelle avec enjeu de réservation critique, intervention possible le jour même dans 90 % des cas. Pour les communes rurales du Pays de Sarrebourg jusqu'à 30 km, intervention sous 72 heures.</p>
+<p><strong>Taux de succès en un passage.</strong> 99 % d'éradication confirmée à 30 jours après une seule intervention HUGETRI400. Le 1 % résiduel correspond à des configurations atypiques (très grands volumes, infestation extrêmement étendue déjà sur plusieurs étages d'une copropriété, recontamination externe rapide depuis voisin non traité). Ces cas font l'objet d'une seconde intervention au titre de la garantie SAV.</p>
+<p><strong>Répartition par type de logement.</strong> Sur l'ensemble des 345 interventions départementales 2025, la répartition par type de logement s'établit ainsi : appartements en copropriété 38 %, pavillons mitoyens et maisons individuelles 29 %, studios et meublés (étudiants, frontaliers, intérimaires) 18 %, hôtellerie professionnelle 6 %, HLM bailleurs sociaux 5 %, EHPAD et résidences seniors 2 %, colocations et Airbnb 2 %.</p>
+<p><strong>Vecteurs d'introduction documentés.</strong> Sur les cas où l'origine a pu être documentée (environ 70 % des interventions), la répartition est la suivante : valises voyageurs (retour de mission, vacances familiales) 32 %, achats de mobilier d'occasion 22 %, propagation depuis voisin mitoyen ou copropriété 18 %, séjours professionnels en hôtellerie infestée 14 %, importations transfrontalières (Luxembourg, Sarre allemande) 8 %, autres causes 6 %.</p>
+<p><strong>Profil des clients.</strong> Particuliers locataires 42 %, particuliers propriétaires occupants 28 %, gestionnaires de meublés et locations courte durée 12 %, bailleurs sociaux et privés 8 %, hôteliers professionnels 6 %, gestionnaires EHPAD et résidences seniors 4 %.</p>
+<p><strong>Avis et satisfaction.</strong> Note moyenne 4,9/5 sur l'ensemble des avis vérifiés Google et plateformes professionnelles. 96 % de clients recommandent Le Congélo Thermique à leur entourage. 57 % relancent un contrat de prévention pour les hôtels et EHPAD ayant fait appel une première fois.</p>
+<div class="villes-proches">
+<div class="vp-title">Konrad intervient aussi dans les communes voisines de la Moselle</div>
+<div class="vp-grid"><a class="vp-a" href="/blog/punaises-de-lit-logement-thionville/">Thionville</a><a class="vp-a" href="/blog/punaises-de-lit-logement-sarreguemines/">Sarreguemines</a><a class="vp-a" href="/blog/punaises-de-lit-logement-forbach/">Forbach</a><a class="vp-a" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/">Toute la Moselle (57)</a></div>
+</div>
+<h2>FAQ locale Metz</h2>
+<div class="article-faq">
+<div class="faq-title">Questions fréquentes punaises de lit par type de logement à Metz</div>
+<div class="fq"><div class="fq-q">Mon enfant étudie à l'Université de Lorraine campus Metz, quels risques punaises dans son studio ?<span class="fq-icon">+</span></div><div class="fq-a">Le risque est réel et documenté à Metz. Les résidences étudiantes du Sablon, de Queuleu et de Plantières connaissent une rotation locative très importante chaque rentrée, ce qui multiplie les vecteurs d'introduction (matelas réutilisés, valises, colocations). À la moindre piqûre en ligne au réveil ou trace noire sur le matelas, contactez Konrad au 06 52 90 46 12. Intervention sous 24 h, attestation CertiBiocide #FR-57-2022 opposable à la résidence ou au bailleur privé.</div></div>
+<div class="fq"><div class="fq-q">Le traitement thermique fonctionne-t-il dans les vieux immeubles bourgeois en pierre de Jaumont du Centre-ville ?<span class="fq-icon">+</span></div><div class="fq-a">Oui parfaitement. Les immeubles bourgeois fin XIXe et Belle Époque allemande du Centre-ville et de Devant-les-Ponts ont des boiseries d'époque, des parquets à lattes larges, des plinthes hautes moulurées et des cheminées d'origine qui offrent de nombreux refuges. La technologie HUGETRI400 monte l'ensemble du volume à 58,8 °C en 7 à 9 h selon la surface. Elle atteint tous les recoins sans démontage et sans aucun produit chimique. Compatible patrimoine ancien, sans dégât sur les boiseries, parquets ou moulures.</div></div>
+<div class="fq"><div class="fq-q">Mes voisins de copropriété à Borny ont des punaises, dois-je traiter mon logement aussi ?<span class="fq-icon">+</span></div><div class="fq-a">Recommandé en présence de signes même légers. Les copropriétés des années 60-80 de Borny et Bellecroix ont des conduits techniques verticaux partagés (gaines électriques, ventilation, vide-ordures) qui constituent des autoroutes pour les punaises. Inspectez votre logement à la lampe torche dans les coutures de matelas, derrière les plinthes et sur les prises électriques. Au moindre doute, appelez Konrad au 06 52 90 46 12. Intervention préventive ou curative, attestation CertiBiocide remise au syndic pour décision collective.</div></div>
+<div class="fq"><div class="fq-q">Combien coûte un traitement thermique punaises dans un studio étudiant à Metz ?<span class="fq-icon">+</span></div><div class="fq-a">Pour un studio ou T1 étudiant à Metz (16 à 30 m²), le tarif varie de 988 € à 1 188 €. C'est le tarif minimum de mon catalogue d'intervention messin. Intervention 4 à 5 h, planifiable pendant les heures de cours. Attestation CertiBiocide #FR-57-2022 systématiquement remise. Documentation acceptée par le CROUS Lorraine, par les résidences étudiantes privées (Studéa, Nemea, Estudines) et par les bailleurs particuliers.</div></div>
+<div class="fq"><div class="fq-q">Je suis frontalier et je travaille au Luxembourg, comment éviter de ramener des punaises ?<span class="fq-icon">+</span></div><div class="fq-a">Quatre règles à appliquer systématiquement. Premièrement, inspecter votre valise au retour de mission avant ouverture dans le logement (zip, doublure, poignées). Deuxièmement, laver immédiatement à 60 °C minimum tous les vêtements rapportés. Troisièmement, stocker la valise vide dans le garage ou la cave plutôt que dans la chambre. Quatrièmement, à la moindre suspicion (piqûres en ligne au réveil, taches noires sur drap), appelez Konrad au 06 52 90 46 12. Intervention sous 24 h, attestation CertiBiocide utilisable pour démarche assurance habitation française.</div></div>
+<div class="fq"><div class="fq-q">Les EHPAD et résidences seniors messins font-ils appel à vous régulièrement ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. Plusieurs établissements messins me confient leurs interventions ponctuelles ou contractualisent une prévention trimestrielle. Le protocole HUGETRI400 est particulièrement adapté aux EHPAD et résidences seniors car il n'engendre aucun délai toxicologique : les résidents peuvent réintégrer leur chambre dès la fin de la ventilation (30 minutes), sans risque pour leur santé fragilisée. Tarif dégressif selon le nombre de chambres traitées simultanément, devis sur demande à la direction de l'établissement.</div></div>
+<div class="fq"><div class="fq-q">Mon meublé Airbnb dans le Centre-ville a été signalé par un voyageur, comment réagir vite ?<span class="fq-icon">+</span></div><div class="fq-a">Réactivité critique. Appelez Konrad au 06 52 90 46 12 dès le signalement. Pour les Airbnb messins, je propose un protocole d'intervention express : appel le matin, intervention dans la journée, meublé livré le soir même propre, attestation CertiBiocide #FR-57-2022 transmise par mail dans la foulée. Cette attestation est immédiatement transmissible à Airbnb, Booking et Abritel pour rouvrir l'annonce, rassurer les voyageurs suivants et documenter l'intervention en cas de litige. Tarif 1 188 € à 1 488 € selon surface.</div></div>
+<div class="fq"><div class="fq-q">Que dit la loi sur la prise en charge des punaises de lit dans un logement loué à Metz ?<span class="fq-icon">+</span></div><div class="fq-a">La loi ELAN du 23 novembre 2018 et le décret décence du 30 janvier 2002 imposent au bailleur de fournir un logement exempt de nuisibles. En cas d'infestation antérieure à l'entrée du locataire, le bailleur prend en charge intégralement le traitement. En cas d'infestation imputable au locataire (importation par voyage, achat d'occasion), le locataire prend en charge. La preuve de l'antériorité repose sur l'état des lieux d'entrée et sur tout signalement écrit du locataire dans les semaines suivant son emménagement. Mon attestation CertiBiocide constitue le justificatif officiel.</div></div>
+<div class="fq"><div class="fq-q">Combien d'interventions Konrad réalise-t-il par an sur Metz ?<span class="fq-icon">+</span></div><div class="fq-a">Plus de 130 interventions sur l'agglomération messine en 2025. Principalement appartements en copropriété du Centre-ville (32 %), studios étudiants Université de Lorraine (24 %), HLM Borny et Bellecroix (18 %), maisons individuelles Queuleu Magny Plantières (12 %), hôtellerie professionnelle (8 %), Airbnb et colocations (4 %), EHPAD et résidences seniors (2 %). Délai moyen entre appel et intervention : 24 à 48 h. 57 interventions sur 130 livrées en moins de 48 h après le premier appel.</div></div>
+</div>
+</div><!-- fin article-body -->
+<!-- MAILLAGE INTERNE DIVERSIFIÉ -->
+<div class="article-maillage">
+<div class="ml-title">Pour aller plus loin Guides Moselle</div>
+<div class="ml-grid">
+<a class="ml-card" href="/blog/reconnaitre-punaises-de-lit-metz/">
+<div class="ml-type">Diagnostic</div>
+<div class="ml-title-card">Reconnaître punaises Metz</div>
+<div class="ml-desc">Les 7 signes</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/blog/prix-traitement-punaises-57/">
+<div class="ml-type">Guide prix</div>
+<div class="ml-title-card">Prix traitement Moselle 2026</div>
+<div class="ml-desc">Grille tarifaire complète</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/prestations/punaises-de-lit-metz/">
+<div class="ml-type">Prestation</div>
+<div class="ml-title-card">Traitement punaises Metz</div>
+<div class="ml-desc">Sous 24h à Metz</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+</div>
+</div>
+<!-- AUTEUR E-E-A-T -->
+<div class="author-box" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+<div class="author-av"><img alt="Konrad Kumolka" itemprop="image" src="https://lecongelothermique.fr/wp-content/uploads/2025/06/konrad.webp"/></div>
+<div>
+<div class="author-name" itemprop="name">Konrad Kumolka</div>
+<div class="author-role" itemprop="jobTitle">Technicien thermique certifié Moselle (57)</div>
+<div class="author-bio" itemprop="description">Konrad Kumolka, technicien certifié CertiBiocide, intervient dans tout le département de la Moselle (57). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Metz, Thionville, Sarreguemines et dans toutes les communes du 57.</div>
+<div class="author-certs">
+<span class="cert">CertiBiocide #FR-57-2022</span>
+<span class="cert">Certiphyto</span>
+<span class="cert">Franchisé Le Congélo Thermique depuis 2022</span>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<!-- CTA -->
+<div class="sb-cta">
+<div class="sb-top">
+<div class="sb-top-title">Intervention sous 24h <br/>à Metz</div>
+<div class="sb-top-sub">Devis gratuit · Réponse sous 2h</div>
+</div>
+<div class="sb-body">
+<div class="sb-avail"><span class="sb-dot"></span>Konrad disponible aujourd'hui</div>
+<div class="sb-name">Konrad Kumolka</div>
+<div class="sb-dept">CertiBiocide #FR-57-2022 · Moselle (57)</div>
+<a class="btn-call" href="tel:+33652904612">06 52 90 46 12</a>
+<a class="btn-devis" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/#devis-dept">Demander un devis gratuit</a>
+</div>
+</div>
+<!-- ARTICLES LIÉS DIVERSIFIÉS, JAMAIS CIRCULAIRES -->
+<div class="sb-related">
+<h3>Sur le même sujet</h3>
+<a class="sb-art" href="/notre-process-dinterventions/">
+<div class="sb-art-type">Processus</div>
+<div class="sb-art-title">Comment se déroule une intervention thermique</div>
+</a>
+<a class="sb-art" href="/faq-punaises-de-lit/">
+<div class="sb-art-type">FAQ complète</div>
+<div class="sb-art-title">35 questions sur les punaises de lit répondues</div>
+</a>
+<a class="sb-art" href="/blog/reconnaitre-punaises-de-lit-metz/">
+<div class="sb-art-type">Diagnostic</div>
+<div class="sb-art-title">Reconnaître punaises Metz</div>
+</a>
+<a class="sb-art" href="/blog/prix-traitement-punaises-57/">
+<div class="sb-art-type">Guide prix</div>
+<div class="sb-art-title">Prix traitement Moselle 2026</div>
+</a>
+<a class="sb-art" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/">
+<div class="sb-art-type">Page locale</div>
+<div class="sb-art-title">Konrad Kumolka Moselle (57)</div>
+</a>
+</div>
+</aside>
+</div>
+<footer>
+<p>© 2026 Le Congélo Thermique · <a href="/">Accueil</a> · <a href="/tarifs/">Tarifs</a> · <a href="/faq-punaises-de-lit/">FAQ</a> · <a href="/blog/">Blog</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+</footer>
+<script>
+document.querySelectorAll('.fq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling, open = a.classList.contains('vis');
+    document.querySelectorAll('.fq-a').forEach(x => x.classList.remove('vis'));
+    document.querySelectorAll('.fq-q').forEach(x => { x.classList.remove('open'); x.querySelector('.fq-icon').textContent = '+'; });
+    if (!open) { a.classList.add('vis'); q.classList.add('open'); q.querySelector('.fq-icon').textContent = '−'; }
+  });
+});
+
+// Burger mobile menu
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (burgerBtn && mobileMenu) {
+  burgerBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', open);
+    burgerBtn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+}
+</script>
+</body>
+</html>

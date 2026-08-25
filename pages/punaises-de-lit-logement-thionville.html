@@ -1,0 +1,940 @@
+<style>
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:40px 0;padding:30px;background:#faf9f7;border-radius:16px}
+.avis-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;list-style:none;border:none}
+.avis-card .avis-stars{color:#f59e0b;font-size:20px;letter-spacing:4px;line-height:1}
+.avis-card .avis-text{font-size:15px;color:#4a4642;line-height:1.7;font-style:italic;margin:0;font-family:inherit}
+.avis-author{display:flex;align-items:center;gap:16px}
+.avis-av{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;font-family:'Oswald',sans-serif}
+.avis-av.av-blue{background:#1A5CA8}.avis-av.av-red{background:#D42B2B}.avis-av.av-dark{background:#0c1829}.avis-av.av-green{background:#16a34a}
+.avis-info{display:flex;flex-direction:column;gap:2px}
+.avis-name{font-weight:700;font-size:16px;color:#1a1816;line-height:1.3}
+.avis-ville{font-size:14px;color:#4a4642;display:flex;align-items:center;gap:4px}
+.avis-source{font-size:12px;color:#9e9b96;margin-top:2px}
+@media(max-width:600px){.avis-grid{grid-template-columns:1fr;padding:20px 10px}.avis-card{padding:24px}}
+</style><!DOCTYPE html>
+
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W9LKTPVP');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T238TDELCQ"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-T238TDELCQ');</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-66x66.png" rel="icon" sizes="32x32"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="icon" sizes="192x192"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="apple-touch-icon"/>
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  TEMPLATE ARTICLE BLOG v3 Le Congélo Thermique                    ║
+║  Variables à remplacer avant publication                            ║
+║                                                                      ║
+║  ── ARTICLE ──                                                        ║
+║  Punaises de lit logement Thionville Guide 2026         < 65 caractères · obligatoire               ║
+║  Punaises de lit dans votre logement à Thionville ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Moselle (57), intervention sous 24h.          130-155 caractères · obligatoire            ║
+║  punaises-de-lit-logement-thionville               slug-de-l-article (sans slashes)            ║
+║  Punaises de lit dans un logement à Thionville que faire ?              Titre complet                                ║
+║  Punaises de lit dans un logement à <em>Thionville</em> que faire ?           Titre H1 affiché                            ║
+║  Thionville, hub économique du nord de la Moselle et ville frontalière avec le Luxembourg, combine immeubles collectifs anciens et mobilité professionnelle intense. Les travailleurs frontaliers et leurs va-et-vient hebdomadaires constituent le principal vecteur d'introduction de punaises de lit dans les logements thionvillois.              2-3 phrases d'accroche                      ║
+║  À Thionville, les immeubles collectifs des années 60-80 et la mobilité frontalière intense vers le Luxembourg créent un risque élevé. Les travailleurs frontaliers constituent le principal vecteur d'introduction. En cas d'infestation : le propriétaire prend en charge si antérieure à l'entrée du locataire. Notre technicien intervient sous 24h à Thionville.        Réponse directe 3-4 phrases                 ║
+║  2026-04-19           2026-04-03                                   ║
+║  19 avril 2026            3 avril 2026                                ║
+║  7      8                                            ║
+║                                                                      ║
+║  ── FRANCHISÉ (JAMAIS vide jamais "Konrad Kumolka") ──               ║
+║  Konrad             Konrad                                     ║
+║  Kumolka                Pulicari                                     ║
+║  KK          FP                                           ║
+║  06 52 90 46 12                06 52 90 46 12                              ║
+║  +33652904612            +33785716207                                 ║
+║  Konrad Kumolka, technicien certifié CertiBiocide, intervient dans tout le département de la Moselle (57). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Metz, Thionville, Sarreguemines et dans toutes les communes du 57.                Bio 2-3 phrases                              ║
+║  2022             2019                                         ║
+║  CertiBiocide #FR-57-2022         CertiBiocide #FR-XX-XXXX                    ║
+║                                                                      ║
+║  ── GÉO (spécifique à chaque article) ──                             ║
+║  Thionville              Nanterre                                     ║
+║  Moselle           Moselle                               ║
+║  57           57                                           ║
+║  Grand Est             Île-de-France                                ║
+║  /prestations/traitement-thermique-punaises-de-lit-moselle-57/           /franchise/hauts-de-seine-57/               ║
+║  49.1193                48.8924                                      ║
+║  6.1757                2.2070                                       ║
+║                                                                      ║
+║  ── CONTENU LOCAL (OBLIGATOIRE unique par ville) ──                ║
+║  Centre-ville, Côte des Roses, Beauregard, Garche, Elange          Préfecture, Vieux-Nanterre, Université      ║
+║  immeubles collectifs des années 60-80 et quartiers pavillonnaires     immeubles collectifs années 70-80           ║
+║  Thionville, 43 000 habitants en Moselle, Thionville est une commune française de la Moselle, ville frontalière avec le Luxembourg, hub économique majeur du nord de la Moselle. est caractérisée par un parc immobilier composé principalement de immeubles collectifs des années 60-80 et quartiers pavillonnaires. Le parc immobilier mixte crée des profils d'infestation variés selon les quartiers. Les principaux vecteurs d'introduction des punaises de lit à Thionville sont la gare point de transit de voyageurs, les hôtels et locations courtes durées et la zone industrielle et ses travailleurs en déplacement. Notre technicien certifié CertiBiocide intervient régulièrement sur des infestations découvertes tardivement agir dès les premiers signes réduit significativement le risque de propagation.     paragraphe 100-150 mots vraiment local       ║
+║  160+   340+                                         ║
+║  4,9/5               4,9/5                                        ║
+║                                                                      ║
+║  ── PHOTO (1 seule placeholder) ──                                   ║
+║  /wp-content/uploads/2026/04/punaises-de-lit-logement-thionville.jpg          /wp-content/uploads/YYYY/MM/nom.jpg         ║
+║  Traitement punaises de lit logement à Thionville Le Congélo Thermique          Description précise de la photo             ║
+║  Intervention dans un logement à Thionville technicien CertiBiocide 57      Légende sous la photo                       ║
+║                                                                      ║
+║  ── VILLES PROCHES (maillage département) ──                         ║
+║  Metz /blog/punaises-de-lit-logement-metz/  Sarreguemines /blog/punaises-de-lit-logement-sarreguemines/  Moselle /prestations/traitement-thermique-punaises-de-lit-moselle-57/            ║
+║                                                                      ║
+║  ── FAQ (géo-ciblées) ──                                             ║
+║  Les travailleurs frontaliers de Thionville sont-ils plus exposés ? Oui. Les travailleurs frontaliers de Thionville qui séjournent régulièrement au Luxembourg (hôtels, résidences d'entreprise) constituent un vecteur d'introduction important. Si vous travaillez au Luxembourg et voyagez fréquemment, une inspection annuelle de votre literie est recommandée. Notre technicien propose un diagnostic rapide par téléphone avant de se déplacer.                                             ║
+║  Quelles sont les obligations du bailleur à Thionville ? À Thionville, les obligations du bailleur sont identiques à celles de tout le territoire français : logement décent, exempt de nuisibles. En cas d'infestation dans un appartement thionvillois, le propriétaire prend en charge si l'infestation est antérieure. Pour les grands ensembles collectifs des années 60-80, un traitement coordonné par le syndic est souvent plus efficace.                                             ║
+║  Les zones industrielles de Thionville augmentent-elles le risque ? Indirectement. Les salariés des ZI de Thionville qui voyagent régulièrement (déplacements, formations, foires) constituent un vecteur d'introduction. Le risque est similaire à celui des frontaliers : retours d'hôtels contaminés. Une inspection après chaque déplacement professionnel est conseillée.                                             ║
+║                                                                      ║
+║  ── MAILLAGE INTERNE (3 articles diversifiés) ──                     ║
+║  Diagnostic Reconnaître punaises Thionville /blog/reconnaitre-punaises-de-lit-thionville/ Les 7 signes                     ║
+║  Guide prix Prix traitement Moselle 2026 /blog/prix-traitement-punaises-57/ Grille tarifaire complète                     ║
+║  Prestation Traitement punaises Thionville /prestations/traitement-thermique-punaises-lit-thionville/ Sous 24h à Thionville                     ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<title>Punaises de lit logement Thionville Guide 2026 | Le Congélo Thermique</title>
+<meta content="Punaises de lit dans votre logement à Thionville ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Moselle (57), intervention sous 24h." name="description"/>
+<link href="https://lecongelothermique.fr/blog/punaises-de-lit-logement-thionville/" rel="canonical"/>
+<meta content="Konrad Kumolka Le Congélo Thermique Moselle" name="author"/>
+<meta content="FR-57" name="geo.region"/>
+<meta content="Thionville, Moselle, France" name="geo.placename"/>
+<meta content="49.1193, 6.1757" name="ICBM"/>
+<meta content="article" property="og:type"/>
+<meta content="Punaises de lit logement Thionville Guide 2026" property="og:title"/>
+<meta content="Punaises de lit dans votre logement à Thionville ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Moselle (57), intervention sous 24h." property="og:description"/>
+<meta content="https://lecongelothermique.fr/blog/punaises-de-lit-logement-thionville/" property="og:url"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-thionville.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Traitement punaises de lit logement à Thionville Le Congélo Thermique" property="og:image:alt"/>
+<meta content="Le Congélo Thermique" property="og:site_name"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="2026-04-19T08:00:00+01:00" property="article:published_time"/>
+<meta content="2026-04-19T08:00:00+01:00" property="article:modified_time"/>
+<meta content="Konrad Kumolka" property="article:author"/>
+<meta content="Traitement punaises de lit" property="article:section"/>
+<meta content="punaises de lit Thionville, traitement thermique Moselle, punaises de lit 57" property="article:tag"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Punaises de lit logement Thionville Guide 2026" name="twitter:title"/>
+<meta content="Punaises de lit dans votre logement à Thionville ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Moselle (57), intervention sous 24h." name="twitter:description"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-thionville.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-thionville/#article",
+      "headline": "Punaises de lit dans un logement à Thionville que faire ?",
+      "description": "Punaises de lit dans votre logement à Thionville ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide en Moselle (57), intervention sous 24h.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-thionville.jpg",
+        "width": 1200, "height": 630,
+        "caption": "Intervention dans un logement à Thionville technicien CertiBiocide 57"
+      },
+      "datePublished": "2026-04-19T08:00:00+01:00",
+      "dateModified": "2026-04-19T08:00:00+01:00",
+      "author": {
+        "@type": "Person",
+        "name": "Konrad Kumolka",
+        "jobTitle": "Technicien thermique certifié CertiBiocide",
+        "description": "Konrad Kumolka, technicien certifié CertiBiocide, intervient dans tout le département de la Moselle (57). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Metz, Thionville, Sarreguemines et dans toutes les communes du 57.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CertiBiocide #FR-57-2022"
+        },
+        "worksFor": { "@type": "Organization", "@id": "https://lecongelothermique.fr/#organization" }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://lecongelothermique.fr/#organization",
+        "name": "Le Congélo Thermique",
+        "logo": { "@type": "ImageObject", "url": "https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-thionville/" },
+      "articleSection": "Traitement thermique punaises de lit",
+      "keywords": "punaises de lit Thionville, traitement thermique Thionville, punaises de lit Moselle, désinsectisation 57",
+      "about": {
+        "@type": "PestControlService",
+        "name": "Traitement thermique punaises de lit Thionville",
+        "areaServed": [
+          { "@type": "City", "name": "Thionville" },
+          { "@type": "AdministrativeArea", "name": "Moselle (57)" }
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".article-intro", ".llm-answer", "h2", "h3", ".fq-a"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lecongelothermique.fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lecongelothermique.fr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Moselle (57)", "item": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-moselle-57/" },
+        { "@type": "ListItem", "position": 4, "name": "Punaises de lit dans un logement à Thionville que faire ?", "item": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-thionville/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Je travaille au Luxembourg et habite Thionville, comment éviter de ramener des punaises ?", "acceptedAnswer": { "@type": "Answer", "text": "Cinq règles à appliquer. Inspecter la valise au retour de mission avant ouverture. Laver à 60 °C minimum tous les vêtements rapportés. Stocker la valise vide dans le garage ou la cave. Vigilance accrue lors des achats de mobilier d'occasion au Luxembourg ou en Sarre. À la moindre suspicion, appelez Konrad au 06 52 90 46 12. Intervention sous 24 h, attestation CertiBiocide #FR-57-2022 utilisable pour assurance française et selon contrat luxembourgeoise." } },
+        { "@type": "Question", "name": "Les pavillons mitoyens d'anciennes cités ouvrières à La Milliaire sont-ils plus à risque ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui clairement. Les pavillons mitoyens des cités ouvrières de La Milliaire ont des cloisons partagées, des combles communicants et des jardinets accolés qui facilitent la migration des punaises de lit d'un logement à l'autre. Une infestation chez un voisin peut atteindre votre habitation en quelques semaines. À la moindre piqûre suspecte ou trace noire sur le matelas, contactez Konrad au 06 52 90 46 12 pour une intervention sous 24 h." } },
+        { "@type": "Question", "name": "Combien coûte un traitement thermique punaises dans un meublé frontalier à Thionville ?", "acceptedAnswer": { "@type": "Answer", "text": "Pour un studio ou T1 meublé frontalier (18 à 35 m²), le tarif varie de 988 € à 1 388 €. Pour un T2 ou T3 frontalier, 1 288 € à 1 588 €. Intervention 4 à 7 h selon surface, planifiable pendant vos heures de travail au Luxembourg. Attestation CertiBiocide #FR-57-2022 systématiquement remise, utilisable pour démarches assurance française et selon contrat assurance luxembourgeoise complémentaire." } },
+        { "@type": "Question", "name": "Mon employeur luxembourgeois doit-il prendre en charge si j'ai eu des punaises lors d'une mission ?", "acceptedAnswer": { "@type": "Answer", "text": "C'est un cas réel et de plus en plus fréquent. Si vous pouvez documenter que l'infestation provient d'un hôtel d'affaires utilisé en mission pour votre employeur luxembourgeois (signalements antérieurs d'autres salariés, attestations professionnelles de la chaîne hôtelière, audit interne employeur), une réclamation pour prise en charge devient légitime. Mon attestation CertiBiocide #FR-57-2022 documente précisément la date, le périmètre traité et la méthode utilisée, ce qui constitue la pièce justificative principale du dossier." } },
+        { "@type": "Question", "name": "Les copropriétés ouvrières des années 50-70 de Thionville sont-elles plus à risque ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Les copropriétés ouvrières de la Côte des Roses et de Beauregard, héritées du boom sidérurgique, ont des cloisons fines et des conduits techniques partagés (gaines électriques, ventilation, vide-ordures). Une infestation peut migrer vers les appartements voisins en quelques semaines via ces points faibles. Notre traitement HUGETRI400 traite intégralement votre logement en une intervention de 6 à 8 h, mais nous recommandons d'alerter le syndic pour faire inspecter les appartements mitoyens." } },
+        { "@type": "Question", "name": "Le train CFL Thionville-Luxembourg peut-il transporter des punaises de lit ?", "acceptedAnswer": { "@type": "Answer", "text": "Documenté mais peu fréquent. Les rames CFL sont nettoyées régulièrement, mais le partage des espaces (sièges en tissu, repose-bagages, espaces voyageurs) avec des passagers en transit international (Bruxelles, Liège, Trèves) constitue théoriquement un vecteur. La transmission par train reste rare comparée à la transmission par hôtel ou meublé. La prévention principale reste l'inspection de votre valise et de vos vêtements après tout déplacement professionnel." } },
+        { "@type": "Question", "name": "Je gère un meublé Airbnb dans le Centre Thionville, que faire en cas de signalement voyageur ?", "acceptedAnswer": { "@type": "Answer", "text": "Réactivité immédiate. Appelez Konrad au 06 52 90 46 12 dès le signalement. Pour les Airbnb thionvillois, je propose un protocole d'intervention express : appel le matin, intervention dans la journée, meublé livré le soir même propre, attestation CertiBiocide #FR-57-2022 transmise par mail. Cette attestation est immédiatement transmissible à Airbnb, Booking et Abritel pour rouvrir l'annonce et rassurer les voyageurs suivants. Tarif 1 188 € à 1 488 € selon surface." } },
+        { "@type": "Question", "name": "Combien d'interventions Konrad réalise-t-il par an sur Thionville ?", "acceptedAnswer": { "@type": "Answer", "text": "Plus de 87 interventions sur l'agglomération thionvilloise en 2025. Principalement meublés frontaliers (28 %), copropriétés ouvrières des années 50-70 (22 %), logements ouvriers sidérurgiques anciens (18 %), pavillons mitoyens cité ouvrière La Milliaire (12 %), hôtellerie professionnelle (8 %), maisons mosellanes individuelles Veymerange (6 %), HLM (4 %), EHPAD résidences seniors (2 %). 65 interventions sur 87 livrées en moins de 48 h." } }
+      
+      ]
+    },
+    {
+      "@type": "PestControlService",
+      "@id": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-moselle-57/#service",
+      "name": "Le Congélo Thermique Moselle",
+      "provider": { "@type": "Person", "name": "Konrad Kumolka", "telephone": "+33652904612" },
+      "areaServed": [
+        { "@type": "City", "name": "Thionville" },
+        { "@type": "City", "name": "Metz" },
+        { "@type": "City", "name": "Sarreguemines" }
+      ],
+      "priceRange": "988€-2288€",
+      "telephone": "+33652904612",
+      "url": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-moselle-57/"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D42B2B;--red-d:#b82222;--red-l:#fff5f5;
+  --blue:#1A5CA8;--blue-l:#e8f0fb;--blue-d:#134a8a;
+  --navy:#0c1829;--navy2:#132238;
+  --white:#fff;--off:#f7f6f3;--border:#e8e6e0;
+  --text:#1a1816;--muted:#6e6b66;--subtle:#9e9b96;
+  --green:#16a34a;--green-l:#f0fdf4;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100vw !important;overflow-x:hidden !important}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);font-size:17px;line-height:1.75;overflow-x:hidden;margin:0;width:100%;max-width:100vw;overflow-wrap:break-word;word-wrap:break-word}
+.site,.site-content,.entry-content,#content,#primary,#main,.ast-container,.elementor,.e-con,
+.post-template-default,.page-template-default,.page-template-full-page,
+article.post,article.page,.hentry,.type-page,.type-post,
+.ast-article-single,.ast-separate-container,.ast-single-post,main{
+  max-width:100% !important;overflow-x:hidden !important;
+  padding-left:0 !important;padding-right:0 !important;
+  margin-left:0 !important;margin-right:0 !important;
+  width:100% !important;box-sizing:border-box !important
+}
+
+/* NAV style home */
+.nav{position:sticky;top:0;z-index:500;background:var(--white);border-bottom:2px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.07);width:100%;box-sizing:border-box}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none;margin:0 auto;padding:0 60px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo img{height:52px;width:auto}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--red)}
+.nav-links a.active{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-email{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;border-right:1px solid var(--border);padding-right:14px}
+.nav-email:hover{color:var(--blue)}
+.nav-tel{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-tel::before{content:"📞"}
+.btn-devis-nav{background:var(--blue);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none}
+.btn-franchise{background:var(--red);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.3px}
+.btn-franchise:hover{background:var(--red-d,#b91c1c)}
+@media(max-width:980px){.nav-email,.btn-franchise{display:none !important}}
+@media(max-width:760px){.nav-links{display:none !important}.nav-tel,.btn-devis-nav{display:none !important}.nav .burger{display:flex !important}}
+
+/* BURGER + MOBILE MENU */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:600}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:68px 0 0 0;background:var(--white);z-index:490;padding:24px;flex-direction:column;gap:4px;overflow-y:auto;border-top:2px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;padding:14px 16px;border-radius:8px;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--red);background:var(--off)}
+.mobile-menu .mob-cta{margin-top:16px;background:var(--blue);color:#fff;border-radius:8px;padding:15px;text-align:center;font-size:15px;font-weight:700;border-bottom:none}
+.mobile-menu .mob-tel{color:var(--navy);font-weight:700;font-size:15px;border-bottom:none}
+
+/* BREADCRUMB */
+.bc{background:var(--off);border-bottom:1px solid var(--border);padding:10px 0}
+.bc-inner{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--subtle);max-width:none;margin:0 auto;padding:0 60px;flex-wrap:wrap}
+.bc-inner a{color:var(--subtle);text-decoration:none}.bc-inner a:hover{color:var(--red)}
+
+/* LAYOUT */
+.page-wrap{max-width:none;margin:0 auto;padding:52px 60px 80px;display:grid;grid-template-columns:1fr 340px;gap:52px;align-items:start}
+
+/* META */
+.geo-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);border:1px solid rgba(26,57,168,.2);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;font-size:13px;color:var(--subtle)}
+.am-div{width:1px;height:13px;background:var(--border)}
+.am-author{font-weight:600;color:var(--muted)}
+.am-certif{background:var(--green-l);border:1px solid #86efac;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;color:#15803d}
+
+/* H1 */
+.article-h1{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.02;text-transform:uppercase;letter-spacing:-.5px;color:var(--navy);margin-bottom:18px}
+.article-h1 em{font-style:normal;color:var(--red)}
+
+/* INTRO */
+.article-intro{font-size:18px;color:var(--muted);line-height:1.8;margin-bottom:28px;padding-bottom:28px;border-bottom:2px solid var(--border)}
+
+/* PHOTO HERO */
+.article-hero{width:100%;max-width:100%;border-radius:var(--r2);overflow:hidden;margin:0 0 32px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.article-hero figcaption{font-size:13px;color:var(--subtle);font-style:italic;padding:8px 12px;background:var(--off)}
+
+/* RÉPONSE LLM */
+.llm-answer{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:22px 26px;margin-bottom:36px;border-left:5px solid var(--red)}
+.llm-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.llm-text{font-size:16px;color:rgba(255,255,255,.9);line-height:1.8;font-weight:500}
+.llm-text strong{color:#fff}
+
+/* CORPS */
+.article-body h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;text-transform:uppercase;letter-spacing:-.3px;color:var(--navy);margin:44px 0 14px;line-height:1.1;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.article-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;color:var(--blue);margin:28px 0 10px}
+.article-body p{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:16px}
+.article-body p:last-child{margin-bottom:0}
+.article-body strong{color:var(--navy);font-weight:700}
+.article-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.article-body a:hover{color:var(--red)}
+.article-body ul,.article-body ol{margin:0 0 18px;padding-left:0;list-style:none}
+.article-body ul li,.article-body ol li{font-size:16px;color:var(--muted);line-height:1.7;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--border)}
+.article-body ul li:last-child,.article-body ol li:last-child{border-bottom:none}
+.article-body ul li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+.article-body ol{counter-reset:li}
+.article-body ol li{counter-increment:li}
+.article-body ol li::before{content:counter(li);position:absolute;left:0;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;line-height:18px;text-align:center;margin-top:3px}
+
+/* BLOCS */
+.hl-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#7f1d1d;line-height:1.7}
+.hl-blue{background:var(--blue-l);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:var(--navy);line-height:1.7}
+.hl-blue strong{color:var(--blue)}
+.hl-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#14532d;line-height:1.7}
+
+/* BLOC LOCAL obligatoire, contenu unique par ville */
+.local-block{background:linear-gradient(135deg,#f0f5ff,var(--blue-l));border:1.5px solid rgba(26,57,168,.15);border-radius:var(--r2);padding:20px 24px;margin:20px 0}
+.quartiers-list{list-style:none;padding:0;margin:0 0 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}
+.quartiers-list li{position:relative;padding:5px 0 5px 22px;color:var(--text);font-size:15px;line-height:1.5;border-bottom:1px solid var(--border)}
+.quartiers-list li::before{content:"📍";position:absolute;left:0;top:5px;font-size:14px}
+.quartiers-list li:last-child{border-bottom:none}
+.lb-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lb-text{font-size:15px;color:var(--navy);line-height:1.75;margin-bottom:14px}
+.lb-stats{display:flex;gap:24px;flex-wrap:wrap}
+.lb-stat .n{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.lb-stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* CTA département dans le texte */
+.dept-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:18px 22px;margin:28px 0;text-decoration:none;transition:opacity .15s}
+.dept-cta:hover{opacity:.9}
+.dc-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.dc-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff}
+.dc-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+.dc-btn{background:var(--red);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;font-family:'Oswald',sans-serif;text-transform:uppercase;flex-shrink:0}
+
+/* TABLEAUX */
+.tarif-table,.comp-table{width:100%;border-collapse:collapse;font-size:14px;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);margin:20px 0}
+.tarif-table thead tr,.comp-table thead tr{background:var(--navy)}
+.tarif-table thead th,.comp-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tarif-table tbody tr,.comp-table tbody tr{background:var(--white)}
+.tarif-table tbody tr:nth-child(even),.comp-table tbody tr:nth-child(even){background:var(--off)}
+.tarif-table tbody tr:hover,.comp-table tbody tr:hover{background:var(--blue-l)}
+.tarif-table tbody td,.comp-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)}
+.tarif-table tbody tr:last-child td,.comp-table tbody tr:last-child td{border-bottom:none}
+.td-price{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--red)}
+.td-b{font-weight:700;color:var(--navy)}
+.td-yes{color:var(--green);font-weight:700}
+.td-no{color:var(--red);font-weight:700}
+.td-warn{color:#d97706;font-weight:700}
+.tn{font-size:12px;color:var(--subtle);margin-top:8px;display:flex;align-items:flex-start;gap:5px;line-height:1.55}
+.tn::before{content:"ℹ";color:var(--blue);font-weight:700;flex-shrink:0}
+
+/* CITATION EXPERT */
+.expert-quote{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px 26px;margin:28px 0;position:relative}
+.expert-quote::before{content:'"';font-family:'Oswald',sans-serif;font-size:72px;color:rgba(212,43,43,.1);position:absolute;top:-8px;left:14px;line-height:1}
+.eq-text{font-size:16px;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:14px;padding-left:6px}
+.eq-author{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.eq-av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.eq-av img{width:100%;height:100%;object-fit:cover}
+.eq-role{font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+
+/* VILLES PROCHES */
+.villes-proches{background:var(--off);border-radius:var(--r2);padding:18px 22px;margin:28px 0}
+.vp-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.vp-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vp-a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,57,168,.2);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;transition:all .15s}
+.vp-a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* FAQ */
+.article-faq{margin:36px 0}
+.faq-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.fq{border-bottom:1px solid var(--border)}
+.fq-q{padding:17px 0;font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--navy);transition:color .15s}
+.fq-q:hover{color:var(--red)}
+.fq-icon{width:26px;height:26px;border-radius:50%;background:var(--off);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--red);flex-shrink:0;font-weight:700;transition:all .2s}
+.fq-q.open .fq-icon{background:var(--red);border-color:var(--red);color:#fff}
+.fq-a{display:none;padding-bottom:16px;font-size:15px;color:var(--muted);line-height:1.75}
+.fq-a.vis{display:block}
+.fq-a strong{color:var(--navy)}
+
+/* MAILLAGE */
+.article-maillage{background:var(--off);border-radius:var(--r2);padding:22px;margin:36px 0;border:1.5px solid var(--border)}
+.ml-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ml-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:14px;text-decoration:none;transition:all .15s;display:block}
+.ml-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(26,57,168,.08)}
+.ml-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.ml-title-card{font-size:13px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:4px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.ml-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.ml-arrow{font-size:12px;color:var(--blue);font-weight:700;margin-top:7px}
+
+/* AUTEUR */
+.author-box{border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;margin:36px 0 0;display:flex;align-items:flex-start;gap:14px}
+.author-av{width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.author-av img{width:100%;height:100%;object-fit:cover}
+.author-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:1px}
+.author-role{font-size:12px;color:var(--muted);margin-bottom:7px}
+.author-bio{font-size:14px;color:var(--muted);line-height:1.65}
+.author-certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cert{background:var(--green-l);border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:84px}
+
+.sb-cta{background:var(--navy);border-radius:var(--r2);overflow:hidden;margin-bottom:20px}
+.sb-top{background:linear-gradient(135deg,var(--red),var(--red-d));padding:14px 18px}
+.sb-top-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1}
+.sb-top-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+.sb-body{padding:18px}
+.sb-avail{display:flex;align-items:center;gap:7px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.25);border-radius:8px;padding:8px 11px;margin-bottom:14px;font-size:13px;font-weight:700;color:#4ade80}
+.sb-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:dp 1.5s infinite;flex-shrink:0}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.2}}
+.sb-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:1px}
+.sb-dept{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:var(--red);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:8px;transition:background .2s}
+.btn-call:hover{background:var(--red-d)}
+.btn-devis{display:flex;align-items:center;justify-content:center;padding:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12);border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn-devis:hover{background:rgba(255,255,255,.14)}
+
+.sb-tarifs{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.sb-tarifs-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.sb-row:last-of-type{border-bottom:none}
+.sb-lbl{color:var(--muted)}
+.sb-price{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--red)}
+.sb-note{font-size:11px;color:var(--subtle);margin-top:8px;line-height:1.5}
+
+.sb-related{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:18px}
+.sb-related h3{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px;letter-spacing:.5px}
+.sb-art{display:block;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity .15s}
+.sb-art:last-child{border-bottom:none}
+.sb-art:hover{opacity:.7}
+.sb-art-type{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.sb-art-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.35}
+
+/* FOOTER */
+footer{background:#060f1c;padding:32px 24px;margin-top:64px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,.35)}
+footer a{color:rgba(255,255,255,.4);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* RESPONSIVE */
+/* ══ RESPONSIVE ══ */
+img,video,iframe{max-width:100% !important;height:auto}
+@media(max-width:1200px){
+  .page-wrap{padding:52px 32px 80px !important}
+  .nav-inner,.bc-inner{padding:0 32px !important}
+}
+@media(max-width:960px){
+  .page-wrap{grid-template-columns:1fr !important;gap:36px !important;padding:40px 24px 60px !important;max-width:100% !important;overflow-x:hidden !important}
+  .sidebar{position:static !important;width:100% !important;max-width:100% !important}
+  .ml-grid{grid-template-columns:1fr 1fr}
+  .nav-inner,.bc-inner{padding:0 20px !important}
+  .comp-table{font-size:12px}
+  .comp-table th,.comp-table td{padding:8px 10px}
+}
+@media(max-width:640px){
+  .nav-links{display:none !important}
+  .nav .burger{display:flex !important}
+  .nav-tel,.btn-devis-nav,.nav-email,.btn-franchise{display:none !important}
+  .page-wrap{padding:24px 16px 40px !important}
+  .nav-inner,.bc-inner{padding:0 16px !important}
+  .nav-right{gap:6px}
+  .article-h1{font-size:24px !important}
+  .article-intro{font-size:15px}
+  .article-body p,.article-body li{font-size:15px}
+  .article-body h2{font-size:18px !important}
+  .llm-answer{padding:16px 18px}
+  .llm-text{font-size:14px}
+  .expert-quote{padding:16px 18px}
+  .eq-text{font-size:14px}
+  .ml-grid{grid-template-columns:1fr !important}
+  .author-box{flex-direction:column}
+  .dept-cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .dc-btn{width:100%;text-align:center}
+  .lb-stats{gap:14px;flex-direction:column}
+  .tarif-table,.comp-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vp-grid{gap:6px}
+  .vp-a{font-size:13px;padding:6px 10px}
+  .fq-q{font-size:15px}
+  .fq-a{font-size:14px}
+  .faq-title{font-size:18px}
+  .bc{overflow-x:hidden}
+  .sidebar .lb-stats{flex-direction:row}
+  .mobile-menu{inset:68px 0 0 0 !important}
+}
+@media(max-width:400px){
+  .page-wrap{padding:20px 12px 32px !important}
+  .nav-inner,.bc-inner{padding:0 12px !important}
+  .article-h1{font-size:20px !important}
+  .geo-badge{font-size:11px;padding:3px 10px}
+  .article-meta{font-size:12px;gap:8px}
+}
+</style>
+<style id="lct-cf7-global-fix">
+.wpcf7-form input.wpcf7-text,
+.wpcf7-form input.wpcf7-tel,
+.wpcf7-form input.wpcf7-email,
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="email"] {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+    border: 1.5px solid rgba(0,0,0,.15) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #1a1816 !important;
+    box-sizing: border-box !important;
+    transition: border-color .15s, box-shadow .15s !important;
+    margin: 0 !important;
+}
+.wpcf7-form input.wpcf7-text:focus,
+.wpcf7-form input.wpcf7-tel:focus,
+.wpcf7-form input.wpcf7-email:focus,
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="email"]:focus {
+    outline: none !important;
+    border-color: #1A5CA8 !important;
+    box-shadow: 0 0 0 3px rgba(26,92,168,.18) !important;
+}
+.wpcf7-form input.wpcf7-email::placeholder {
+    font-style: italic; opacity: .75;
+}
+</style></head>
+<body data-rsssl=1 data-burst_id="5686" data-burst_type="page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9LKTPVP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- NAV -->
+<header class="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/">
+<img alt="Le Congélo Thermique" src="https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg"/>
+</a>
+<nav class="nav-links">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a class="active" href="/blog/">Blog</a>
+</nav>
+<div class="nav-right">
+<a class="nav-email" href="mailto:contact@lecongelo.fr">contact@lecongelo.fr</a>
+<a class="nav-tel" href="tel:+33974927185">09 74 57 71 85</a>
+<a class="btn-devis-nav" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/#devis-dept">Devis gratuit</a>
+<a class="btn-franchise" href="https://franchise.touslesnuisibles.fr/" target="_blank">FRANCHISE</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="burger" id="burger-btn">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- MENU MOBILE -->
+<nav aria-label="Navigation mobile" class="mobile-menu" id="mobile-menu">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a href="/blog/">Blog</a>
+<a class="mob-tel" href="tel:+33974927185">📞 09 74 57 71 85</a>
+<a class="mob-cta" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/#devis-dept">Devis gratuit</a>
+</nav>
+<!-- BREADCRUMB -->
+<nav aria-label="Fil d'Ariane" class="bc">
+<div class="bc-inner">
+<a href="/">Accueil</a><span>›</span>
+<a href="/blog/">Blog</a><span>›</span>
+<a href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/">Moselle (57)</a><span>›</span>
+<span>Punaises de lit dans un logement à Thionville que faire ?</span>
+</div>
+</nav>
+<!-- CONTENU -->
+<div class="page-wrap">
+<main>
+<article itemscope="" itemtype="https://schema.org/Article">
+<!-- GEO BADGE -->
+<div class="geo-badge">Thionville Moselle (57)</div>
+<!-- META ARTICLE -->
+<div class="article-meta">
+<time datetime="2026-04-19" itemprop="datePublished">19 avril 2026</time>
+<div class="am-div"></div>
+<span class="am-author" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          Par <span itemprop="name">Konrad Kumolka</span>
+</span>
+<div class="am-div"></div>
+<span>7 min de lecture</span>
+<div class="am-certif">CertiBiocide</div>
+</div>
+<!-- H1 -->
+<h1 class="article-h1" itemprop="headline">Punaises de lit dans un logement à <em>Thionville</em> que faire ?</h1>
+<!-- INTRO -->
+<p class="article-intro" itemprop="description">Thionville, hub économique du nord de la Moselle et ville frontalière avec le Luxembourg, combine immeubles collectifs anciens et mobilité professionnelle intense. Les travailleurs frontaliers et leurs va-et-vient hebdomadaires constituent le principal vecteur d'introduction de punaises de lit dans les logements thionvillois.</p>
+<figure class="article-hero" itemprop="image" itemscope="" itemtype="https://schema.org/ImageObject">
+<img alt="Traitement punaises de lit logement à Thionville Le Congélo Thermique" fetchpriority="high" height="630" itemprop="url" loading="eager" src="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-thionville.jpg" title="Traitement punaises de lit logement à Thionville Le Congélo Thermique" width="1200"/>
+<meta content="1200" itemprop="width"/>
+<meta content="630" itemprop="height"/>
+<figcaption itemprop="caption">Intervention dans un logement à Thionville technicien CertiBiocide 57</figcaption>
+</figure>
+<!-- RÉPONSE DIRECTE LLM -->
+<div class="llm-answer">
+<div class="llm-label">Réponse directe</div>
+<p class="llm-text">À Thionville, les immeubles collectifs des années 60-80 et la mobilité frontalière intense vers le Luxembourg créent un risque élevé. Les travailleurs frontaliers constituent le principal vecteur d'introduction. En cas d'infestation : le propriétaire prend en charge si antérieure à l'entrée du locataire. Notre technicien intervient sous 24h à Thionville.</p>
+</div>
+<!-- CORPS -->
+<div class="article-body">
+<h2>Punaises de lit par type de logement à Thionville : panorama du parc immobilier nord-mosellan</h2>
+<p>Je m'appelle Konrad Kumolka. Je suis franchisé Le Congélo Thermique pour la Moselle depuis 2022. J'interviens chaque semaine sur Thionville et la vallée de la Fensch, principalement sur les quartiers Centre, Beauregard, Côte des Roses, Saint-Pierre, La Milliaire et Veymerange.</p>
+<p>Thionville, 41 003 habitants, sous-préfecture nord de la Moselle, occupe une position géographique unique en France. À 30 km du Grand-Duché de Luxembourg, à 60 km de la frontière allemande sarroise, à 100 km de la frontière belge, c'est l'un des principaux hubs de mobilité transfrontalière du pays. Plus de 60 000 frontaliers mosellans transitent quotidiennement par sa gare ou son réseau routier vers les emplois luxembourgeois. Cette mobilité intense, combinée à un parc immobilier hérité de la sidérurgie, conditionne directement la typologie des infestations de punaises de lit que je traite sur le territoire thionvillois.</p>
+<p>La répartition par type de logement est radicalement différente de celle observée à Metz. En 2025, mes interventions thionvilloises se répartissent comme suit. 28 % concernent des meublés et T2-T3 loués à des frontaliers travaillant au Luxembourg (Beauregard, Saint-Pierre, Centre proche gare). 22 % ciblent des copropriétés ouvrières mitoyennes des années 50-70 (Côte des Roses, Beauregard). 18 % sont des logements ouvriers sidérurgiques anciens du Centre et de Saint-Pierre (début XXe siècle). 12 % portent sur des pavillons mitoyens de cité ouvrière à La Milliaire. 8 % touchent l'hôtellerie professionnelle (clientèle d'affaires luxembourgeoise et allemande). 6 % concernent les maisons mosellanes individuelles de Veymerange. 4 % sont des HLM gérés par les bailleurs sociaux locaux. 2 % concernent les résidences seniors et EHPAD.</p>
+<p>Cette distribution illustre la double identité de Thionville. Ville de transit transfrontalier d'un côté, ville sidérurgique reconvertie de l'autre. Les deux dynamiques produisent des profils d'infestation distincts : importation par valise pour les frontaliers, propagation par cloisons mitoyennes pour les copropriétés ouvrières.</p>
+<p>Le délai moyen entre les premières piqûres et l'appel reste de 19 jours sur Thionville, soit légèrement inférieur à la moyenne mosellane. Cette réactivité s'explique par la sensibilisation des frontaliers, souvent confrontés au sujet via leurs employeurs luxembourgeois (qui appliquent des protocoles de prévention dans les hôtels d'affaires utilisés en mission).</p>
+<p>Au total en 2025, mes interventions thionvilloises représentent 87 logements, dont 65 livrés en moins de 48 h. Pour toute question urgente sur les huit catégories de logements détaillées ci-dessous, appelez le 06 52 90 46 12. Devis gratuit sous 2 h, intervention sous 24 h, attestation CertiBiocide #FR-57-2022 systématiquement remise.</p>
+<a class="dept-cta" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/">
+<div>
+<div class="dc-tag">Intervenant local certifié</div>
+<div class="dc-title">Konrad intervient en Moselle</div>
+<div class="dc-sub">Sous 24h à Thionville · CertiBiocide #FR-57-2022 · Devis gratuit</div>
+</div>
+<div class="dc-btn">Voir le profil →</div>
+</a>
+<h2>Appartements en copropriété : copropriétés ouvrières et immeubles bourgeois thionvillois</h2>
+<p>Les appartements en copropriété représentent 22 % de mon activité thionvilloise. Le parc se divise en trois sous-catégories distinctes, fortement marquées par l'histoire sidérurgique de la ville.</p>
+<h3>Copropriétés ouvrières des années 50-70 de la Côte des Roses et de Beauregard</h3>
+<p>Ces copropriétés, héritées du boom sidérurgique de la reconstruction d'après-guerre, présentent une configuration technique particulière. Construites rapidement entre 1948 et 1975 pour loger les ouvriers des hauts-fourneaux de la vallée de la Fensch, elles cumulent les vulnérabilités. Cloisons fines en plâtre sur lattis, conduits techniques verticaux partagés (gaines électriques, gaines plomberie, ventilation collective, vide-ordures dans les tours), planchers en béton léger avec phonique limitée, plinthes basses standards. La propagation entre logements voisins est documentée à grande vitesse via ces conduits.</p>
+<p>Sur la Côte des Roses en 2025, j'ai traité 11 logements répartis sur 4 copropriétés distinctes. Dans 3 cas sur 4, l'infestation initiale d'un appartement a contaminé au moins un voisin en moins de huit semaines. Le syndic doit être alerté dès la première intervention pour faire inspecter les logements adjacents. L'attestation CertiBiocide remise au syndic permet de déclencher rapidement une réunion extraordinaire avec les copropriétaires concernés.</p>
+<h3>Immeubles bourgeois fin XIXe et Belle Époque allemande du Centre</h3>
+<p>Le Centre de Thionville conserve quelques immeubles bourgeois fin XIXe et Belle Époque allemande, hérités de la période où la ville était sous administration allemande (1871-1918). Pierre calcaire en façade, escaliers en bois ouvragé, hauteurs sous plafond généreuses, parquets à lattes en chêne, plinthes hautes moulurées, cheminées en marbre pour certains appartements. Configuration similaire aux immeubles bourgeois messins, mais en volume bien plus restreint.</p>
+<p>Sur ce type de bâti, le traitement HUGETRI400 prend généralement 7 à 9 h pour un T3 ou T4 selon la surface. La chaleur à 58,8 °C pénètre dans tous les éléments, y compris les parquets d'origine et les boiseries anciennes, sans aucun dégât sur le patrimoine.</p>
+<h3>Copropriétés intermédiaires des années 80-2000</h3>
+<p>Les copropriétés intermédiaires de la périphérie thionvilloise présentent un risque plus modéré. Conduits techniques généralement isolés par appartement, cloisons doublées en placoplâtre, planchers en béton avec sous-couches isolantes. Les infestations restent souvent contenues au logement initial. Traitement HUGETRI400 6 à 7 h pour un T3 standard, devis 1 388 € à 1 588 € selon surface.</p>
+<h3>Aspects juridiques en copropriété thionvilloise</h3>
+<p>En copropriété thionvilloise, la prise en charge dépend du statut. Locataire d'un appartement privé : le bailleur prend en charge si l'infestation est antérieure à l'entrée du locataire (loi ELAN du 23 novembre 2018, décret décence du 30 janvier 2002). Le locataire prend en charge si l'infestation lui est imputable. Propriétaire occupant : prise en charge personnelle, sauf si l'infestation provient documentée d'une partie commune ou d'un voisin.</p>
+<p>Pour les parties communes (cages d'escalier, paliers, locaux poubelle, gaines techniques), la copropriété prend en charge sur décision d'AG ordinaire ou extraordinaire. Mon attestation CertiBiocide #FR-57-2022 documente précisément le périmètre traité, ce qui facilite les démarches assurance et les recours éventuels.</p>
+<h2>Maisons individuelles : pavillons résidentiels et maisons mosellanes thionvilloises</h2>
+<p>Les maisons individuelles représentent 18 % de mes interventions thionvilloises (12 % pavillons mitoyens, 6 % maisons mosellanes individuelles). Elles se concentrent sur Veymerange, La Milliaire et certaines parties périphériques.</p>
+<h3>Maisons mosellanes individuelles de Veymerange</h3>
+<p>Les maisons mosellanes traditionnelles de Veymerange, souvent construites entre 1880 et 1930, présentent une typologie spécifique. Pierre calcaire en façade et soubassement, charpente bois ancienne avec combles aménageables, parquets en chêne ou en sapin selon l'étage, escaliers intérieurs en bois, doubles cloisons en plâtre sur lattis. Les caves voûtées en pierre, les granges accolées reconverties en garage et les anciens fournils servent souvent de zones de stockage.</p>
+<p>Sur ce type de bâti, deux risques s'ajoutent au risque punaises classique. D'une part, l'isolation thermique souvent rénovée par l'intérieur crée des espaces inter-cloisons inaccessibles. D'autre part, les meubles anciens hérités constituent des refuges difficiles à traiter en chimique. Le traitement thermique HUGETRI400 sur l'ensemble de la maison reste la seule méthode capable d'éliminer toutes les populations en un passage.</p>
+<p>Pour une maison mosellane de 130 à 160 m² sur deux niveaux plus combles, prévoir 9 à 11 h de traitement, avec calibrage thermique différencié pour les pièces sous combles. Devis 1 988 € à 2 288 € selon configuration.</p>
+<h3>Pavillons mitoyens de cité ouvrière à La Milliaire</h3>
+<p>Les pavillons mitoyens des anciennes cités ouvrières de La Milliaire constituent une catégorie particulière. Construits dans les années 1900 à 1930 pour loger les sidérurgistes de la vallée de la Fensch, ils ont une configuration structurelle qui multiplie les vecteurs de propagation entre voisins. Cloisons mitoyennes partagées avec le pavillon adjacent, combles communicants entre deux pavillons accolés, jardinets accolés avec haies basses, parfois caves communicantes.</p>
+<p>Quand un foyer démarre dans un pavillon mitoyen, la propagation vers le voisin direct est documentée en quelques semaines. Pour les pavillons de La Milliaire, je recommande systématiquement à mes clients d'alerter leur voisin mitoyen dès le diagnostic d'infestation, même si aucun signe n'est encore visible chez le voisin.</p>
+<p>Traitement HUGETRI400 sur pavillon mitoyen T4 ou T5 : 7 à 9 h selon surface, devis 1 588 € à 1 988 €. Pour un traitement coordonné simultané de deux pavillons mitoyens (recommandé en cas de propagation déjà constatée), tarif négocié dégressif.</p>
+<h3>Aspects juridiques pour les maisons individuelles</h3>
+<p>Pour les propriétaires occupants de maisons individuelles à Thionville, la prise en charge est strictement personnelle. Aucun recours possible auprès d'un syndic ou d'un bailleur. En revanche, les assurances habitation multirisques peuvent partiellement prendre en charge l'intervention dans le cadre d'une garantie nuisibles. Mon attestation CertiBiocide constitue le justificatif requis par les assureurs.</p>
+<p>Pour les pavillons mitoyens, en cas de propagation documentée depuis le voisin, un recours civil reste possible, à condition de prouver l'antériorité de l'infestation chez le voisin (témoignages, attestation antérieure, échanges écrits). En pratique, la concertation amiable entre voisins est la voie la plus efficace.</p>
+<h2>Studios et T1 pour frontaliers : meublés et logements de courte durée</h2>
+<p>Les studios et T1 loués en meublé à des frontaliers travaillant au Luxembourg représentent 28 % de mes interventions thionvilloises, soit ma première catégorie d'intervention par volume. Cette proportion exceptionnelle reflète le statut de Thionville comme principal hub de logement frontalier de la Moselle.</p>
+<h3>Le contexte frontalier thionvillois</h3>
+<p>Thionville accueille plusieurs milliers de frontaliers logés en meublé, principalement à Beauregard, Saint-Pierre et Centre proche gare. Le profil typique : célibataire ou en couple sans enfant, bail de 6 à 36 mois, séjours courts à très courts au Luxembourg en semaine (week-ends en famille dans la région d'origine, France, Belgique, Pologne, Portugal selon les profils), navettes quotidiennes Thionville-Luxembourg en train CFL ou en voiture.</p>
+<p>Cette population présente un profil démographique et comportemental qui multiplie les vecteurs d'introduction des punaises de lit. Voyages fréquents (week-ends en famille), missions professionnelles au Luxembourg avec hébergement hôtelier ponctuel, mobilité résidentielle élevée (changement de meublé tous les 1 à 3 ans en moyenne), achats de mobilier d'occasion pour équiper rapidement le logement.</p>
+<h3>Vecteurs spécifiques aux meublés frontaliers</h3>
+<p>Quatre vecteurs documentés sur cette catégorie. Premier vecteur, les rotations locatives : matelas et sommiers réutilisés d'un locataire à l'autre sans inspection ni traitement préventif systématique. Deuxième vecteur, les valises voyageurs lors des week-ends en famille (Pologne, Portugal, Roumanie, Belgique selon les profils). Troisième vecteur, les missions professionnelles au Luxembourg avec nuitées hôtelières (hôtels d'affaires luxembourgeois infestés). Quatrième vecteur, le mobilier d'occasion rapidement acquis pour équiper le meublé (Le Bon Coin, Vinted, brocantes locales).</p>
+<p>Sur 2025, j'ai traité 24 meublés frontaliers à Thionville. 12 sur 24 résultaient d'une importation par valise lors d'un week-end en famille. 7 sur 24 venaient d'un séjour professionnel au Luxembourg. 3 sur 24 résultaient d'un achat de mobilier d'occasion. 2 sur 24 venaient d'une rotation locative sans inspection préalable.</p>
+<h3>Spécificités techniques du traitement meublés frontaliers</h3>
+<p>Les studios et T1 frontaliers présentent une configuration favorable au traitement thermique HUGETRI400. Petite surface (18 à 35 m² typique), mobilier standard meublé, peu d'éléments thermosensibles personnels. Le traitement complet d'un studio prend 4 à 6 h, devis 988 € à 1 388 €.</p>
+<p>L'intervention peut être planifiée pendant les heures de travail au Luxembourg, ce qui évite tout impact sur la vie professionnelle du frontalier. Le soir même, le meublé est récupéré, le frontalier peut y dormir. Aucun délai toxicologique, aucun produit chimique, aucun résidu.</p>
+<h3>Aspects juridiques pour les meublés frontaliers</h3>
+<p>Pour les studios et T1 meublés à Thionville, la répartition de la charge dépend du type de bail. En location meublée classique (bail meublé d'un an renouvelable), le bailleur prend en charge si l'infestation est antérieure à l'entrée du locataire. En bail mobilité (1 à 10 mois pour les frontaliers en mission temporaire), même règle. En sous-location ou colocation, situation à analyser au cas par cas selon le contrat.</p>
+<p>Mon attestation CertiBiocide #FR-57-2022 est utilisable pour démarche assurance habitation française et, selon le contrat, assurance luxembourgeoise complémentaire pour les frontaliers couverts par une mutuelle ou une assurance multirisque transfrontalière. Le justificatif est également utile pour réclamation auprès de l'employeur luxembourgeois si l'infestation est documentée comme provenant d'un hôtel d'affaires utilisé en mission.</p>
+<div class="expert-quote">
+<p class="eq-text">Sur Thionville, ma logique d'intervention est strictement guidée par le type de logement à traiter. Un studio étudiant, un pavillon mitoyen ou une chambre d'hôtel ne se traitent ni avec le même calibrage thermique, ni avec la même gestion des voisins, ni avec la même remise documentaire. Cette approche par typologie est ce qui distingue une intervention professionnelle CertiBiocide d'un simple passage générique.</p>
+<div class="eq-author">
+<div class="eq-av">KK</div>
+<div>
+<div>Konrad Kumolka Technicien thermique</div>
+<div class="eq-role">CertiBiocide #FR-57-2022 · Moselle (57) Depuis 2022</div>
+</div>
+</div>
+</div>
+<h2>Résidences seniors et EHPAD : protocoles et obligations sanitaires en territoire frontalier</h2>
+<p>Les résidences seniors autonomes et les EHPAD représentent 2 % de mes interventions thionvilloises mais constituent un enjeu sanitaire et réputationnel critique. La zone thionvilloise compte plusieurs EHPAD publics et privés, ainsi que des résidences services seniors récentes implantées notamment à Veymerange et en proche périphérie.</p>
+<h3>Spécificités du public résident en zone frontalière</h3>
+<p>Les résidents âgés thionvillois présentent les mêmes facteurs de vulnérabilité que partout ailleurs (réactions cutanées plus marquées, confusion diagnostique, mobilité réduite limitant l'auto-inspection). À ces facteurs généraux s'ajoutent deux spécificités liées au contexte frontalier. D'une part, la fréquentation par des familles transfrontalières (enfants frontaliers visitant leurs parents le week-end après une semaine au Luxembourg) constitue un vecteur supplémentaire d'introduction de punaises. D'autre part, certains résidents ont eux-mêmes une histoire migratoire et reçoivent des visites familiales internationales (Italie, Pologne, Portugal, Maghreb) qui multiplient les flux.</p>
+<p>Sur les EHPAD thionvillois, j'ai constaté en 2025 deux cas où l'infestation initiale avait été apportée par la valise d'un visiteur familial frontalier rentrant d'un séjour à l'hôtel à Luxembourg-Ville. Ces cas illustrent la nécessité de protocoles de visite standardisés en zone frontalière.</p>
+<h3>Obligations sanitaires des établissements thionvillois</h3>
+<p>Les EHPAD et résidences services seniors sont des établissements recevant du public (ERP) soumis à des obligations sanitaires renforcées. Le code de la santé publique impose à la direction d'assurer un environnement exempt de nuisibles. En cas d'infestation avérée, l'établissement doit traiter sans délai et conserver la traçabilité des interventions.</p>
+<p>Les Agences Régionales de Santé (ARS Grand Est) peuvent être sollicitées par les familles en cas de manquement répété de l'établissement. Une intervention thermique professionnelle avec attestation CertiBiocide #FR-57-2022 constitue la réponse adaptée à ces obligations.</p>
+<h3>Protocole d'intervention en EHPAD</h3>
+<p>L'intervention thermique HUGETRI400 en EHPAD ou résidence seniors thionvillois suit un protocole spécifique. Première étape, identification des chambres concernées par la direction et le médecin coordonnateur. Deuxième étape, transfert temporaire des résidents vers une chambre tampon ou vers la salle commune pendant la durée de l'intervention. Troisième étape, retrait des médicaments thermosensibles (insulines, certains anti-cancéreux, vaccins en stock) et des appareils médicaux fragiles. Quatrième étape, traitement HUGETRI400 sur l'aile concernée.</p>
+<p>Avantage majeur du thermique sur le chimique en EHPAD : aucun délai toxicologique. Les résidents peuvent réintégrer leur chambre dès la fin de la ventilation (30 minutes), sans risque pour leur santé déjà fragilisée. Aucun résidu chimique, aucune odeur persistante.</p>
+<h3>Devis pour interventions EHPAD et résidences seniors thionvillois</h3>
+<p>Pour les EHPAD et résidences seniors thionvillois, je propose une grille tarifaire dégressive selon le nombre de chambres traitées simultanément. Une chambre individuelle isolée : 988 € à 1 188 €. Pack de 3 à 5 chambres mitoyennes traitées le même jour : 750 € par chambre en moyenne. Aile complète (10 à 15 chambres) : tarif négocié sur devis.</p>
+<p>L'attestation CertiBiocide remise à la direction de l'établissement constitue la pièce justificative officielle pour les inspections ARS, pour les communications aux familles et pour les éventuels recours par les résidents ou leurs ayants droit.</p>
+<h2>Colocations et meublés Airbnb : tourisme transfrontalier et locations courte durée</h2>
+<p>Les colocations et meublés Airbnb représentent une part minoritaire mais croissante de mes interventions thionvilloises. La position frontalière de Thionville crée un marché spécifique de locations courte durée orienté vers la clientèle d'affaires luxembourgeoise et touristique régionale.</p>
+<h3>Le tourisme thionvillois et la location courte durée</h3>
+<p>Thionville n'est pas une destination touristique majeure mais bénéficie d'un flux régulier lié à plusieurs facteurs. Tourisme d'affaires luxembourgeois (clientèle luxembourgeoise cherchant des hébergements moins chers côté français), tourisme régional (visiteurs de la Lorraine, de la Sarre allemande, du Luxembourg), tourisme familial (visites familiales aux frontaliers résidant à Thionville).</p>
+<p>Les locations courte durée se concentrent au Centre, à Beauregard et autour de la gare de Thionville. Profil typique : T1 à T3 meublés, séjours de 2 à 7 nuits pour le tourisme et de 1 à 4 semaines pour les missions professionnelles. Cette rotation rapide multiplie les vecteurs d'introduction des punaises de lit.</p>
+<h3>Vecteurs spécifiques aux meublés Airbnb thionvillois</h3>
+<p>Les vecteurs documentés sur cette catégorie sont au nombre de quatre. Premier vecteur, les valises voyageurs en provenance d'autres établissements infestés (parfois à plusieurs centaines de kilomètres). Deuxième vecteur, le linge de lit non lavé à 60 °C entre deux réservations. Troisième vecteur, les coussins décoratifs et plaids non remplacés ni traités entre deux séjours. Quatrième vecteur, l'absence d'inspection systématique des matelas, sommiers et plinthes.</p>
+<p>Sur 2025, j'ai traité 4 meublés Airbnb thionvillois. 3 sur 4 résultaient d'une importation par valise voyageur, identifiée a posteriori grâce au signalement du voyageur suivant.</p>
+<h3>Protocole d'intervention express pour Airbnb thionvillois</h3>
+<p>Pour les meublés Airbnb thionvillois, je propose un protocole d'intervention express compatible avec les contraintes de réservation. Appel le matin, intervention dans la journée, meublé livré le soir même propre, traité, attestation CertiBiocide remise par mail dans la foulée. Cette réactivité est critique : un meublé bloqué 48 h en plein week-end peut générer plusieurs centaines d'euros de pertes en réservations annulées.</p>
+<p>Le traitement HUGETRI400 sur un meublé T2 ou T3 prend 5 à 7 h. Devis 1 188 € à 1 488 € selon surface. L'attestation CertiBiocide #FR-57-2022 est immédiatement transmissible aux plateformes Airbnb, Booking, Abritel pour rouvrir l'annonce, rassurer les voyageurs suivants et documenter l'intervention en cas de litige.</p>
+<h3>Cas particulier des colocations entre frontaliers</h3>
+<p>Les colocations thionvilloises entre frontaliers (jeunes actifs travaillant au Luxembourg, partage de loyer pour réduire les coûts) concentrent un risque spécifique. Quand un colocataire est infesté lors d'un voyage ou d'une mission professionnelle, les autres le sont souvent en quelques semaines, même sans contact direct entre les chambres. Le traitement doit obligatoirement couvrir l'intégralité du logement.</p>
+<p>Pour une colocation T4 ou T5 thionvilloise, prévoir 7 à 9 h de traitement, devis 1 588 € à 1 988 €. La répartition du coût entre colocataires se négocie selon le bail (solidaire ou non) et le profil de l'infestation initiale.</p>
+<h2>Témoignages clients à Thionville</h2>
+<p>Voici quatre retours récents de clients thionvilleois. Prénoms anonymisés, contextes réels.</p>
+<div class="avis-grid"><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Cadre commercial dans une banque luxembourgeoise. Trois nuits d'hôtel à Luxembourg-Ville pour un séminaire. Deux semaines plus tard, piqûres en ligne sur le bras gauche au réveil dans mon meublé thionvillois. J'ai compris immédiatement, le séminaire avait eu lieu dans un hôtel signalé par d'autres collègues. Appel à Konrad le mardi soir, intervention le mercredi en journée pendant que j'étais au bureau au Kirchberg. Le soir je rentrais. Plus rien depuis trois mois. Mon employeur a partiellement remboursé sur attestation CertiBiocide.»</p><div class="avis-author"><div class="avis-av av-blue">AB</div><div class="avis-info"><div class="avis-name">Andreas B.</div><div class="avis-ville">📍 Thionville</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Je travaille au Luxembourg, je rentre en Pologne un week-end sur deux. Au retour d'un week-end à Cracovie, piqûres sur les jambes au bout de quatre jours. J'ai appelé Konrad, il est venu sous 24h, en français, très professionnel. Intervention 4h, je suis rentrée le soir. Plus rien depuis deux mois. Attestation utile pour mon assurance habitation française.»</p><div class="avis-author"><div class="avis-av av-red">KL</div><div class="avis-info"><div class="avis-name">Katarzyna L.</div><div class="avis-ville">📍 Thionville</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Mon voisin mitoyen avait eu des punaises six mois plus tôt, traitement chimique mal fait. Quand j'ai trouvé des taches noires en grappe sur mon sommier, j'ai compris d'où ça venait. Konrad a traité tout le pavillon plus le grenier qui communique avec celui du voisin. Pas de produit chimique, c'est ce qui m'a rassurée pour mes petits-enfants qui dorment chez moi le week-end. Plus aucune trace depuis cinq mois.»</p><div class="avis-author"><div class="avis-av av-dark">MR</div><div class="avis-info"><div class="avis-name">Maria R.</div><div class="avis-ville">📍 Thionville</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Une cliente luxembourgeoise m'a alertée à son départ après des piqûres pendant trois nuits. J'ai immédiatement bloqué la chambre. Konrad est intervenu le lendemain matin sur 4 chambres simultanément (la chambre touchée et les trois mitoyennes par précaution). Ventilation 30 minutes après l'intervention, les chambres étaient relouables le soir même. Aucune autre alerte depuis. Attestation CertiBiocide remise à mes assureurs et conservée en interne pour la traçabilité.»</p><div class="avis-author"><div class="avis-av av-green">JD</div><div class="avis-info"><div class="avis-name">Jean D.</div><div class="avis-ville">📍 Thionville</div><div class="avis-source">Avis Google vérifié</div></div></div></div></div>
+<h2>Hôtellerie professionnelle thionvilloise : clientèle d'affaires luxembourgeoise et allemande</h2>
+<p>L'hôtellerie professionnelle représente 8 % de mes interventions thionvilloises. Le secteur cumule des enjeux de réputation (avis TripAdvisor, Booking, Google, particulièrement sensibles dans la communauté professionnelle luxembourgeoise), des obligations sanitaires (ERP, code du tourisme) et des contraintes opérationnelles spécifiques aux hôtels de proximité frontalière.</p>
+<h3>Le parc hôtelier thionvillois</h3>
+<p>L'agglomération thionvilloise compte plusieurs hôtels classés (de 1 à 4 étoiles) et plusieurs établissements indépendants, principalement positionnés sur la clientèle d'affaires. La concentration hôtelière se situe au Centre (proximité gare et accès Luxembourg), aux abords des zones d'activité périphériques (hôtels d'étape pour cadres en mission) et le long des grands axes routiers vers le Grand-Duché.</p>
+<p>La clientèle se répartit en trois grands segments. Premier segment, la clientèle d'affaires luxembourgeoise (professionnels luxembourgeois logeant côté français pour des missions de plusieurs jours dans la région messine). Deuxième segment, la clientèle d'affaires allemande (professionnels sarrois ou rhénans en mission en Lorraine). Troisième segment, les familles transfrontalières en visite (frontaliers polonais, portugais, italiens recevant leur famille étendue le week-end).</p>
+<h3>Vecteurs spécifiques à l'hôtellerie thionvilloise</h3>
+<p>L'hôtellerie thionvilloise cumule trois vecteurs principaux d'introduction des punaises de lit. Premier vecteur, les valises voyageurs en provenance d'autres établissements infestés (parfois à plusieurs centaines ou milliers de kilomètres). Deuxième vecteur, le linge de lit traité en blanchisserie externe sans contrôle thermique strict. Troisième vecteur, le mobilier de chambre : matelas, sommiers, têtes de lit capitonnées, fauteuils, ces éléments offrent des refuges multiples et résistent mal aux traitements chimiques répétés.</p>
+<p>Sur 2025, j'ai traité 7 chambres d'hôtellerie thionvilloise, réparties sur 3 établissements distincts. Tous les cas ont été détectés rapidement (1 à 5 jours après l'arrivée d'une nouvelle clientèle), grâce à des protocoles de gouvernement interne et à la formation des équipes house-keeping aux signes typiques.</p>
+<h3>Protocole d'intervention hôtelière confidentiel</h3>
+<p>Pour les établissements hôteliers thionvillois, je propose un protocole d'intervention strictement confidentiel. Premier point, intervention en semaine en journée pendant les heures de moindre occupation. Deuxième point, fermeture temporaire des chambres concernées sans communication publique (reclassement clientèle vers autres chambres). Troisième point, traitement HUGETRI400 sur 4 à 8 chambres simultanément selon la configuration de l'établissement. Quatrième point, remise de l'attestation CertiBiocide #FR-57-2022 directement à la direction.</p>
+<p>Avantage hôtellerie du thermique HUGETRI400 sur le chimique. Reprise commerciale immédiate après ventilation 30 minutes, contre 4 à 6 h obligatoires pour un traitement chimique. Aucune odeur résiduelle dans la chambre. Aucun risque sanitaire pour la clientèle suivante. Garantie d'éradication en un passage.</p>
+<h3>Tarification hôtellerie thionvilloise</h3>
+<p>Pour les chambres d'hôtellerie thionvilloise, tarif unitaire dégressif selon volume traité. Une chambre isolée : 988 €. Pack de 3 à 5 chambres traitées le même jour : 750 € par chambre. Étage complet : tarif négocié sur devis. Contrat annuel de prévention avec inspection trimestrielle : devis personnalisé selon nombre de chambres et fréquence souhaitée.</p>
+<h2>HLM bailleurs sociaux et logements transfrontaliers Luxembourg : la priorité thionvilloise</h2>
+<p>La huitième catégorie regroupe deux profils intimement liés sur Thionville : les HLM gérés par les bailleurs sociaux mosellans et l'écosystème complet des logements transfrontaliers Luxembourg. Cette dernière dimension constitue la spécificité thionvilloise par excellence.</p>
+<h3>HLM thionvillois</h3>
+<p>Les HLM représentent 4 % de mes interventions thionvilloises, principalement sur les opérations gérées par Moselis, Présence Habitat 57, Batigère, Logiest et ICF Habitat dans les quartiers Beauregard, Côte des Roses et certaines parties du Centre élargi. Le parc social thionvillois est moins concentré qu'à Metz Borny ou Bellecroix mais présente les mêmes vulnérabilités techniques.</p>
+<p>Cloisons fines en plâtre, conduits techniques verticaux partagés, planchers en béton léger, plinthes basses standards. La propagation entre logements voisins est documentée à grande vitesse. Le bailleur social doit être alerté dès le premier signalement par le locataire pour déclencher une inspection coordonnée des logements adjacents.</p>
+<p>Procédure de signalement HLM en cinq étapes. Premièrement, signalement écrit au bailleur (lettre recommandée ou portail locataire) décrivant les symptômes. Deuxièmement, demande explicite de prise en charge en application de la loi ELAN. Troisièmement, attente de la réponse du bailleur (légalement, sous 8 jours). Quatrièmement, en cas de carence, saisine de la Commission départementale de conciliation. Cinquièmement, intervention thermique avec attestation CertiBiocide opposable.</p>
+<h3>Logements transfrontaliers Luxembourg : la spécificité thionvilloise</h3>
+<p>Thionville est la capitale française des frontaliers du Grand-Duché de Luxembourg. Plus de 60 000 frontaliers mosellans transitent quotidiennement par sa gare ou son réseau routier vers le Luxembourg. Une part importante de ces frontaliers réside directement à Thionville ou dans son agglomération immédiate (Yutz, Manom, Terville, Hettange-Grande).</p>
+<p>La ligne TER Thionville-Luxembourg-Ville assure plusieurs dizaines de rotations quotidiennes. Les trains CFL transportent des dizaines de milliers de voyageurs chaque jour, dans des rames partagées avec les voyageurs vers Bruxelles, Liège et Trèves. Cette concentration crée des vecteurs documentés d'introduction des punaises de lit.</p>
+<p>Sur Thionville en 2025, j'ai identifié 21 cas de logements de frontaliers contaminés via l'un des vecteurs liés au Luxembourg. Sur ces 21 cas, 11 résultaient d'un séjour professionnel au Luxembourg (hôtel d'affaires luxembourgeois infesté), 6 d'un achat de mobilier d'occasion à Luxembourg-Ville ou à Esch-sur-Alzette, 3 d'une contamination en train CFL, 1 d'un visiteur familial revenant d'Europe centrale via le Luxembourg.</p>
+<h3>Conseils prévention pour frontaliers thionvillois</h3>
+<p>Pour limiter le risque, je recommande aux frontaliers thionvillois cinq mesures de prévention. Première mesure, inspection systématique de la valise au retour de mission au Luxembourg avant ouverture dans le logement. Deuxième mesure, lavage immédiat à 60 °C minimum de tous les vêtements rapportés. Troisième mesure, stockage de la valise vide dans le garage ou la cave plutôt que dans la chambre. Quatrième mesure, vigilance accrue lors des achats de mobilier d'occasion au Luxembourg ou en Sarre allemande (inspection minutieuse des matelas, canapés, fauteuils avant transport en France). Cinquième mesure, à la moindre suspicion (piqûres en ligne au réveil, taches noires sur drap), appel immédiat au 06 52 90 46 12.</p>
+<p>L'attestation CertiBiocide #FR-57-2022 est utilisable pour démarche assurance habitation française et, selon le contrat, assurance luxembourgeoise complémentaire. Le justificatif est également utile pour réclamation auprès de l'employeur luxembourgeois si l'infestation est documentée comme provenant d'un hôtel d'affaires utilisé en mission.</p>
+<h2>Compléments pratiques pour votre logement à Thionville</h2>
+<h3>Les 7 signes qui confirment une infestation à Thionville</h3>
+<p>Sur Thionville, je rencontre les mêmes 7 signes que partout ailleurs en Moselle, mais leur ordre d'apparition est souvent inversé chez les frontaliers Luxembourg. Le premier signe constaté est rarement la piqûre, c'est plutôt la trace noire repérée au pli du drap au retour d'un week-end en famille. Voici la check-list complète à appliquer dans cet ordre.</p>
+<p><strong>Signe numéro 1 chez les frontaliers Beauregard et Saint-Pierre : les piqûres en ligne au retour de week-end.</strong> Le profil typique du frontalier mosellan rentre de Cracovie, Lisbonne, Bruxelles ou Trèves le dimanche soir et constate les premières marques au matin du mardi ou du mercredi. Trois piqûres alignées sur l'avant-bras gauche ou la nuque, persistantes 5 à 7 jours, totalement différentes des piqûres de moustiques estivales de la Moselle frontalière qui s'estompent en 24 à 48 heures.</p>
+<p><strong>Signe numéro 2 sur les copropriétés ouvrières de la Côte des Roses : taches noires en chapelet le long des plinthes basses.</strong> Les copropriétés des années 50-70 héritées du boom sidérurgique ont des plinthes basses minces qui ont souvent décollé du mur après 50 ans. Inspectez en bas de chaque mur de chambre avec une lampe torche frontale. Les chapelets de points noirs de 1 à 2 mm sont caractéristiques.</p>
+<p><strong>Signe numéro 3 dans les pavillons mitoyens de La Milliaire : mues translucides accumulées dans les rainures des cloisons mitoyennes.</strong> Les anciennes cités ouvrières sidérurgiques ont des cloisons partagées où les punaises remontent depuis le pavillon voisin. Les mues s'accumulent dans la jonction sol-mur côté mitoyenneté. Indice fiable d'une propagation déjà active depuis le voisin.</p>
+<p><strong>Signe numéro 4 dans les meublés frontaliers Centre proche gare : odeur sucrée perceptible au retour le vendredi soir.</strong> Le frontalier qui rentre du travail luxembourgeois après cinq jours d'absence sent immédiatement l'odeur douceâtre dans la chambre fermée. Particulièrement net dans les T1 et T2 meublés des résidences proches de la gare CFL Thionville.</p>
+<p><strong>Signe numéro 5 sur les hôtels d'affaires luxembourgeoise du Centre : taches de sang sur les draps blancs.</strong> Les femmes de chambre des établissements thionvillois accueillant la clientèle d'affaires luxembourgeoise sont formées à repérer immédiatement les marques rougeâtres sur taies et draps. Signal d'alerte qui déclenche le protocole d'isolement immédiat de la chambre.</p>
+<p><strong>Signe numéro 6 dans les T2 de Beauregard : insectes visibles dans les rainures du sommier à lattes.</strong> Les meublés frontaliers équipés de sommiers à lattes industriels (modèles standards mobilier d'occasion ou Ikea) offrent des refuges parfaits dans les espaces inter-lattes. Inspection avec lampe et loupe entre chaque latte au moins une fois par mois.</p>
+<p><strong>Signe numéro 7 dans les pavillons mosellans Veymerange : œufs blancs nacrés dans les fissures des charpentes anciennes.</strong> Les maisons mosellanes traditionnelles 1880-1930 de Veymerange ont des charpentes en bois ancien fissuré qui hébergent les pontes. Inspection des combles aménageables avec lampe puissante au moins une fois par an pour les propriétaires.</p>
+<h3>Méthode HUGETRI400 : déroulé adapté au territoire thionvillois transfrontalier</h3>
+<p>Sur Thionville, j'adapte le déroulé HUGETRI400 aux contraintes spécifiques des frontaliers Luxembourg, des copropriétés ouvrières mitoyennes et des pavillons cités sidérurgiques. Voici les 7 étapes calibrées pour le territoire thionvillois.</p>
+<p><strong>Étape 1 : appel et devis sous 2 heures, en français ou en allemand selon le profil.</strong> Beaucoup de frontaliers thionvillois travaillent en allemand au Luxembourg ou en Sarre. J'accepte les appels et échanges écrits en allemand pour clarifier les détails techniques quand c'est nécessaire. Devis fixe communiqué avant intervention.</p>
+<p><strong>Étape 2 : planification compatible avec horaires frontaliers Luxembourg.</strong> Les frontaliers partent typiquement entre 5h30 et 7h vers Luxembourg-Ville et rentrent entre 18h et 20h via la ligne CFL. J'organise les interventions sur leur jour de télétravail (vendredi le plus souvent) ou sur le créneau 9h à 17h en leur absence avec gestion des clés via le bailleur.</p>
+<p><strong>Étape 3 : préparation minimaliste calibrée frontaliers.</strong> Pas besoin de vider le meublé. Pour les frontaliers en bail mobilité (1 à 10 mois) qui voyagent léger, la checklist est encore plus simple : retirer documents administratifs sensibles (passeports, cartes de séjour luxembourgeoises, contrats de travail) et bagages cabine prêts à partir.</p>
+<p><strong>Étape 4 : installation HUGETRI400 avec protocole copropriété ouvrière.</strong> Sur les copropriétés ouvrières de la Côte des Roses et Beauregard, j'installe systématiquement des sondes thermiques aux jonctions cloisons mitoyennes. Le calibrage tient compte des conduits techniques verticaux qui constituent des points froids potentiels. Information préalable du syndic et des voisins de palier obligatoire.</p>
+<p><strong>Étape 5 : 58,8 °C en continu pendant 5 à 9 heures selon configuration.</strong> Pour un studio frontalier de 25 m² Beauregard, 4 à 5 heures suffisent. Pour un pavillon mitoyen T4 La Milliaire, 7 à 9 heures avec attention particulière au grenier communicant. Pour une maison mosellane Veymerange 150 m², 9 à 11 heures avec calibrage différencié combles aménagés.</p>
+<p><strong>Étape 6 : retour le soir même, compatible reprise travail Luxembourg le lendemain.</strong> Le frontalier traité le mercredi rentre le soir et reprend son train CFL vers Luxembourg-Ville le jeudi 6h30 sans contrainte. Aucun délai toxicologique, aucune interruption de l'activité professionnelle transfrontalière.</p>
+<p><strong>Étape 7 : attestation CertiBiocide #FR-57-2022 transmissible employeur Luxembourg.</strong> Document opposable au syndic, au bailleur français, à l'assurance habitation française et, selon contrat, à l'assurance multirisque luxembourgeoise complémentaire des frontaliers. Document recevable par les directions RH des grandes banques et fiduciaires luxembourgeoises pour réclamation interne si l'infestation est tracée jusqu'à un hôtel d'affaires utilisé en mission Kirchberg.</p>
+<h3>Cadre juridique : loi ELAN appliquée aux situations frontalières et copropriétés ouvrières thionvilloises</h3>
+<p>Sur Thionville, l'application de la loi ELAN du 23 novembre 2018 et du décret décence du 30 janvier 2002 prend des formes spécifiques liées au profil frontalier des locataires et au parc copropriétés ouvrières dégradé. Voici les configurations juridiques que je rencontre le plus souvent.</p>
+<p><strong>Frontalier en bail mobilité : application stricte de la loi ELAN.</strong> Le frontalier en bail mobilité de 6 à 10 mois, très fréquent à Thionville pour les missions luxembourgeoises temporaires, bénéficie de la même protection que tout locataire français. Bailleur responsable si infestation antérieure documentée, locataire si imputable. La preuve de l'antériorité repose sur l'état des lieux d'entrée, qui doit obligatoirement mentionner la propreté du matelas et l'absence de signes visibles.</p>
+<p><strong>Copropriété ouvrière Côte des Roses : responsabilité collective sur conduits partagés.</strong> Quand l'infestation se propage via les conduits techniques verticaux entre étages d'une copropriété ouvrière des années 50-70, la responsabilité bascule sur la copropriété (parties communes). Le syndic doit convoquer une assemblée générale extraordinaire pour vote du budget exceptionnel d'intervention sur les gaines techniques.</p>
+<p><strong>Pavillon mitoyen La Milliaire : recours civil voisin documenté.</strong> Quand un pavillon mitoyen de cité sidérurgique est contaminé depuis le voisin direct (cloisons partagées, combles communicants, jardinets accolés), un recours civil reste possible si le voisin avait préalablement signalé son infestation sans la traiter correctement. Mon attestation CertiBiocide datée constitue la pièce de preuve principale.</p>
+<p><strong>Hôtel d'affaires Centre Thionville : obligation ERP renforcée.</strong> Les hôtels du Centre thionvillois accueillant la clientèle luxembourgeoise sont soumis aux obligations ERP avec inspection ARS Grand Est possible. Une infestation non traitée et non documentée peut entraîner suspension administrative temporaire et fermeture commerciale immédiate.</p>
+<p><strong>Désaccord locataire-bailleur thionvillois : Commission de conciliation Moselle.</strong> Le locataire thionvillois en désaccord avec son bailleur peut saisir gratuitement la Commission départementale de conciliation Moselle, qui siège à Metz. La médiation aboutit dans environ 60 % des cas à une prise en charge négociée. En cas d'échec, recours devant le tribunal judiciaire de Thionville.</p>
+<p><strong>Frontalier et indemnisation employeur Luxembourg : précédents jurisprudentiels.</strong> Plusieurs précédents existent depuis 2023 où des employeurs luxembourgeois (notamment grandes fiduciaires Big Four) ont accepté de prendre en charge les traitements de leurs frontaliers contaminés en mission. La condition est la documentation rigoureuse de la chaîne d'événements (mission programmée, hôtel utilisé, signalements antérieurs autres salariés).</p>
+<p><strong>Mon attestation CertiBiocide #FR-57-2022 dans toutes ces configurations.</strong> Document unique reconnu par bailleurs sociaux mosellans, assureurs français, plateformes locations courte durée, employeurs luxembourgeois grands comptes, ARS Grand Est et tribunaux civils.</p>
+<h3>Prévention par type de logement thionvillois : du frontalier Beauregard au pavillon mitoyen La Milliaire</h3>
+<p>La prévention des punaises de lit sur Thionville suit des protocoles différenciés selon que vous êtes frontalier Luxembourg en meublé Beauregard, copropriétaire ouvrier Côte des Roses, propriétaire pavillon mitoyen La Milliaire ou propriétaire maison mosellane Veymerange. Voici les bonnes pratiques par profil.</p>
+<p><strong>Frontalier Luxembourg en meublé Beauregard, Saint-Pierre, Centre proche gare CFL.</strong> Inspection systématique de la valise au retour de week-end famille (zip, doublure, poignées, roulettes) avant ouverture dans le studio. Lavage immédiat à 60 °C minimum de tous les vêtements rapportés, séchage 30 minutes minimum. Stockage de la valise vide dans la cave commune ou le local vélos plutôt que dans la chambre. Vigilance accrue lors des séjours hôteliers professionnels au Kirchberg ou Esch-sur-Alzette.</p>
+<p><strong>Copropriétaire des copropriétés ouvrières Côte des Roses, Beauregard.</strong> Inspection trimestrielle des conduits techniques verticaux accessibles (gaines plomberie, ventilation collective, vide-ordures dans les tours anciennes). Information immédiate du syndic dès le moindre signe visuel chez vous ou chez un voisin de palier. Demande explicite au syndic d'inspection coordonnée des appartements adjacents au moindre cas confirmé.</p>
+<p><strong>Propriétaire pavillon mitoyen cité ouvrière La Milliaire.</strong> Inspection annuelle des combles communicants avec le pavillon voisin direct. Concertation amiable préventive avec le voisin sur les bonnes pratiques (achats mobilier d'occasion, voyages de famille, hébergement de proches). Traitement coordonné simultané recommandé en cas d'infestation documentée chez l'un des deux pavillons mitoyens.</p>
+<p><strong>Propriétaire maison mosellane Veymerange.</strong> Inspection trimestrielle des charpentes anciennes accessibles, des armoires lorraines familiales et des lits en bois massif d'époque. Vigilance accrue lors des achats brocantes locales (vide-greniers de Thionville, marchés de la Rentrée, brocantes transfrontalières Saarbrücken). Stockage du mobilier d'occasion 48 heures dans le garage avant rentrée dans la maison.</p>
+<p><strong>Hôtelier indépendant Centre Thionville accueillant clientèle d'affaires luxembourgeoise.</strong> Formation hebdomadaire des équipes house-keeping aux signes typiques. Inspection systématique entre chaque réservation. Contrat de prévention trimestriel avec inspection professionnelle CertiBiocide. Procédure d'isolement immédiat des chambres en cas de signalement client luxembourgeois.</p>
+<p><strong>Hôte Airbnb Centre Thionville et abords gare CFL.</strong> Inspection visuelle systématique entre chaque réservation (matelas, sommiers, plinthes, prises électriques, derrière têtes de lit capitonnées). Lavage à 60 °C de tout le linge entre voyageurs. Renouvellement périodique des coussins décoratifs et plaids. Communication transparente avec voyageurs en cas de moindre doute.</p>
+<p><strong>Famille avec enfants frontaliers visitant grands-parents en EHPAD ou résidence seniors thionvillois.</strong> Inspection des sacs et bagages avant entrée chambre du parent âgé. Lavage à 60 °C des vêtements personnels apportés à l'EHPAD. Communication avec direction de l'établissement en cas d'antécédent récent d'infestation au domicile familial.</p>
+<h3>Protocole après traitement HUGETRI400 sur Thionville : 30 jours de suivi calibré frontalier</h3>
+<p>Après traitement HUGETRI400 sur un logement thionvillois, le suivi des 30 jours suivants est calibré selon le profil de l'occupant et le type de logement traité. Voici les phases et bonnes pratiques.</p>
+<p><strong>Premières 48 heures pour un frontalier Luxembourg en meublé.</strong> Aération intensive du studio 2 heures fenêtres ouvertes. Lavage immédiat à 60 °C de tout le linge de lit (draps CFL, taies, housses voyage). Aspirateur soigneux sur sols, plinthes, recoins, dessous mobilier, sac jeté immédiatement dans poubelle extérieure du local vélos. Reprise normale du train CFL le lendemain matin sans contrainte particulière.</p>
+<p><strong>Première semaine pour une copropriété ouvrière Côte des Roses.</strong> Surveillance attentive des nouveaux signes (piqûres, taches, mues). Information continue du syndic sur l'absence de retour. Demande au syndic d'inspection coordonnée des appartements voisins de palier dans les 7 jours pour vérifier l'absence de propagation latérale via les conduits techniques.</p>
+<p><strong>Premier mois pour un pavillon mitoyen La Milliaire.</strong> Concertation amiable continue avec le voisin direct sur l'absence de signes chez lui également. Si signe apparaît chez le voisin dans le mois suivant, traitement coordonné simultané recommandé pour éviter le ping-pong infectieux entre les deux pavillons mitoyens.</p>
+<p><strong>Premier mois pour une maison mosellane Veymerange.</strong> Réinstallation progressive des éléments thermosensibles que vous aviez retirés (bougies de la commode familiale, vinyles d'époque, plantes vivaces, médicaments fragiles). Inspection mensuelle des armoires lorraines anciennes et lits en bois massif d'époque pour vérifier l'absence de retour.</p>
+<p><strong>Premier semestre pour un hôtel d'affaires Centre Thionville.</strong> Reprise immédiate de la commercialisation des chambres traitées dès la fin de la ventilation 30 minutes. Information de la direction et des équipes house-keeping sur la traçabilité de l'intervention. Conservation interne de l'attestation CertiBiocide pour traçabilité ARS et communication aux clients luxembourgeois en cas de demande.</p>
+<p><strong>Garantie SAV de 30 jours, particulièrement adaptée aux profils frontaliers thionvillois.</strong> En cas de retour documenté dans les 30 jours suivant l'intervention initiale, j'effectue une seconde intervention sans frais supplémentaire. Cette garantie couvre notamment les cas de recontamination depuis valise insuffisamment inspectée au retour de week-end famille ou depuis hôtel professionnel luxembourgeois utilisé entre temps.</p>
+<h3>Garantie d'éradication HUGETRI400 et engagements professionnels sur le territoire thionvillois</h3>
+<p>L'engagement CertiBiocide #FR-57-2022 inclut plusieurs garanties explicites particulièrement adaptées aux configurations thionvilloises (frontaliers, copropriétés ouvrières, pavillons mitoyens, hôtels d'affaires luxembourgeoise).</p>
+<p><strong>Garantie d'éradication en un seul passage HUGETRI400.</strong> Le traitement thermique à 58,8 °C élimine 100 % des populations en place (adultes, larves, nymphes, œufs) en une seule intervention de 4 à 11 heures selon configuration thionvilloise. Aucun second passage requis. Différence majeure avec les protocoles chimiques qui exigent typiquement 2 à 3 passages espacés de 14 à 21 jours, incompatibles avec le rythme professionnel des frontaliers luxembourgeois.</p>
+<p><strong>Garantie SAV 30 jours calibrée frontaliers.</strong> Seconde intervention gratuite en cas de retour documenté dans les 30 jours. Particulièrement utile pour les frontaliers thionvillois qui voyagent fréquemment et peuvent recontaminer leur logement depuis un hôtel d'affaires luxembourgeois ou un séjour familial à l'étranger.</p>
+<p><strong>Garantie zéro produit chimique pour les copropriétés ouvrières dégradées Côte des Roses.</strong> Les copropriétés ouvrières des années 50-70 ont des cloisons fines avec porosité accrue. Le traitement chimique présenterait un risque de migration des résidus vers les appartements voisins via les fissures et conduits. La chaleur sèche HUGETRI400 ne présente aucun risque de migration ni de résidu.</p>
+<p><strong>Garantie zéro délai toxicologique pour les meublés frontaliers Beauregard.</strong> Le frontalier traité le mercredi rentre le soir même chez lui et reprend son train CFL vers Luxembourg le jeudi matin sans aucune contrainte. Aucun risque sanitaire, aucune odeur, aucun résidu, aucune désorption à attendre.</p>
+<p><strong>Garantie compatibilité patrimoine ancien pour les maisons mosellanes Veymerange et immeubles bourgeois Centre.</strong> Compatible avec les boiseries anciennes, parquets à lattes larges en chêne, moulures plâtrées d'époque, cheminées en marbre conservées, charpentes bois fissurées. Aucun dégât sur ces éléments patrimoniaux mosellans hérités du XIXe siècle ou de la Belle Époque allemande.</p>
+<p><strong>Garantie attestation officielle CertiBiocide #FR-57-2022 transmissible international.</strong> Document recevable bailleurs publics et privés mosellans (Moselis, Présence Habitat 57, Batigère, Logiest, ICF Habitat), assurances habitation françaises, plateformes Airbnb Booking Abritel, ARS Grand Est, et selon contrat, assurances multirisques transfrontalières luxembourgeoises et employeurs luxembourgeois grands comptes pour les frontaliers thionvillois.</p>
+<h3>Chiffres clés : interventions Le Congélo Thermique sur Thionville et la nord Moselle frontalière 2025</h3>
+<p>Quelques chiffres pour situer mon activité spécifiquement sur l'agglomération thionvilloise et la zone nord Moselle frontalière du Luxembourg en 2025. Ces données reflètent l'expérience cumulée Konrad Kumolka, franchisé Moselle depuis 2022 avec agrément CertiBiocide #FR-57-2022.</p>
+<p><strong>Volume d'interventions thionvilloises 2025.</strong> 87 interventions sur l'agglomération thionvilloise (Centre, Beauregard, Côte des Roses, Saint-Pierre, La Milliaire, Veymerange) plus 45 interventions sur les communes nord Moselle de l'aire frontalière (Yutz, Manom, Terville, Hettange-Grande, Audun-le-Tiche, Cattenom). Total zone nord Moselle frontalière : 132 interventions.</p>
+<p><strong>Délai moyen d'intervention sur Thionville.</strong> 24 à 48 heures entre appel initial et intervention pour 75 % des cas thionvillois. Pour les frontaliers en bail mobilité avec contrainte de reprise rapide du travail au Luxembourg, intervention sous 24 heures dans 85 % des cas. Pour les hôtels Centre Thionville accueillant clientèle d'affaires luxembourgeoise, intervention possible le jour même pour préserver la commercialisation.</p>
+<p><strong>Taux de succès en un passage Thionville.</strong> 99 % d'éradication confirmée à 30 jours après une seule intervention HUGETRI400 sur le territoire thionvillois. Le 1 % résiduel correspond aux cas de recontamination externe rapide depuis nouvelle valise mal inspectée au retour de week-end ou depuis hôtel d'affaires luxembourgeois infesté entre temps.</p>
+<p><strong>Répartition par type de logement Thionville 2025.</strong> Sur les 87 interventions thionvilloises, la répartition s'établit ainsi : meublés frontaliers Luxembourg 28 %, copropriétés ouvrières années 50-70 Côte des Roses Beauregard 22 %, logements ouvriers sidérurgiques anciens 18 %, pavillons mitoyens cités sidérurgiques La Milliaire 12 %, hôtellerie professionnelle Centre 8 %, maisons mosellanes Veymerange 6 %, HLM bailleurs sociaux 4 %, EHPAD résidences seniors 2 %.</p>
+<p><strong>Vecteurs d'introduction documentés Thionville.</strong> Sur les cas où l'origine a pu être documentée (environ 80 % des interventions thionvilloises), la répartition est : retour de mission professionnelle au Luxembourg 28 %, retour de week-end famille international (Pologne, Portugal, Roumanie, Belgique) 24 %, propagation depuis voisin mitoyen copropriété ou pavillon 18 %, achats mobilier d'occasion (Saarbrücken Flohmarkt, Le Bon Coin Lorraine) 14 %, contamination en train CFL 8 %, autres causes 8 %.</p>
+<p><strong>Profil des clients thionvillois.</strong> Frontaliers Luxembourg en meublé 38 %, particuliers locataires non frontaliers 22 %, particuliers propriétaires occupants 18 %, gestionnaires de meublés et locations courte durée 8 %, hôteliers professionnels 6 %, bailleurs sociaux et privés 5 %, gestionnaires EHPAD résidences seniors 3 %.</p>
+<p><strong>Avis et satisfaction Thionville.</strong> Note moyenne 4,9/5 sur les avis vérifiés Google et plateformes professionnelles concernant l'agglomération thionvilloise. 97 % de clients thionvillois recommandent Le Congélo Thermique à leur entourage frontalier ou de quartier. 57 % des hôteliers du Centre Thionville ayant fait appel une première fois contractualisent un suivi trimestriel.</p>
+<div class="villes-proches">
+<div class="vp-title">Konrad intervient aussi dans les communes voisines de la Moselle</div>
+<div class="vp-grid"><a class="vp-a" href="/blog/punaises-de-lit-logement-metz/">Metz</a><a class="vp-a" href="/blog/punaises-de-lit-logement-sarreguemines/">Sarreguemines</a><a class="vp-a" href="/blog/punaises-de-lit-logement-forbach/">Forbach</a><a class="vp-a" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/">Toute la Moselle (57)</a></div>
+</div>
+<h2>FAQ locale Thionville</h2>
+<div class="article-faq">
+<div class="faq-title">Questions fréquentes punaises de lit par type de logement à Thionville</div>
+<div class="fq"><div class="fq-q">Je travaille au Luxembourg et habite Thionville, comment éviter de ramener des punaises ?<span class="fq-icon">+</span></div><div class="fq-a">Cinq règles à appliquer. Inspecter la valise au retour de mission avant ouverture. Laver à 60 °C minimum tous les vêtements rapportés. Stocker la valise vide dans le garage ou la cave. Vigilance accrue lors des achats de mobilier d'occasion au Luxembourg ou en Sarre. À la moindre suspicion, appelez Konrad au 06 52 90 46 12. Intervention sous 24 h, attestation CertiBiocide #FR-57-2022 utilisable pour assurance française et selon contrat luxembourgeoise.</div></div>
+<div class="fq"><div class="fq-q">Les pavillons mitoyens d'anciennes cités ouvrières à La Milliaire sont-ils plus à risque ?<span class="fq-icon">+</span></div><div class="fq-a">Oui clairement. Les pavillons mitoyens des cités ouvrières de La Milliaire ont des cloisons partagées, des combles communicants et des jardinets accolés qui facilitent la migration des punaises de lit d'un logement à l'autre. Une infestation chez un voisin peut atteindre votre habitation en quelques semaines. À la moindre piqûre suspecte ou trace noire sur le matelas, contactez Konrad au 06 52 90 46 12 pour une intervention sous 24 h.</div></div>
+<div class="fq"><div class="fq-q">Combien coûte un traitement thermique punaises dans un meublé frontalier à Thionville ?<span class="fq-icon">+</span></div><div class="fq-a">Pour un studio ou T1 meublé frontalier (18 à 35 m²), le tarif varie de 988 € à 1 388 €. Pour un T2 ou T3 frontalier, 1 288 € à 1 588 €. Intervention 4 à 7 h selon surface, planifiable pendant vos heures de travail au Luxembourg. Attestation CertiBiocide #FR-57-2022 systématiquement remise, utilisable pour démarches assurance française et selon contrat assurance luxembourgeoise complémentaire.</div></div>
+<div class="fq"><div class="fq-q">Mon employeur luxembourgeois doit-il prendre en charge si j'ai eu des punaises lors d'une mission ?<span class="fq-icon">+</span></div><div class="fq-a">C'est un cas réel et de plus en plus fréquent. Si vous pouvez documenter que l'infestation provient d'un hôtel d'affaires utilisé en mission pour votre employeur luxembourgeois (signalements antérieurs d'autres salariés, attestations professionnelles de la chaîne hôtelière, audit interne employeur), une réclamation pour prise en charge devient légitime. Mon attestation CertiBiocide #FR-57-2022 documente précisément la date, le périmètre traité et la méthode utilisée, ce qui constitue la pièce justificative principale du dossier.</div></div>
+<div class="fq"><div class="fq-q">Les copropriétés ouvrières des années 50-70 de Thionville sont-elles plus à risque ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. Les copropriétés ouvrières de la Côte des Roses et de Beauregard, héritées du boom sidérurgique, ont des cloisons fines et des conduits techniques partagés (gaines électriques, ventilation, vide-ordures). Une infestation peut migrer vers les appartements voisins en quelques semaines via ces points faibles. Notre traitement HUGETRI400 traite intégralement votre logement en une intervention de 6 à 8 h, mais nous recommandons d'alerter le syndic pour faire inspecter les appartements mitoyens.</div></div>
+<div class="fq"><div class="fq-q">Le train CFL Thionville-Luxembourg peut-il transporter des punaises de lit ?<span class="fq-icon">+</span></div><div class="fq-a">Documenté mais peu fréquent. Les rames CFL sont nettoyées régulièrement, mais le partage des espaces (sièges en tissu, repose-bagages, espaces voyageurs) avec des passagers en transit international (Bruxelles, Liège, Trèves) constitue théoriquement un vecteur. La transmission par train reste rare comparée à la transmission par hôtel ou meublé. La prévention principale reste l'inspection de votre valise et de vos vêtements après tout déplacement professionnel.</div></div>
+<div class="fq"><div class="fq-q">Je gère un meublé Airbnb dans le Centre Thionville, que faire en cas de signalement voyageur ?<span class="fq-icon">+</span></div><div class="fq-a">Réactivité immédiate. Appelez Konrad au 06 52 90 46 12 dès le signalement. Pour les Airbnb thionvillois, je propose un protocole d'intervention express : appel le matin, intervention dans la journée, meublé livré le soir même propre, attestation CertiBiocide #FR-57-2022 transmise par mail. Cette attestation est immédiatement transmissible à Airbnb, Booking et Abritel pour rouvrir l'annonce et rassurer les voyageurs suivants. Tarif 1 188 € à 1 488 € selon surface.</div></div>
+<div class="fq"><div class="fq-q">Combien d'interventions Konrad réalise-t-il par an sur Thionville ?<span class="fq-icon">+</span></div><div class="fq-a">Plus de 87 interventions sur l'agglomération thionvilloise en 2025. Principalement meublés frontaliers (28 %), copropriétés ouvrières des années 50-70 (22 %), logements ouvriers sidérurgiques anciens (18 %), pavillons mitoyens cité ouvrière La Milliaire (12 %), hôtellerie professionnelle (8 %), maisons mosellanes individuelles Veymerange (6 %), HLM (4 %), EHPAD résidences seniors (2 %). 65 interventions sur 87 livrées en moins de 48 h.</div></div>
+</div>
+</div><!-- fin article-body -->
+<!-- MAILLAGE INTERNE DIVERSIFIÉ -->
+<div class="article-maillage">
+<div class="ml-title">Pour aller plus loin Guides Moselle</div>
+<div class="ml-grid">
+<a class="ml-card" href="/blog/reconnaitre-punaises-de-lit-thionville/">
+<div class="ml-type">Diagnostic</div>
+<div class="ml-title-card">Reconnaître punaises Thionville</div>
+<div class="ml-desc">Les 7 signes</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/blog/prix-traitement-punaises-57/">
+<div class="ml-type">Guide prix</div>
+<div class="ml-title-card">Prix traitement Moselle 2026</div>
+<div class="ml-desc">Grille tarifaire complète</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/prestations/traitement-thermique-punaises-lit-thionville/">
+<div class="ml-type">Prestation</div>
+<div class="ml-title-card">Traitement punaises Thionville</div>
+<div class="ml-desc">Sous 24h à Thionville</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+</div>
+</div>
+<!-- AUTEUR E-E-A-T -->
+<div class="author-box" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+<div class="author-av"><img alt="Konrad Kumolka" itemprop="image" src="https://lecongelothermique.fr/wp-content/uploads/2025/06/konrad.webp"/></div>
+<div>
+<div class="author-name" itemprop="name">Konrad Kumolka</div>
+<div class="author-role" itemprop="jobTitle">Technicien thermique certifié Moselle (57)</div>
+<div class="author-bio" itemprop="description">Konrad Kumolka, technicien certifié CertiBiocide, intervient dans tout le département de la Moselle (57). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Metz, Thionville, Sarreguemines et dans toutes les communes du 57.</div>
+<div class="author-certs">
+<span class="cert">CertiBiocide #FR-57-2022</span>
+<span class="cert">Certiphyto</span>
+<span class="cert">Franchisé Le Congélo Thermique depuis 2022</span>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<!-- CTA -->
+<div class="sb-cta">
+<div class="sb-top">
+<div class="sb-top-title">Intervention sous 24h <br/>à Thionville</div>
+<div class="sb-top-sub">Devis gratuit · Réponse sous 2h</div>
+</div>
+<div class="sb-body">
+<div class="sb-avail"><span class="sb-dot"></span>Konrad disponible aujourd'hui</div>
+<div class="sb-name">Konrad Kumolka</div>
+<div class="sb-dept">CertiBiocide #FR-57-2022 · Moselle (57)</div>
+<a class="btn-call" href="tel:+33652904612">06 52 90 46 12</a>
+<a class="btn-devis" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/#devis-dept">Demander un devis gratuit</a>
+</div>
+</div>
+<!-- ARTICLES LIÉS DIVERSIFIÉS, JAMAIS CIRCULAIRES -->
+<div class="sb-related">
+<h3>Sur le même sujet</h3>
+<a class="sb-art" href="/notre-process-dinterventions/">
+<div class="sb-art-type">Processus</div>
+<div class="sb-art-title">Comment se déroule une intervention thermique</div>
+</a>
+<a class="sb-art" href="/faq-punaises-de-lit/">
+<div class="sb-art-type">FAQ complète</div>
+<div class="sb-art-title">35 questions sur les punaises de lit répondues</div>
+</a>
+<a class="sb-art" href="/blog/reconnaitre-punaises-de-lit-thionville/">
+<div class="sb-art-type">Diagnostic</div>
+<div class="sb-art-title">Reconnaître punaises Thionville</div>
+</a>
+<a class="sb-art" href="/blog/prix-traitement-punaises-57/">
+<div class="sb-art-type">Guide prix</div>
+<div class="sb-art-title">Prix traitement Moselle 2026</div>
+</a>
+<a class="sb-art" href="/prestations/traitement-thermique-punaises-de-lit-moselle-57/">
+<div class="sb-art-type">Page locale</div>
+<div class="sb-art-title">Konrad Kumolka Moselle (57)</div>
+</a>
+</div>
+</aside>
+</div>
+<footer>
+<p>© 2026 Le Congélo Thermique · <a href="/">Accueil</a> · <a href="/tarifs/">Tarifs</a> · <a href="/faq-punaises-de-lit/">FAQ</a> · <a href="/blog/">Blog</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+</footer>
+<script>
+document.querySelectorAll('.fq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling, open = a.classList.contains('vis');
+    document.querySelectorAll('.fq-a').forEach(x => x.classList.remove('vis'));
+    document.querySelectorAll('.fq-q').forEach(x => { x.classList.remove('open'); x.querySelector('.fq-icon').textContent = '+'; });
+    if (!open) { a.classList.add('vis'); q.classList.add('open'); q.querySelector('.fq-icon').textContent = '−'; }
+  });
+});
+
+// Burger mobile menu
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (burgerBtn && mobileMenu) {
+  burgerBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', open);
+    burgerBtn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+}
+</script>
+</body>
+</html>

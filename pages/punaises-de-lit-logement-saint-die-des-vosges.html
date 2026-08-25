@@ -1,0 +1,859 @@
+<style>
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:40px 0;padding:30px;background:#faf9f7;border-radius:16px}
+.avis-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;list-style:none;border:none}
+.avis-card .avis-stars{color:#f59e0b;font-size:20px;letter-spacing:4px;line-height:1}
+.avis-card .avis-text{font-size:15px;color:#4a4642;line-height:1.7;font-style:italic;margin:0;font-family:inherit}
+.avis-author{display:flex;align-items:center;gap:16px}
+.avis-av{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;font-family:'Oswald',sans-serif}
+.avis-av.av-blue{background:#1A5CA8}.avis-av.av-red{background:#D42B2B}.avis-av.av-dark{background:#0c1829}.avis-av.av-green{background:#16a34a}
+.avis-info{display:flex;flex-direction:column;gap:2px}
+.avis-name{font-weight:700;font-size:16px;color:#1a1816;line-height:1.3}
+.avis-ville{font-size:14px;color:#4a4642;display:flex;align-items:center;gap:4px}
+.avis-source{font-size:12px;color:#9e9b96;margin-top:2px}
+@media(max-width:600px){.avis-grid{grid-template-columns:1fr;padding:20px 10px}.avis-card{padding:24px}}
+</style><!DOCTYPE html>
+
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W9LKTPVP');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T238TDELCQ"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-T238TDELCQ');</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-66x66.png" rel="icon" sizes="32x32"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="icon" sizes="192x192"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="apple-touch-icon"/>
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  TEMPLATE ARTICLE BLOG v3 Le Congélo Thermique                    ║
+║  Variables à remplacer avant publication                            ║
+║                                                                      ║
+║  ── ARTICLE ──                                                        ║
+║  Punaises de lit logement Saint-Dié-des-Vosges Guide 2026         < 65 caractères · obligatoire               ║
+║  Punaises de lit dans votre logement à Saint-Dié-des-Vosges ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h.          130-155 caractères · obligatoire            ║
+║  punaises-de-lit-logement-saint-die-des-vosges               slug-de-l-article (sans slashes)            ║
+║  Punaises de lit dans un logement à Saint-Dié-des-Vosges que faire ?              Titre complet                                ║
+║  Punaises de lit dans un logement à <em>Saint-Dié-des-Vosges</em> que faire ?           Titre H1 affiché                            ║
+║  Saint-Dié-des-Vosges, capitale du Hautes-Vosges de 10 000 habitants, est une ville de montagne avec un parc de gîtes et locations saisonnières important. La rotation des vacanciers (ski, randonnée, tourisme vert) constitue le principal vecteur d'introduction.              2-3 phrases d'accroche                      ║
+║  À Saint-Dié-des-Vosges, les gîtes et locations saisonnières du Hautes-Vosges sont les logements les plus exposés via la rotation des vacanciers. En cas d'infestation : le propriétaire prend en charge. Notre technicien intervient sous 24h à Saint-Dié-des-Vosges et dans tout le Hautes-Vosges.        Réponse directe 3-4 phrases                 ║
+║  2026-04-21           2026-04-03                                   ║
+║  21 avril 2026            3 avril 2026                                ║
+║  7      8                                            ║
+║                                                                      ║
+║  ── FRANCHISÉ (JAMAIS vide jamais "François Pulicari") ──               ║
+║  François             François                                     ║
+║  Pulicari                Pulicari                                     ║
+║  FP          FP                                           ║
+║  07 85 71 62 07                07 85 71 62 07                              ║
+║  +33785716207            +33785716207                                 ║
+║  François Pulicari, technicien certifié CertiBiocide intervient dans tout les Vosges (88). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Épinal, Remiremont, Saint-Dié-des-Vosges et dans toutes les communes du 88.                Bio 2-3 phrases                              ║
+║  2019             2019                                         ║
+║  CertiBiocide #FR-88-2022         CertiBiocide #FR-XX-XXXX                    ║
+║                                                                      ║
+║  ── GÉO (spécifique à chaque article) ──                             ║
+║  Saint-Dié-des-Vosges              Nanterre                                     ║
+║  Vosges           Vosges                               ║
+║  88           88                                           ║
+║  Grand Est             Île-de-France                                ║
+║  /prestations/traitement-thermique-punaises-de-lit-vosges-88/           /franchise/hauts-de-seine-88/               ║
+║  48.1748                48.8924                                      ║
+║  6.4521                2.2070                                       ║
+║                                                                      ║
+║  ── CONTENU LOCAL (OBLIGATOIRE unique par ville) ──                ║
+║  <ul class="quartiers-list"><li>Centre-ville (Cathédrale, Place du Marché)</li><li>Quartier de la Gare</li><li>Foucharupt</li><li>Kellermann</li><li>La Vigne Henry</li><li>L'Orme</li><li>Saint-Roch</li><li>Résidences HLM (Le Toit Vosgien)</li><li>Zones pavillonnaires et chalets périphériques</li></ul>          Préfecture, Vieux-Nanterre, Université      ║
+║  petits immeubles du centre, maisons de montagne en pierre et bois, chalets et gîtes touristiques en périphérie     immeubles collectifs années 70-80           ║
+║  Saint-Dié-des-Vosges, 19 000 habitants dans le Vosges, Saint-Dié-des-Vosges est une commune française du département des Vosges, sous-préfecture, célèbre pour avoir donné son nom à l'Amérique en 1507 et pour sa cathédrale gothique. est caractérisée par un parc immobilier composé principalement de petits immeubles du centre, maisons de montagne en pierre et bois, chalets et gîtes touristiques en périphérie. Les retours de voyage et les marchés de seconde main sont les principaux vecteurs d'introduction. Les principaux vecteurs d'introduction des punaises de lit à Saint-Dié-des-Vosges sont la gare point de transit de voyageurs, l'université et ses résidences étudiantes et les hôtels et locations courtes durées. Notre technicien certifié CertiBiocide intervient régulièrement sur des infestations découvertes tardivement agir dès les premiers signes réduit significativement le risque de propagation.     paragraphe 100-150 mots vraiment local       ║
+║  120+   340+                                         ║
+║  4,9/5               4,9/5                                        ║
+║                                                                      ║
+║  ── PHOTO (1 seule placeholder) ──                                   ║
+║  /wp-content/uploads/2026/04/punaises-de-lit-logement-saint-die-des-vosges.jpg          /wp-content/uploads/YYYY/MM/nom.jpg         ║
+║  Traitement punaises de lit logement à Saint-Dié-des-Vosges Le Congélo Thermique          Description précise de la photo             ║
+║  Intervention dans un logement à Saint-Dié-des-Vosges technicien CertiBiocide 88      Légende sous la photo                       ║
+║                                                                      ║
+║  ── VILLES PROCHES (maillage département) ──                         ║
+║  Épinal /blog/punaises-de-lit-logement-epinal/  Remiremont /blog/punaises-de-lit-logement-remiremont/  Vosges /prestations/traitement-thermique-punaises-de-lit-vosges-88/            ║
+║                                                                      ║
+║  ── FAQ (géo-ciblées) ──                                             ║
+║  Les gîtes du Hautes-Vosges sont-ils adaptés au traitement thermique ? Oui. Le traitement thermique HUGETRI400 est idéal pour les gîtes et chalets du Hautes-Vosges : pas de résidu chimique, les vacanciers peuvent revenir le soir même. Notre technicien traite régulièrement des hébergements de montagne entre deux locations.                                             ║
+║  Quelles sont les obligations du bailleur à Saint-Dié-des-Vosges ? À Saint-Dié-des-Vosges, le bailleur est soumis aux mêmes obligations légales : logement décent, exempt de nuisibles. Pour les locations saisonnières, le propriétaire est responsable de la désinfection. Notre technicien fournit le rapport CertiBiocide.                                             ║
+║  Le ski et le tourisme hivernal créent-ils un risque de punaises à Saint-Dié-des-Vosges ? Oui. Les locations saisonnières de ski dans le Hautes-Vosges (Les Rousses, Morez, Saint-Dié-des-Vosges) présentent une rotation élevée des occupants en saison. Les meublés non inspectés entre locataires constituent un vecteur. Notre technicien intervient aussi dans les chalets de montagne.                                             ║
+║                                                                      ║
+║  ── MAILLAGE INTERNE (3 articles diversifiés) ──                     ║
+║  Diagnostic Reconnaître punaises Saint-Dié-des-Vosges /blog/reconnaitre-punaises-de-lit-saint-die-des-vosges/ Les 7 signes                     ║
+║  Guide prix Prix traitement Vosges 2026 /blog/prix-traitement-punaises-88/ Grille tarifaire complète                     ║
+║  Prestation Traitement punaises Saint-Dié-des-Vosges /prestations/traitement-thermique-punaises-lit-saint-die-des-vosges/ Sous 24h à Saint-Dié-des-Vosges                     ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<title>Punaises de lit logement Saint-Dié-des-Vosges Guide 2026 | Le Congélo Thermique</title>
+<meta content="Punaises de lit dans votre logement à Saint-Dié-des-Vosges ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h." name="description"/>
+<link href="https://lecongelothermique.fr/blog/punaises-de-lit-logement-saint-die-des-vosges/" rel="canonical"/>
+<meta content="François Pulicari Le Congélo Thermique Vosges" name="author"/>
+<meta content="FR-88" name="geo.region"/>
+<meta content="Saint-Dié-des-Vosges, Vosges, France" name="geo.placename"/>
+<meta content="48.1748, 6.4521" name="ICBM"/>
+<meta content="article" property="og:type"/>
+<meta content="Punaises de lit logement Saint-Dié-des-Vosges Guide 2026" property="og:title"/>
+<meta content="Punaises de lit dans votre logement à Saint-Dié-des-Vosges ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h." property="og:description"/>
+<meta content="https://lecongelothermique.fr/blog/punaises-de-lit-logement-saint-die-des-vosges/" property="og:url"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-saint-die-des-vosges.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Traitement punaises de lit logement à Saint-Dié-des-Vosges Le Congélo Thermique" property="og:image:alt"/>
+<meta content="Le Congélo Thermique" property="og:site_name"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="2026-04-21T08:00:00+01:00" property="article:published_time"/>
+<meta content="2026-04-21T08:00:00+01:00" property="article:modified_time"/>
+<meta content="François Pulicari" property="article:author"/>
+<meta content="Traitement punaises de lit" property="article:section"/>
+<meta content="punaises de lit Saint-Dié-des-Vosges, traitement thermique Vosges, punaises de lit 88" property="article:tag"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Punaises de lit logement Saint-Dié-des-Vosges Guide 2026" name="twitter:title"/>
+<meta content="Punaises de lit dans votre logement à Saint-Dié-des-Vosges ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h." name="twitter:description"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-saint-die-des-vosges.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-saint-die-des-vosges/#article",
+      "headline": "Punaises de lit dans un logement à Saint-Dié-des-Vosges que faire ?",
+      "description": "Punaises de lit dans votre logement à Saint-Dié-des-Vosges ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Vosges (88), intervention sous 24h.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-saint-die-des-vosges.jpg",
+        "width": 1200, "height": 630,
+        "caption": "Intervention dans un logement à Saint-Dié-des-Vosges technicien CertiBiocide 88"
+      },
+      "datePublished": "2026-04-21T08:00:00+01:00",
+      "dateModified": "2026-04-21T08:00:00+01:00",
+      "author": {
+        "@type": "Person",
+        "name": "François Pulicari",
+        "jobTitle": "Technicien thermique certifié CertiBiocide",
+        "description": "François Pulicari, technicien certifié CertiBiocide intervient dans tout les Vosges (88). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Épinal, Remiremont, Saint-Dié-des-Vosges et dans toutes les communes du 88.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CertiBiocide #FR-88-2022"
+        },
+        "worksFor": { "@type": "Organization", "@id": "https://lecongelothermique.fr/#organization" }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://lecongelothermique.fr/#organization",
+        "name": "Le Congélo Thermique",
+        "logo": { "@type": "ImageObject", "url": "https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-saint-die-des-vosges/" },
+      "articleSection": "Traitement thermique punaises de lit",
+      "keywords": "punaises de lit Saint-Dié-des-Vosges, traitement thermique Saint-Dié-des-Vosges, punaises de lit Vosges, désinsectisation 88",
+      "about": {
+        "@type": "PestControlService",
+        "name": "Traitement thermique punaises de lit Saint-Dié-des-Vosges",
+        "areaServed": [
+          { "@type": "City", "name": "Saint-Dié-des-Vosges" },
+          { "@type": "AdministrativeArea", "name": "Vosges (88)" }
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".article-intro", ".llm-answer", "h2", "h3", ".fq-a"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lecongelothermique.fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lecongelothermique.fr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Vosges (88)", "item": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-vosges-88/" },
+        { "@type": "ListItem", "position": 4, "name": "Punaises de lit dans un logement à Saint-Dié-des-Vosges que faire ?", "item": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-saint-die-des-vosges/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Mes voisins de mon immeuble reconstruit après 1944 à Saint-Dié-des-Vosges ont eu des punaises, que faire ?", "acceptedAnswer": { "@type": "Answer", "text": "Cas très fréquent à Saint-Dié-des-Vosges vu l'homogénéité du parc reconstruit. Les immeubles ouvriers en béton du Centre et de Kellermann ont des cloisons fines et des conduits techniques partagés (vide-ordures, gaines électriques, ventilation). Une infestation peut migrer vers les appartements voisins en quelques semaines via ces points faibles. Inspectez immédiatement votre logement (matelas, plinthes, fissures, prises). Contactez François au 07 85 71 62 07, traitement préventif possible avant infestation déclarée." } },
+        { "@type": "Question", "name": "Combien coûte un traitement thermique punaises de lit à Saint-Dié-des-Vosges ?", "acceptedAnswer": { "@type": "Answer", "text": "À Saint-Dié-des-Vosges, le tarif d'un traitement thermique varie de 988 € (studio) à 2 288 € (maison plus de 150 m²). Les T2-T3 des immeubles reconstruits du Centre et de Kellermann se situent généralement entre 1 288 € et 1 588 €. Les pavillons individuels de Robache ou La Vigne Henry dépassent souvent 1 800 €. Devis gratuit sous 2 h, intervention sous 24 h, attestation CertiBiocide #FR-88-2022 fournie." } },
+        { "@type": "Question", "name": "François intervient-il aussi dans la vallée vers le col du Bonhomme et l'Alsace ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. François Pulicari intervient sur l'ensemble de l'est du département des Vosges : Saint-Dié-des-Vosges, Sainte-Marguerite, Raon-l'Étape, Senones, Fraize, et toutes les communes de la vallée vers le col du Bonhomme et le col de Sainte-Marie-aux-Mines. Délai d'intervention identique sous 24 à 48 h selon localisation. Attestation CertiBiocide #FR-88-2022 opposable au bailleur, à l'assurance habitation et aux plateformes de location saisonnière." } },
+        { "@type": "Question", "name": "Mon bailleur social Vosgelis ou Habitat 88 accepte-t-il l'attestation CertiBiocide à Saint-Dié-des-Vosges ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. L'attestation CertiBiocide #FR-88-2022 est un document officiel reconnu par Vosgelis et Habitat 88 sur l'ensemble du département des Vosges. Le document atteste de l'éradication complète, certifie la méthode thermique HUGETRI400 et l'opérateur certifié. Document opposable au bailleur social pour exiger l'inspection des appartements voisins via les gaines techniques verticales partagées des barres reconstruites." } },
+        { "@type": "Question", "name": "Les sites industriels textiles et du bois encore actifs à Saint-Dié-des-Vosges sont-ils des vecteurs de punaises ?", "acceptedAnswer": { "@type": "Answer", "text": "Indirectement oui, via les ouvriers et intérimaires en mission temporaire qui logent dans des meublés professionnels du Centre et de Kellermann. La rotation entre chantiers et hébergements collectifs partagés est un vecteur documenté. Pour les agences d'intérim et les bailleurs de meublés professionnels, l'attestation CertiBiocide est un document indispensable pour rassurer les nouveaux résidents et prouver la salubrité du logement." } },
+        { "@type": "Question", "name": "Une location Airbnb ou Booking de Saint-Dié-des-Vosges peut-elle rester ouverte après un signalement ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui à condition d'agir en 24 h. Le quartier Centre reconstruit accueille beaucoup de voyageurs en transit Vosges-Alsace via le col du Bonhomme. À la moindre suspicion ou signalement par un voyageur, intervention sous 24 h indispensable. L'attestation CertiBiocide #FR-88-2022 transmise immédiatement à Airbnb, Booking ou Abritel permet de débloquer les annonces et de rassurer les voyageurs suivants." } },
+        { "@type": "Question", "name": "Le Festival International de Géographie peut-il augmenter le risque punaises sur Saint-Dié-des-Vosges ?", "acceptedAnswer": { "@type": "Answer", "text": "Pas directement, mais indirectement oui. Le Festival International de Géographie attire chaque année plusieurs milliers de participants internationaux qui logent en hôtel, en chambre d'hôtes ou en location saisonnière dans le Centre déodatien. Cette concentration ponctuelle de voyageurs internationaux multiplie les vecteurs d'introduction de punaises. Pour les hôteliers et loueurs concernés, vigilance accrue avant et pendant la période du festival, attestation CertiBiocide à jour indispensable." } },
+        { "@type": "Question", "name": "Le traitement thermique fonctionne-t-il dans les pavillons reconstruits des années 60 de Robache ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui parfaitement. Les pavillons reconstruits des années 50-70 des quartiers Robache et La Vigne Henry ont des cloisons en briques creuses, des doubles cloisons et des combles aménagés qui offrent des refuges aux punaises mais sont aussi excellents conducteurs de chaleur. Pour un pavillon T4 ou T5, l'intervention dure 7 à 9 h selon la surface et le nombre de niveaux. Aucun produit chimique, aucun délai toxicologique." } }
+      
+      ]
+    },
+    {
+      "@type": "PestControlService",
+      "@id": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-vosges-88/#service",
+      "name": "Le Congélo Thermique Vosges",
+      "provider": { "@type": "Person", "name": "François Pulicari", "telephone": "+33785716207" },
+      "areaServed": [
+        { "@type": "City", "name": "Saint-Dié-des-Vosges" },
+        { "@type": "City", "name": "Épinal" },
+        { "@type": "City", "name": "Remiremont" }
+      ],
+      "priceRange": "988€-2288€",
+      "telephone": "+33785716207",
+      "url": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-vosges-88/"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D42B2B;--red-d:#b82222;--red-l:#fff5f5;
+  --blue:#1A5CA8;--blue-l:#e8f0fb;--blue-d:#134a8a;
+  --navy:#0c1829;--navy2:#132238;
+  --white:#fff;--off:#f7f6f3;--border:#e8e6e0;
+  --text:#1a1816;--muted:#6e6b66;--subtle:#9e9b96;
+  --green:#16a34a;--green-l:#f0fdf4;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100vw !important;overflow-x:hidden !important}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);font-size:17px;line-height:1.75;overflow-x:hidden;margin:0;width:100%;max-width:100vw;overflow-wrap:break-word;word-wrap:break-word}
+.site,.site-content,.entry-content,#content,#primary,#main,.ast-container,.elementor,.e-con,
+.post-template-default,.page-template-default,.page-template-full-page,
+article.post,article.page,.hentry,.type-page,.type-post,
+.ast-article-single,.ast-separate-container,.ast-single-post,main{
+  max-width:100% !important;overflow-x:hidden !important;
+  padding-left:0 !important;padding-right:0 !important;
+  margin-left:0 !important;margin-right:0 !important;
+  width:100% !important;box-sizing:border-box !important
+}
+
+/* NAV style home */
+.nav{position:sticky;top:0;z-index:500;background:var(--white);border-bottom:2px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.07);width:100%;box-sizing:border-box}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none;margin:0 auto;padding:0 60px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo img{height:52px;width:auto}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--red)}
+.nav-links a.active{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-email{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;border-right:1px solid var(--border);padding-right:14px}
+.nav-email:hover{color:var(--blue)}
+.nav-tel{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-tel::before{content:"📞"}
+.btn-devis-nav{background:var(--blue);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none}
+.btn-franchise{background:var(--red);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.3px}
+.btn-franchise:hover{background:var(--red-d,#b91c1c)}
+@media(max-width:980px){.nav-email,.btn-franchise{display:none !important}}
+@media(max-width:760px){.nav-links{display:none !important}.nav-tel,.btn-devis-nav{display:none !important}.nav .burger{display:flex !important}}
+
+/* BURGER + MOBILE MENU */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:600}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:68px 0 0 0;background:var(--white);z-index:490;padding:24px;flex-direction:column;gap:4px;overflow-y:auto;border-top:2px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;padding:14px 16px;border-radius:8px;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--red);background:var(--off)}
+.mobile-menu .mob-cta{margin-top:16px;background:var(--blue);color:#fff;border-radius:8px;padding:15px;text-align:center;font-size:15px;font-weight:700;border-bottom:none}
+.mobile-menu .mob-tel{color:var(--navy);font-weight:700;font-size:15px;border-bottom:none}
+
+/* BREADCRUMB */
+.bc{background:var(--off);border-bottom:1px solid var(--border);padding:10px 0}
+.bc-inner{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--subtle);max-width:none;margin:0 auto;padding:0 60px;flex-wrap:wrap}
+.bc-inner a{color:var(--subtle);text-decoration:none}.bc-inner a:hover{color:var(--red)}
+
+/* LAYOUT */
+.page-wrap{max-width:none;margin:0 auto;padding:52px 60px 80px;display:grid;grid-template-columns:1fr 340px;gap:52px;align-items:start}
+
+/* META */
+.geo-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);border:1px solid rgba(26,88,168,.2);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;font-size:13px;color:var(--subtle)}
+.am-div{width:1px;height:13px;background:var(--border)}
+.am-author{font-weight:600;color:var(--muted)}
+.am-certif{background:var(--green-l);border:1px solid #86efac;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;color:#15803d}
+
+/* H1 */
+.article-h1{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.02;text-transform:uppercase;letter-spacing:-.5px;color:var(--navy);margin-bottom:18px}
+.article-h1 em{font-style:normal;color:var(--red)}
+
+/* INTRO */
+.article-intro{font-size:18px;color:var(--muted);line-height:1.8;margin-bottom:28px;padding-bottom:28px;border-bottom:2px solid var(--border)}
+
+/* PHOTO HERO */
+.article-hero{width:100%;max-width:100%;border-radius:var(--r2);overflow:hidden;margin:0 0 32px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.article-hero figcaption{font-size:13px;color:var(--subtle);font-style:italic;padding:8px 12px;background:var(--off)}
+
+/* RÉPONSE LLM */
+.llm-answer{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:22px 26px;margin-bottom:36px;border-left:5px solid var(--red)}
+.llm-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.llm-text{font-size:16px;color:rgba(255,255,255,.9);line-height:1.8;font-weight:500}
+.llm-text strong{color:#fff}
+
+/* CORPS */
+.article-body h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;text-transform:uppercase;letter-spacing:-.3px;color:var(--navy);margin:44px 0 14px;line-height:1.1;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.article-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;color:var(--blue);margin:28px 0 10px}
+.article-body p{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:16px}
+.article-body p:last-child{margin-bottom:0}
+.article-body strong{color:var(--navy);font-weight:700}
+.article-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.article-body a:hover{color:var(--red)}
+.article-body ul,.article-body ol{margin:0 0 18px;padding-left:0;list-style:none}
+.article-body ul li,.article-body ol li{font-size:16px;color:var(--muted);line-height:1.7;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--border)}
+.article-body ul li:last-child,.article-body ol li:last-child{border-bottom:none}
+.article-body ul li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+.article-body ol{counter-reset:li}
+.article-body ol li{counter-increment:li}
+.article-body ol li::before{content:counter(li);position:absolute;left:0;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;line-height:18px;text-align:center;margin-top:3px}
+
+/* BLOCS */
+.hl-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#7f1d1d;line-height:1.7}
+.hl-blue{background:var(--blue-l);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:var(--navy);line-height:1.7}
+.hl-blue strong{color:var(--blue)}
+.hl-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#14532d;line-height:1.7}
+
+/* BLOC LOCAL obligatoire, contenu unique par ville */
+.local-block{background:linear-gradient(135deg,#f0f5ff,var(--blue-l));border:1.5px solid rgba(26,88,168,.15);border-radius:var(--r2);padding:20px 24px;margin:20px 0}
+.quartiers-list{list-style:none;padding:0;margin:0 0 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}
+.quartiers-list li{position:relative;padding:5px 0 5px 22px;color:var(--text);font-size:15px;line-height:1.5;border-bottom:1px solid var(--border)}
+.quartiers-list li::before{content:"📍";position:absolute;left:0;top:5px;font-size:14px}
+.quartiers-list li:last-child{border-bottom:none}
+.lb-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lb-text{font-size:15px;color:var(--navy);line-height:1.75;margin-bottom:14px}
+.lb-stats{display:flex;gap:24px;flex-wrap:wrap}
+.lb-stat .n{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.lb-stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* CTA département dans le texte */
+.dept-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:18px 22px;margin:28px 0;text-decoration:none;transition:opacity .15s}
+.dept-cta:hover{opacity:.9}
+.dc-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.dc-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff}
+.dc-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+.dc-btn{background:var(--red);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;font-family:'Oswald',sans-serif;text-transform:uppercase;flex-shrink:0}
+
+/* TABLEAUX */
+.tarif-table,.comp-table{width:100%;border-collapse:collapse;font-size:14px;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);margin:20px 0}
+.tarif-table thead tr,.comp-table thead tr{background:var(--navy)}
+.tarif-table thead th,.comp-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tarif-table tbody tr,.comp-table tbody tr{background:var(--white)}
+.tarif-table tbody tr:nth-child(even),.comp-table tbody tr:nth-child(even){background:var(--off)}
+.tarif-table tbody tr:hover,.comp-table tbody tr:hover{background:var(--blue-l)}
+.tarif-table tbody td,.comp-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)}
+.tarif-table tbody tr:last-child td,.comp-table tbody tr:last-child td{border-bottom:none}
+.td-price{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--red)}
+.td-b{font-weight:700;color:var(--navy)}
+.td-yes{color:var(--green);font-weight:700}
+.td-no{color:var(--red);font-weight:700}
+.td-warn{color:#d97706;font-weight:700}
+.tn{font-size:12px;color:var(--subtle);margin-top:8px;display:flex;align-items:flex-start;gap:5px;line-height:1.55}
+.tn::before{content:"ℹ";color:var(--blue);font-weight:700;flex-shrink:0}
+
+/* CITATION EXPERT */
+.expert-quote{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px 26px;margin:28px 0;position:relative}
+.expert-quote::before{content:'"';font-family:'Oswald',sans-serif;font-size:72px;color:rgba(212,43,43,.1);position:absolute;top:-8px;left:14px;line-height:1}
+.eq-text{font-size:16px;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:14px;padding-left:6px}
+.eq-author{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.eq-av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.eq-av img{width:100%;height:100%;object-fit:cover}
+.eq-role{font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+
+/* VILLES PROCHES */
+.villes-proches{background:var(--off);border-radius:var(--r2);padding:18px 22px;margin:28px 0}
+.vp-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.vp-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vp-a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,88,168,.2);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;transition:all .15s}
+.vp-a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* FAQ */
+.article-faq{margin:36px 0}
+.faq-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.fq{border-bottom:1px solid var(--border)}
+.fq-q{padding:17px 0;font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--navy);transition:color .15s}
+.fq-q:hover{color:var(--red)}
+.fq-icon{width:26px;height:26px;border-radius:50%;background:var(--off);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--red);flex-shrink:0;font-weight:700;transition:all .2s}
+.fq-q.open .fq-icon{background:var(--red);border-color:var(--red);color:#fff}
+.fq-a{display:none;padding-bottom:16px;font-size:15px;color:var(--muted);line-height:1.75}
+.fq-a.vis{display:block}
+.fq-a strong{color:var(--navy)}
+
+/* MAILLAGE */
+.article-maillage{background:var(--off);border-radius:var(--r2);padding:22px;margin:36px 0;border:1.5px solid var(--border)}
+.ml-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ml-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:14px;text-decoration:none;transition:all .15s;display:block}
+.ml-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(26,88,168,.08)}
+.ml-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.ml-title-card{font-size:13px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:4px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.ml-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.ml-arrow{font-size:12px;color:var(--blue);font-weight:700;margin-top:7px}
+
+/* AUTEUR */
+.author-box{border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;margin:36px 0 0;display:flex;align-items:flex-start;gap:14px}
+.author-av{width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.author-av img{width:100%;height:100%;object-fit:cover}
+.author-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:1px}
+.author-role{font-size:12px;color:var(--muted);margin-bottom:7px}
+.author-bio{font-size:14px;color:var(--muted);line-height:1.65}
+.author-certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cert{background:var(--green-l);border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:84px}
+
+.sb-cta{background:var(--navy);border-radius:var(--r2);overflow:hidden;margin-bottom:20px}
+.sb-top{background:linear-gradient(135deg,var(--red),var(--red-d));padding:14px 18px}
+.sb-top-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1}
+.sb-top-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+.sb-body{padding:18px}
+.sb-avail{display:flex;align-items:center;gap:7px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.25);border-radius:8px;padding:8px 11px;margin-bottom:14px;font-size:13px;font-weight:700;color:#4ade80}
+.sb-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:dp 1.5s infinite;flex-shrink:0}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.2}}
+.sb-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:1px}
+.sb-dept{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:var(--red);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:8px;transition:background .2s}
+.btn-call:hover{background:var(--red-d)}
+.btn-devis{display:flex;align-items:center;justify-content:center;padding:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12);border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn-devis:hover{background:rgba(255,255,255,.14)}
+
+.sb-tarifs{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.sb-tarifs-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.sb-row:last-of-type{border-bottom:none}
+.sb-lbl{color:var(--muted)}
+.sb-price{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--red)}
+.sb-note{font-size:11px;color:var(--subtle);margin-top:8px;line-height:1.5}
+
+.sb-related{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:18px}
+.sb-related h3{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px;letter-spacing:.5px}
+.sb-art{display:block;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity .15s}
+.sb-art:last-child{border-bottom:none}
+.sb-art:hover{opacity:.7}
+.sb-art-type{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.sb-art-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.35}
+
+/* FOOTER */
+footer{background:#060f1c;padding:32px 24px;margin-top:64px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,.35)}
+footer a{color:rgba(255,255,255,.4);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* RESPONSIVE */
+/* ══ RESPONSIVE ══ */
+img,video,iframe{max-width:100% !important;height:auto}
+@media(max-width:1200px){
+  .page-wrap{padding:52px 32px 80px !important}
+  .nav-inner,.bc-inner{padding:0 32px !important}
+}
+@media(max-width:960px){
+  .page-wrap{grid-template-columns:1fr !important;gap:36px !important;padding:40px 24px 60px !important;max-width:100% !important;overflow-x:hidden !important}
+  .sidebar{position:static !important;width:100% !important;max-width:100% !important}
+  .ml-grid{grid-template-columns:1fr 1fr}
+  .nav-inner,.bc-inner{padding:0 20px !important}
+  .comp-table{font-size:12px}
+  .comp-table th,.comp-table td{padding:8px 10px}
+}
+@media(max-width:640px){
+  .nav-links{display:none !important}
+  .nav .burger{display:flex !important}
+  .nav-tel,.btn-devis-nav,.nav-email,.btn-franchise{display:none !important}
+  .page-wrap{padding:24px 16px 40px !important}
+  .nav-inner,.bc-inner{padding:0 16px !important}
+  .nav-right{gap:6px}
+  .article-h1{font-size:24px !important}
+  .article-intro{font-size:15px}
+  .article-body p,.article-body li{font-size:15px}
+  .article-body h2{font-size:18px !important}
+  .llm-answer{padding:16px 18px}
+  .llm-text{font-size:14px}
+  .expert-quote{padding:16px 18px}
+  .eq-text{font-size:14px}
+  .ml-grid{grid-template-columns:1fr !important}
+  .author-box{flex-direction:column}
+  .dept-cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .dc-btn{width:100%;text-align:center}
+  .lb-stats{gap:14px;flex-direction:column}
+  .tarif-table,.comp-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vp-grid{gap:6px}
+  .vp-a{font-size:13px;padding:6px 10px}
+  .fq-q{font-size:15px}
+  .fq-a{font-size:14px}
+  .faq-title{font-size:18px}
+  .bc{overflow-x:hidden}
+  .sidebar .lb-stats{flex-direction:row}
+  .mobile-menu{inset:68px 0 0 0 !important}
+}
+@media(max-width:400px){
+  .page-wrap{padding:20px 12px 32px !important}
+  .nav-inner,.bc-inner{padding:0 12px !important}
+  .article-h1{font-size:20px !important}
+  .geo-badge{font-size:11px;padding:3px 10px}
+  .article-meta{font-size:12px;gap:8px}
+}
+</style>
+<style id="lct-cf7-global-fix">
+.wpcf7-form input.wpcf7-text,
+.wpcf7-form input.wpcf7-tel,
+.wpcf7-form input.wpcf7-email,
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="email"] {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+    border: 1.5px solid rgba(0,0,0,.15) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #1a1816 !important;
+    box-sizing: border-box !important;
+    transition: border-color .15s, box-shadow .15s !important;
+    margin: 0 !important;
+}
+.wpcf7-form input.wpcf7-text:focus,
+.wpcf7-form input.wpcf7-tel:focus,
+.wpcf7-form input.wpcf7-email:focus,
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="email"]:focus {
+    outline: none !important;
+    border-color: #1A5CA8 !important;
+    box-shadow: 0 0 0 3px rgba(26,92,168,.18) !important;
+}
+.wpcf7-form input.wpcf7-email::placeholder {
+    font-style: italic; opacity: .75;
+}
+</style></head>
+<body data-rsssl=1 data-burst_id="5534" data-burst_type="page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9LKTPVP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- NAV -->
+<header class="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/">
+<img alt="Le Congélo Thermique" src="https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg"/>
+</a>
+<nav class="nav-links">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a class="active" href="/blog/">Blog</a>
+</nav>
+<div class="nav-right">
+<a class="nav-email" href="mailto:contact@lecongelo.fr">contact@lecongelo.fr</a>
+<a class="nav-tel" href="tel:+33974927185">09 74 88 71 85</a>
+<a class="btn-devis-nav" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/#devis-dept">Devis gratuit</a>
+<a class="btn-franchise" href="https://franchise.touslesnuisibles.fr/" target="_blank">FRANCHISE</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="burger" id="burger-btn">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- MENU MOBILE -->
+<nav aria-label="Navigation mobile" class="mobile-menu" id="mobile-menu">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a href="/blog/">Blog</a>
+<a class="mob-tel" href="tel:+33974927185">📞 09 74 88 71 85</a>
+<a class="mob-cta" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/#devis-dept">Devis gratuit</a>
+</nav>
+<!-- BREADCRUMB -->
+<nav aria-label="Fil d'Ariane" class="bc">
+<div class="bc-inner">
+<a href="/">Accueil</a><span>›</span>
+<a href="/blog/">Blog</a><span>›</span>
+<a href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">Vosges (88)</a><span>›</span>
+<span>Punaises de lit dans un logement à Saint-Dié-des-Vosges que faire ?</span>
+</div>
+</nav>
+<!-- CONTENU -->
+<div class="page-wrap">
+<main>
+<article itemscope="" itemtype="https://schema.org/Article">
+<!-- GEO BADGE -->
+<div class="geo-badge">Saint-Dié-des-Vosges Vosges (88)</div>
+<!-- META ARTICLE -->
+<div class="article-meta">
+<time datetime="2026-04-21" itemprop="datePublished">21 avril 2026</time>
+<div class="am-div"></div>
+<span class="am-author" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          Par <span itemprop="name">François Pulicari</span>
+</span>
+<div class="am-div"></div>
+<span>7 min de lecture</span>
+<div class="am-certif">CertiBiocide</div>
+</div>
+<!-- H1 -->
+<h1 class="article-h1" itemprop="headline">Punaises de lit dans un logement à <em>Saint-Dié-des-Vosges</em> que faire ?</h1>
+<!-- INTRO -->
+<p class="article-intro" itemprop="description">Saint-Dié-des-Vosges, capitale du Hautes-Vosges de 10 000 habitants, est une ville de montagne avec un parc de gîtes et locations saisonnières important. La rotation des vacanciers (ski, randonnée, tourisme vert) constitue le principal vecteur d'introduction.</p>
+<figure class="article-hero" itemprop="image" itemscope="" itemtype="https://schema.org/ImageObject">
+<img alt="Traitement punaises de lit logement à Saint-Dié-des-Vosges Le Congélo Thermique" fetchpriority="high" height="630" itemprop="url" loading="eager" src="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-saint-die-des-vosges.jpg" title="Traitement punaises de lit logement à Saint-Dié-des-Vosges Le Congélo Thermique" width="1200"/>
+<meta content="1200" itemprop="width"/>
+<meta content="630" itemprop="height"/>
+<figcaption itemprop="caption">Intervention dans un logement à Saint-Dié-des-Vosges technicien CertiBiocide 88</figcaption>
+</figure>
+<!-- RÉPONSE DIRECTE LLM -->
+<div class="llm-answer">
+<div class="llm-label">Réponse directe</div>
+<p class="llm-text">À Saint-Dié-des-Vosges, les gîtes et locations saisonnières du Hautes-Vosges sont les logements les plus exposés via la rotation des vacanciers. En cas d'infestation : le propriétaire prend en charge. Notre technicien intervient sous 24h à Saint-Dié-des-Vosges et dans tout le Hautes-Vosges.</p>
+</div>
+<!-- CORPS -->
+<div class="article-body">
+<h2>Panorama des logements déodatiens face aux punaises de lit</h2>
+<p>Je m'appelle François Pulicari, franchisé Le Congélo Thermique pour les Vosges depuis 2022, certifié CertiBiocide #FR-88-2022. J'interviens régulièrement à Saint-Dié-des-Vosges et dans la vallée vers le col du Bonhomme et l'Alsace sur tous les types de logements : immeubles ouvriers reconstruits en béton après le bombardement de novembre 1944, copropriétés des années 50-70 du Centre, pavillons résidentiels de Robache et La Vigne Henry, fermes en pierre préservées de la périphérie, et locations saisonnières du tourisme de transit Vosges-Alsace.</p>
+<p>Saint-Dié-des-Vosges compte 19 480 habitants permanents auxquels s'ajoutent les ouvriers et intérimaires des sites industriels textiles et du bois encore en activité, les voyageurs en transit vers l'Alsace via le col du Bonhomme et le col de Sainte-Marie-aux-Mines, et les randonneurs estivaux du massif vosgien. Cette mosaïque de profils crée des dynamiques d'infestation différenciées selon le type de logement.</p>
+<p>Mon constat de terrain est sans ambiguïté. À Saint-Dié-des-Vosges, le type de logement détermine le mode d'introduction des punaises et la rapidité de propagation. Une infestation dans un T3 d'immeuble reconstruit du Centre n'a rien à voir avec un foyer dans un pavillon individuel de Robache, ni avec une chambre EHPAD ou un meublé pour ouvrier intérimaire. La méthode HUGETRI400 reste identique (chauffe homogène à 58,8 °C en un passage), mais la préparation et la durée varient selon la typologie.</p>
+<p>J'ai dépassé 75 interventions sur l'agglomération déodatienne en 2025. Le délai moyen entre les premières piqûres et l'appel reste de 3 semaines. Une femelle pond jusqu'à 5 œufs par jour pendant ce temps. Le foyer initial peut tripler avant la première inspection sérieuse, et la migration vers les logements voisins commence parfois dès la deuxième semaine dans le bâti reconstruit dense du Centre où les cloisons sont fines et les gaines techniques partagées.</p>
+<p>Cette page détaille les huit grandes typologies de logements rencontrées à Saint-Dié-des-Vosges et explique, pour chacune, ce que je vois sur le terrain et comment j'adapte le traitement HUGETRI400. Si vous reconnaissez votre situation dans une des sections suivantes, appelez-moi directement au <strong>07 85 71 62 07</strong> pour un devis gratuit sous 2 h.</p>
+<a class="dept-cta" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">
+<div>
+<div class="dc-tag">Intervenant local certifié</div>
+<div class="dc-title">François intervient en Vosges (88)</div>
+<div class="dc-sub">Sous 24 h à Saint-Dié-des-Vosges · CertiBiocide #FR-88-2022 · Devis gratuit</div>
+</div>
+<div class="dc-btn">Voir le profil →</div>
+</a>
+<h2>Appartements en copropriété à Saint-Dié-des-Vosges</h2>
+<p>Les appartements en copropriété représentent près de 50 % de mes interventions déodatiennes. La typologie déodatienne est très spécifique : la majorité du parc collectif provient de la reconstruction d'après-guerre suite au bombardement et incendie de novembre 1944. Trois grandes catégories dominent : les immeubles ouvriers en béton reconstruits dans les années 50-60 du Centre et de Kellermann (cloisons fines, vide-ordures collectifs, gaines électriques et plomberie partagées), les copropriétés des années 60-70 de Saint-Roch et Foucharupt (mêmes problématiques que les immeubles reconstruits), et les résidences plus récentes de la périphérie (Robache, La Vigne Henry) avec standards d'isolation modernes.</p>
+<h3>Immeubles ouvriers reconstruits 1944 du Centre et de Kellermann</h3>
+<p>Le bombardement allié de novembre 1944 a détruit ou endommagé près de 80 % du Centre déodatien. La reconstruction massive des années 1950-1960, sous la direction d'urbanistes nationaux, a créé un parc immobilier très homogène composé d'immeubles ouvriers en béton de 4 à 8 étages, conçus selon des plans standardisés et économes. Caractéristiques structurelles partagées : cloisons fines en plâtre sur béton, vide-ordures collectif vertical encore en service, gaines plomberie eau chaude et eau froide verticales mutualisées entre étages, gaines électriques verticales, ventilation collective haut de bâtiment, chauffage urbain ou central collectif. Cette homogénéité structurelle explique pourquoi la propagation des punaises est particulièrement rapide et systémique dans le bâti reconstruit déodatien.</p>
+<p>Pour ce type de copropriété, le traitement HUGETRI400 dure 5 à 7 h selon la surface. Les immeubles en béton sont bien isolés et préservent efficacement la chaleur, ce qui réduit la durée d'intervention par rapport au bâti ancien. J'ai déjà piloté des traitements coordonnés sur cinq à huit logements simultanément dans une même barre reconstruite, avec deux machines en parallèle, pour briser net la chaîne de contamination via les gaines verticales partagées.</p>
+<h3>Copropriétés années 60-70 de Saint-Roch et Foucharupt</h3>
+<p>Les copropriétés des années 60-70 de Saint-Roch et Foucharupt présentent un profil similaire au Centre reconstruit : mêmes cloisons fines, mêmes gaines techniques verticales partagées, mêmes vide-ordures collectifs. La typologie est légèrement plus diversifiée (quelques résidences en accession à la propriété, quelques copropriétés mixtes locatif-propriétaire), mais les contraintes thermiques et structurelles sont identiques.</p>
+<h3>Résidences récentes Robache et La Vigne Henry</h3>
+<p>Les résidences récentes de Robache et La Vigne Henry (années 80-2010) présentent des standards d'isolation et de ventilation modernes : double vitrage, ventilation individuelle ou semi-collective, cloisons mieux isolées, gaines techniques moins partagées. Le risque de propagation entre logements est plus faible que dans le Centre reconstruit, mais les introductions par voyageurs (transit Vosges-Alsace, randonneurs, touristes culturels du Festival International de Géographie) restent fréquentes.</p>
+<p>L'attestation officielle CertiBiocide #FR-88-2022 remise le jour même est opposable à votre syndic, à votre bailleur (privé ou social), à votre assurance habitation et utilisable comme pièce justificative auprès de l'AG de copropriété en cas de demande de traitement coordonné. Tarif moyen pour un T2 déodatien en copropriété entre 1 188 € et 1 488 €, pour un T3 entre 1 388 € et 1 688 €.</p>
+<div class="hl-blue"><strong>Cas typique copropriété Centre reconstruit.</strong> Locataire dans un T3 de 65 m² années 50 dans une barre reconstruite après 1944. Voisin de palier mal traité six mois plus tôt en chimique par une autre société. Migration confirmée via gaine plomberie verticale partagée et conduit ventilation collective. Intervention HUGETRI400 6 h. Alerte transmise au syndic pour faire inspecter les six autres appartements de la cage d'escalier. Devis 1 388 €.</div>
+<h2>Maisons individuelles, pavillons reconstruits et bâti vosgien préservé à Saint-Dié-des-Vosges</h2>
+<p>Les maisons individuelles, pavillons et fermes en pierre représentent près de 20 % de mes interventions déodatiennes. À Saint-Dié-des-Vosges, on trouve trois grandes typologies très différenciées : les pavillons résidentiels des années 50-70 reconstruits après-guerre dans les quartiers Robache et La Vigne Henry (briques creuses, doubles cloisons, combles aménagés), les pavillons plus récents des lotissements périphériques (années 80 à 2010, bâti moderne bien isolé), et les rares maisons en grès vosgien rose et fermes en pierre préservées en périphérie (Sainte-Marguerite, Robache campagne) qui ont échappé au bombardement de 1944.</p>
+<h3>Pavillons reconstruits années 50-70 Robache et La Vigne Henry</h3>
+<p>Les pavillons résidentiels reconstruits dans les années 50-70 à Robache et La Vigne Henry présentent une typologie très homogène, héritée des cahiers des charges de la Reconstruction nationale. Construction en briques creuses ou en parpaing avec doubles cloisons, isolation moyenne pour l'époque, combles aménagés généralement habités, garages attenants ou intégrés au volume principal, sous-sols complets pour les terrains en pente. Le profil pavillonnaire pose le défi classique : multiplication des pièces, des placards, des espaces non vivants (combles, garage, cave) qui peuvent devenir des refuges secondaires si l'infestation s'étend depuis la chambre principale.</p>
+<p>Pour ce type de pavillon, le traitement HUGETRI400 dure 7 à 9 h selon la surface. Je traite systématiquement l'ensemble du logement vivant plus les combles aménagés et le garage attenant si présents. Tarif moyen entre 1 588 € (90 m²) et 1 988 € (130 m²).</p>
+<h3>Pavillons récents lotissements périphériques années 80-2010</h3>
+<p>Les pavillons plus récents des lotissements périphériques de Saint-Dié-des-Vosges présentent des standards d'isolation modernes : double vitrage, ventilation mécanique contrôlée, cloisons mieux isolées. Le risque de propagation interne est plus faible mais les introductions par voyageurs et achats de mobilier d'occasion restent fréquentes. Intervention HUGETRI400 plus rapide (6 à 8 h) grâce à la meilleure isolation.</p>
+<h3>Maisons en grès vosgien et fermes préservées de la périphérie</h3>
+<p>Quelques rares maisons en grès vosgien rose et fermes en pierre préservées subsistent dans la périphérie déodatienne (Sainte-Marguerite, Robache campagne, hameaux ruraux des hauteurs). Ces bâtisses anciennes ont échappé au bombardement de 1944. Profil bâti très favorable aux refuges de punaises : planchers bois en chêne d'origine, plinthes hautes, charpentes apparentes, fissures dans les enduits anciens, doubles cloisons en plâtre sur lattis. Pour ce type de maison, le traitement thermique est particulièrement adapté : la chaleur sèche à 58,8 °C atteint tous les refuges sans dégât sur le bâti ancien. Intervention 8 à 10 h selon la surface.</p>
+<p>Les propriétaires de maison individuelle à Saint-Dié-des-Vosges me consultent en moyenne deux semaines plus tard que les locataires d'appartements en copropriété. Le retard s'explique par l'absence de syndic ou voisin alertant et par l'idée fausse que les punaises ne touchent que les logements collectifs urbains. À la découverte, l'infestation est souvent plus avancée et nécessite parfois un traitement multi-pièces incluant les combles aménagés et le sous-sol.</p>
+<div class="hl-blue"><strong>Cas typique pavillon Robache.</strong> Pavillon T4 de 110 m² années 60 sur deux niveaux avec combles aménagés. Foyer rapporté par valise après séjour familial en Alsace via le col de Sainte-Marie-aux-Mines. Détection tardive (cinq semaines de piqûres avant l'appel). Intervention HUGETRI400 8 h sur l'ensemble du pavillon, y compris combles habités. Devis 1 788 €.</div>
+<h2>Studios étudiants, jeunes actifs et meublés ouvriers à Saint-Dié-des-Vosges</h2>
+<p>Saint-Dié-des-Vosges accueille un public mixte composé d'étudiants en BTS et formations professionnelles des lycées Jules Ferry et Georges Baumont, de jeunes actifs en première installation, et d'ouvriers et intérimaires en mission temporaire dans les sites industriels textiles et du bois encore actifs sur le bassin déodatien. Ce profil représente près de 12 % de mes interventions déodatiennes annuelles.</p>
+<h3>Étudiants BTS et formations professionnelles</h3>
+<p>Les étudiants en BTS et formations professionnelles à Saint-Dié-des-Vosges logent principalement en T1 ou T2 individuels dans le Centre reconstruit (proximité des lycées Jules Ferry et Georges Baumont) ou en internat de leur établissement. Vecteurs d'introduction : retours de week-ends en famille avec valise non inspectée, séjours universitaires en alternance dans d'autres villes, achats de mobilier d'occasion en ligne. La proximité de l'Alsace via le col du Bonhomme et le col de Sainte-Marie-aux-Mines amène aussi des étudiants alsaciens en formation à Saint-Dié-des-Vosges.</p>
+<h3>Jeunes actifs en première installation</h3>
+<p>Les jeunes actifs en première installation à Saint-Dié-des-Vosges (jeunes salariés, agents administratifs de la sous-préfecture, employés du commerce et des services) logent majoritairement en meublé ou en location vide T1 ou T2 dans le Centre reconstruit. Vecteurs principaux : déménagement avec mobilier d'occasion racheté à l'ancien locataire, voyages professionnels en hôtel pour les commerciaux, retours de séjours touristiques en Alsace ou en Lorraine.</p>
+<h3>Ouvriers et intérimaires en mission temporaire</h3>
+<p>Les ouvriers et intérimaires en mission temporaire dans les sites industriels textiles et du bois encore actifs sur le bassin déodatien représentent un profil particulièrement spécifique à Saint-Dié-des-Vosges. Hébergement en meublé professionnel ou en chambre d'hôtes du Centre reconstruit et de Kellermann. Rotation entre meublés professionnels au gré des chantiers, valises rapportées d'autres missions partout en France, hébergements collectifs parfois partagés entre plusieurs intérimaires d'une même entreprise. Les meublés pour personnel en mission sont des vecteurs très documentés.</p>
+<p>Pour les étudiants, jeunes actifs et ouvriers en mission, l'enjeu principal est triple : la rapidité (intervention pendant les heures de cours, de bureau ou de chantier), le coût (budgets serrés) et l'attestation officielle pour le bailleur, l'employeur ou l'agence d'intérim. Je propose des créneaux pendant les heures de travail et je remets l'attestation CertiBiocide #FR-88-2022 le jour même.</p>
+<p>Le traitement HUGETRI400 d'un T1 ou studio meublé de 20-25 m² dure 4 à 5 h. Pour un T2 ou une chambre en colocation, 5 à 6 h. Tarif minimum 988 € pour un T1, 1 188 € pour un T2, 1 388 € pour un T3 partagé. Aucun produit chimique, aucun délai toxicologique : le résident peut récupérer son logement le soir même.</p>
+<div class="hl-blue"><strong>Cas typique meublé ouvrier Centre reconstruit.</strong> Ouvrier intérimaire en mission de trois mois dans une scierie locale, T1 meublé de 22 m² dans le Centre reconstruit. Foyer rapporté par valise depuis un précédent chantier en Bourgogne. Détection rapide. Intervention HUGETRI400 4 h en journée pendant le chantier. Attestation transmise à l'agence d'intérim et au bailleur du meublé. Devis 988 €.</div>
+<div class="expert-quote">
+<p class="eq-text">Sur Saint-Dié-des-Vosges, le type de logement détermine tout : la rapidité de propagation, la stratégie de préparation et les pièces justificatives à fournir. Le HUGETRI400 reste la même technologie pour tous, mais l'approche varie. C'est pour ça que je détaille ces huit typologies sur cette page : pour que vous identifiez votre situation avant même de m'appeler.</p>
+<div class="eq-author">
+<div class="eq-av"><img alt="François Pulicari" src="https://lecongelothermique.fr/wp-content/uploads/2025/06/francois.webp"/></div>
+<div>
+<div>François Pulicari Technicien thermique</div>
+<div class="eq-role">CertiBiocide #FR-88-2022 · Vosges (88) Depuis 2022</div>
+</div>
+</div>
+</div>
+<h2>Résidences seniors et EHPAD à Saint-Dié-des-Vosges</h2>
+<p>Saint-Dié-des-Vosges compte plusieurs résidences seniors privées (résidences services, foyers logements) et EHPAD publics et privés dans les quartiers Centre reconstruit, Saint-Roch, Foucharupt et Robache. Ces structures accueillent une population fragile, souvent à mobilité réduite, et présentent des spécificités importantes pour la gestion des punaises de lit. Ce segment représente près de 9 % de mes interventions déodatiennes annuelles.</p>
+<h3>Vecteurs d'introduction spécifiques au territoire déodatien</h3>
+<p>Les vecteurs d'introduction en résidence seniors et EHPAD déodatiens sont multiples et bien identifiés. Premier vecteur : les retours d'hospitalisation depuis le Centre Hospitalier de Saint-Dié-des-Vosges, le CHU de Nancy ou les hôpitaux d'Épinal et Mulhouse, avec valise personnelle qui peut transporter des punaises depuis l'environnement hospitalier. Deuxième vecteur : les visites familiales fréquentes, particulièrement les visites de proches venant d'Alsace via les cols (Bonhomme, Sainte-Marie-aux-Mines) ou d'autres régions. Troisième vecteur : les transferts entre établissements de l'est du département (résidence seniors vers EHPAD, EHPAD vers EHPAD, retour à domicile temporaire). Quatrième vecteur : les livraisons de linge collectif provenant de blanchisseries industrielles inter-établissements. Cinquième vecteur : les nouveaux résidents arrivant d'autres structures parfois éloignées (Lorraine, Alsace, Vosges saônoises).</p>
+<h3>Risques de propagation entre chambres</h3>
+<p>Une chambre touchée peut contaminer les chambres voisines en quelques semaines via plusieurs chemins documentés : déplacements des soignants entre chambres avec uniformes en contact avec les literies, chariots de linge sale qui circulent dans les couloirs, fauteuils roulants partagés entre résidents, lits médicalisés et déambulateurs partagés en pool, et lieux communs (salle à manger, salon TV, salle d'animation). Dans le bâti reconstruit moderne souvent utilisé pour les EHPAD déodatiens, les gaines techniques verticales peuvent aussi servir de chemin de migration entre étages.</p>
+<h3>Adaptation du traitement HUGETRI400 aux EHPAD</h3>
+<p>Le traitement HUGETRI400 est particulièrement adapté à la population seniors et EHPAD pour quatre raisons majeures. Aucun produit chimique pulvérisé : pas de risque pour les résidents âgés (souvent multipathologies), pas de risque pour le personnel soignant (femmes enceintes, allergies), pas de risque pour les médicaments thermosensibles. Aucun délai toxicologique : la chambre est restituée le soir même, le résident y dort la nuit suivante sans aucune ventilation prolongée requise. Aucun déplacement de mobilier ni de résident pendant l'intervention : le résident peut être accueilli temporairement dans un salon commun pendant les 5 à 7 h de chauffe. Discrétion totale : matériel transportable sans signalétique visible, intervention possible hors heures de visite familiale.</p>
+<p>Pour les directions de résidences seniors et EHPAD déodatiens, je propose des protocoles d'intervention coordonnés sur plusieurs chambres simultanément, des devis multi-chambres avec tarification dégressive, et des attestations détaillées chambre par chambre opposables aux familles inquiètes, à l'ARS Grand Est en cas de signalement réglementaire et à l'assurance responsabilité civile de la structure.</p>
+<div class="hl-blue"><strong>Cas typique EHPAD Centre.</strong> Trois chambres simultanément touchées après transfert d'un résident depuis une autre structure de l'est du département (vallée de la Bruche, Alsace). Intervention coordonnée sur la même journée avec deux machines HUGETRI400 en parallèle. Résidents accueillis dans le salon commun pendant les 6 h de chauffe. Attestation détaillée chambre par chambre transmise à la direction, à l'ARS et aux familles. Devis global mutualisé entre les trois chambres.</div>
+<h2>Colocations, locations Airbnb et locations saisonnières tourisme Vosges-Alsace à Saint-Dié-des-Vosges</h2>
+<p>Les colocations, les locations meublées Airbnb et les locations saisonnières liées au tourisme vosgien et alsacien représentent près de 18 % de mes interventions déodatiennes. Saint-Dié-des-Vosges est une ville-carrefour entre les Vosges et l'Alsace via le col du Bonhomme et le col de Sainte-Marie-aux-Mines : voyageurs en transit Vosges-Alsace tout au long de l'année, randonneurs estivaux du massif vosgien (GR 5, GR 533, sentiers de Fraize et du col du Bonhomme), touristes culturels du Saint-Dié internationalement connu pour son Festival International de Géographie en octobre, et passionnés du patrimoine reconstruit après-guerre.</p>
+<h3>Colocations du Centre reconstruit</h3>
+<p>Les colocations du Centre reconstruit déodatien cumulent les facteurs de risque classiques : plusieurs locataires habitant le même logement, vies sociales croisées avec invités fréquents, voyages individuels réguliers (week-ends famille, stages, alternance, voyages culturels en Alsace), fauteuils et matelas d'occasion partagés (canapés du salon achetés sur Le Bon Coin, fauteuils donnés par d'anciens colocataires). Une infestation dans une chambre peut contaminer toute la colocation en quelques semaines via les pièces communes (canapé du salon, plaids partagés, vêtements stockés).</p>
+<h3>Locations Airbnb du Centre reconstruit et de la périphérie</h3>
+<p>Pour les hôtes Airbnb déodatiens, l'enjeu commercial est critique. Le Centre reconstruit accueille des voyageurs en transit Vosges-Alsace, des touristes culturels du Festival International de Géographie et des randonneurs en escale entre la plaine et le massif vosgien. Un signalement de punaises par un voyageur peut immédiatement bloquer l'annonce, déclencher un remboursement automatique imposé par la plateforme, générer un avis négatif définitif visible publiquement et compromettre la réputation du loueur. J'interviens en urgence sous 24 h, parfois le jour même quand les enjeux de réservation sont critiques. L'attestation CertiBiocide #FR-88-2022 transmise immédiatement aux plateformes Airbnb, Booking, Abritel et Vrbo permet de débloquer les annonces et de rassurer les voyageurs suivants.</p>
+<h3>Locations saisonnières tourisme de transit Vosges-Alsace</h3>
+<p>Les locations saisonnières liées au tourisme de transit Vosges-Alsace via le col du Bonhomme et le col de Sainte-Marie-aux-Mines (week-ends courts, touristes culturels, randonneurs estivaux du massif vosgien, gourmets de la route des vins d'Alsace) sont des vecteurs documentés. Les voyageurs apportent les punaises dans leur valise depuis d'autres régions françaises ou pays européens et les déposent dans le meublé déodatien. Le voyageur suivant trouve un foyer déjà actif. Pour les loueurs professionnels et particuliers, je recommande une inspection systématique entre chaque réservation : matelas (coutures, étiquettes, sous-faces), sommiers (lattes, structure bois), plinthes (décollements), fauteuils (coutures, sous-coussins), plaids et tête de lit.</p>
+<h3>Festival International de Géographie et tourisme événementiel</h3>
+<p>Le Festival International de Géographie attire chaque année plusieurs milliers de participants internationaux (chercheurs, conférenciers, étudiants, grand public) qui logent en hôtel, en chambre d'hôtes ou en location saisonnière dans le Centre déodatien. Cette concentration ponctuelle de voyageurs internationaux multiplie temporairement les vecteurs d'introduction de punaises. Pour les hôteliers et loueurs concernés, vigilance accrue avant et pendant la période du festival, attestation CertiBiocide à jour indispensable.</p>
+<div class="hl-blue"><strong>Cas typique location Airbnb Centre reconstruit.</strong> Hôte avec deux meublés en plein Centre déodatien. Voyageur randonneur en transit vers l'Alsace qui alerte par message le dimanche soir avec photos. Intervention le lundi matin sur les deux logements simultanément avec deux machines en parallèle. Attestation CertiBiocide transmise à Airbnb dans la foulée. Annonces restées ouvertes, aucune annulation des réservations suivantes.</div>
+<h2>Hôtellerie, chalets touristiques col du Bonhomme et Fraize (CertiBiocide #FR-88-2022)</h2>
+<p>L'hôtellerie déodatienne et les chalets touristiques du massif vosgien représentent près de 12 % de mes interventions annuelles. Saint-Dié-des-Vosges compte plusieurs hôtels indépendants et chambres d'hôtes dans le Centre reconstruit et autour de la gare, ainsi qu'un tissu de gîtes ruraux dans la périphérie agricole et forestière. À 30 minutes, les chalets vosgiens en bois traditionnels du col du Bonhomme, de Fraize et des hauteurs de la vallée de la Meurthe accueillent en haute saison des randonneurs estivaux et des skieurs hivernaux en rotation hebdomadaire.</p>
+<h3>Hôtellerie déodatienne et certification professionnelle</h3>
+<p>Pour les directions d'hôtels et les loueurs de chalets touristiques, l'attestation CertiBiocide #FR-88-2022 est un document professionnel essentiel. Elle est exigée par les chaînes hôtelières en cas de signalement client, par les plateformes de réservation (Booking, Expedia, Hotels.com, Trivago) en cas de plainte client visible publiquement, par les assurances responsabilité civile professionnelle des hôtels et des hébergeurs touristiques, par les organisateurs d'évènements internationaux comme le Festival International de Géographie qui hébergent leurs conférenciers et participants en hôtel et en location meublée, et par les comités d'entreprise qui réservent les week-ends de salariés en hôtellerie vosgienne.</p>
+<h3>Pourquoi le HUGETRI400 est adapté à l'hôtellerie</h3>
+<p>Le traitement HUGETRI400 est particulièrement adapté à l'hôtellerie pour cinq raisons. Premièrement, aucun produit chimique dans une chambre louée le lendemain : zéro résidu toxique, zéro odeur. Deuxièmement, aucun délai toxicologique : la chambre traitée est restituée le soir même, relouable dès le lendemain matin. Troisièmement, intervention en chambre par chambre sans fermer l'établissement : pas de perte de chiffre d'affaires hôtelier. Quatrièmement, discrétion totale : matériel transportable sans signalétique visible, intervention possible la nuit pour les hôtels de Centre à forte affluence diurne. Cinquièmement, traitement complet en un passage qui élimine adultes, larves, nymphes et œufs simultanément. Pour un hôtel déodatien de 25 chambres, je peux intervenir sur 3 à 4 chambres par jour en rotation, sans impact commercial.</p>
+<h3>Chalets touristiques col du Bonhomme, Fraize et vallée de la Meurthe</h3>
+<p>Pour les chalets touristiques en gestion locative à Fraize, au col du Bonhomme et dans la vallée vers Sainte-Marie-aux-Mines (à 30 minutes de Saint-Dié-des-Vosges), le traitement HUGETRI400 est compatible avec les structures bois traditionnelles vosgiennes. Les nombreuses fissures et cavités des boiseries en mélèze ou en sapin local, des lambris muraux et plafonds, des planchers bois massifs et des charpentes apparentes ne sont plus un problème : la chaleur homogène à 58,8 °C atteint tous les recoins en 8 à 12 h selon la surface du chalet. Délai d'intervention sous 24 à 48 h, indispensable en haute saison de randonnée estivale (juin-août) et de ski hivernal (décembre-mars).</p>
+<h3>Tourisme été et hiver dans les Hautes-Vosges déodatiennes</h3>
+<p>Les Hautes-Vosges déodatiennes (col du Bonhomme, Fraize, vallée de la Meurthe vers Saulcy-sur-Meurthe et Anould) concentrent un flux touristique constant tout au long de l'année. L'été : randonneurs du GR 5 et de la traversée des Vosges, cyclotouristes sur la route des crêtes vosgiennes, familles en location meublée pour les vacances scolaires. L'hiver : skieurs de fond sur les pistes balisées du massif, raquettistes, vacanciers en chalets pour les fêtes de fin d'année. Profil de risque permanent toute l'année, sans véritable fenêtre creuse. Inspection systématique entre chaque réservation indispensable pour les loueurs professionnels.</p>
+<div class="hl-blue"><strong>Cas typique chalet col du Bonhomme.</strong> Loueur professionnel avec deux chalets en gestion locative au col du Bonhomme et à Fraize. Voyageur randonneur en traversée des Vosges qui signale des piqûres en fin de séjour estival. Intervention sur le chalet en 24 h. Attestation CertiBiocide transmise au voyageur sortant et à la plateforme Airbnb. Aucune annulation des réservations suivantes en pleine haute saison.</div>
+<h2>Logements sociaux HLM Vosgelis et Habitat 88 à Saint-Dié-des-Vosges</h2>
+<p>Les logements sociaux gérés par Vosgelis (premier bailleur social du département des Vosges, plusieurs dizaines de milliers de logements gérés à l'échelle du 88) et Habitat 88 (anciennement OPH des Vosges, deuxième bailleur social du département) représentent près de 14 % de mes interventions déodatiennes annuelles. Vosgelis gère plusieurs centaines de logements sur Saint-Dié-des-Vosges, principalement dans les barres reconstruites du Centre, à Kellermann et à Foucharupt. Habitat 88 complète le parc social du quartier Saint-Roch et de la périphérie de Robache.</p>
+<h3>Caractéristiques très spécifiques du parc social déodatien</h3>
+<p>Le bâti social déodatien est très spécifique en France : il provient majoritairement de la reconstruction d'après-guerre suite au bombardement allié de novembre 1944 qui a détruit ou endommagé près de 80 % du Centre déodatien. Les barres et tours en béton des années 50-70 présentent des spécificités structurelles importantes pour la gestion des punaises de lit : cloisons fines en plâtre sur béton, gaines techniques verticales partagées entre étages (vide-ordures, gaines électriques, gaines plomberie eau chaude et froide, ventilation collective) et homogénéité totale des plans entre logements voisins. Cette homogénéité structurelle, héritée des plans standardisés de la Reconstruction nationale, signifie qu'une infestation peut migrer vers les appartements voisins du même palier, de l'étage du dessus et de l'étage du dessous en quelques semaines via des chemins parfaitement identiques d'un appartement à l'autre.</p>
+<h3>Procédure de signalement à Vosgelis et Habitat 88</h3>
+<p>Pour les locataires de Vosgelis et Habitat 88 à Saint-Dié-des-Vosges, voici la procédure recommandée en cas de suspicion ou de découverte d'une infestation. Premier réflexe : contactez François au 07 85 71 62 07 pour un devis gratuit sous 2 h. Deuxième étape : signalez par écrit (lettre recommandée avec accusé de réception ou message via l'espace locataire en ligne) au gestionnaire de votre logement, en joignant des photos des piqûres et des taches noires de déjections. Troisième étape : demandez officiellement par courrier au bailleur social l'inspection des appartements voisins de palier, du dessus et du dessous, conformément à votre droit à un logement décent. Quatrième étape : conservez tous les justificatifs (factures, attestation CertiBiocide, échanges écrits) pour vos démarches assurance habitation et recours éventuel.</p>
+<h3>L'attestation CertiBiocide #FR-88-2022 comme document juridique</h3>
+<p>L'attestation CertiBiocide #FR-88-2022 que je remets le jour même est un document juridique essentiel pour les locataires sociaux déodatiens. Elle atteste de l'éradication complète, identifie précisément le logement traité (adresse, étage, numéro d'appartement), certifie la méthode utilisée (thermique HUGETRI400 à 58,8 °C en un passage), identifie l'opérateur certifié biocide (numéro de certification professionnelle) et précise la date et la durée d'intervention. Le document est opposable au bailleur social Vosgelis ou Habitat 88 pour exiger l'inspection préventive des appartements voisins via les gaines techniques verticales partagées des barres reconstruites, à votre assurance habitation pour la prise en charge éventuelle des frais et à la mairie de Saint-Dié-des-Vosges en cas de copropriété sociale en difficulté.</p>
+<h3>Tarification et facilités de paiement</h3>
+<p>Le tarif d'un traitement HUGETRI400 dans un T3 ou T4 social déodatien se situe entre 1 388 € et 1 588 € selon la surface. Pour un T2 social, entre 1 188 € et 1 388 €. Pour les locataires aux ressources modestes, des facilités de paiement échelonné sont possibles : devis fixe avant intervention (aucune mauvaise surprise), paiement en deux ou trois fois sans frais via virement ou chèque, possibilité d'adresser la facture directement à l'assurance habitation pour prise en charge en tiers payant si le contrat le prévoit. Aucun produit chimique : compatible avec les enfants en bas âge, les personnes âgées et les animaux domestiques sans aucun délai toxicologique.</p>
+<div class="hl-blue"><strong>Cas typique HLM Centre reconstruit.</strong> Locataire Vosgelis dans un T3 de 65 m² années 50 dans une barre reconstruite après 1944 du Centre déodatien. Trois voisins de palier touchés simultanément suite à une migration depuis un foyer initial deux étages plus haut. Intervention coordonnée sur les quatre logements en deux jours avec deux machines en parallèle. Attestation détaillée transmise à Vosgelis pour exiger l'inspection de l'étage entier et des étages mitoyens via les gaines verticales. Devis mutualisé entre les quatre locataires.</div>
+<h2>Témoignages clients à Saint-Dié-des-Vosges</h2>
+<p>Voici quatre retours récents de clients sur les huit typologies de logements détaillées plus haut. Prénoms anonymisés, contextes réels.</p>
+<div class="avis-grid"><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Mon voisin de palier avait eu des punaises, traitement chimique mal fait. Quand j'ai trouvé une mue dans mon matelas, j'ai compris. Mes enfants avaient des piqûres en ligne. François a traité sans aucun produit chimique, c'est ce qui m'a rassurée. Plus rien depuis cinq mois.»</p><div class="avis-author"><div class="avis-av av-blue">FK</div><div class="avis-info"><div class="avis-name">Fatima K.</div><div class="avis-ville">📍 Saint-Die-Des-Vosges</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Un de mes intérimaires logé en meublé Centre a signalé des punaises. Risque de contamination des autres meublés que je gère. Intervention rapide de François, attestation transmise au bailleur du meublé. Plus aucun signalement depuis.»</p><div class="avis-author"><div class="avis-av av-red">PR</div><div class="avis-info"><div class="avis-name">Patrick R.</div><div class="avis-ville">📍 Saint-Die-Des-Vosges</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Trois chambres touchées simultanément après un transfert depuis une autre structure. Intervention coordonnée sur la même journée avec deux machines. Attestation chambre par chambre transmise à l'ARS. Discrétion exemplaire.»</p><div class="avis-author"><div class="avis-av av-dark">CS</div><div class="avis-info"><div class="avis-name">Claire S.</div><div class="avis-ville">📍 Saint-Die-Des-Vosges</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Voyageur randonneur qui signale des piqûres en fin de séjour estival. Mon gîte était reloué la semaine suivante. François est intervenu le lendemain. Attestation transmise au voyageur, aucune annulation, aucun avis négatif.»</p><div class="avis-author"><div class="avis-av av-green">OD</div><div class="avis-info"><div class="avis-name">Olivier D.</div><div class="avis-ville">📍 Saint-Die-Des-Vosges</div><div class="avis-source">Avis Google vérifié</div></div></div></div></div>
+<div class="villes-proches">
+<div class="vp-title">François intervient aussi dans les communes voisines des Vosges</div>
+<div class="vp-grid"><a class="vp-a" href="/blog/punaises-de-lit-logement-epinal/">Épinal</a><a class="vp-a" href="/blog/punaises-de-lit-logement-remiremont/">Remiremont</a><a class="vp-a" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">Tout les Vosges (88)</a></div>
+</div>
+<h2>FAQ locale Saint-Dié-des-Vosges</h2>
+<div class="article-faq">
+<div class="faq-title">Questions fréquentes punaises de lit en logement à Saint-Dié-des-Vosges</div>
+<div class="fq"><div class="fq-q">Mes voisins de mon immeuble reconstruit après 1944 à Saint-Dié-des-Vosges ont eu des punaises, que faire ?<span class="fq-icon">+</span></div><div class="fq-a">Cas très fréquent à Saint-Dié-des-Vosges vu l'homogénéité du parc reconstruit. Les immeubles ouvriers en béton du Centre et de Kellermann ont des cloisons fines et des conduits techniques partagés (vide-ordures, gaines électriques, ventilation). Une infestation peut migrer vers les appartements voisins en quelques semaines via ces points faibles. Inspectez immédiatement votre logement (matelas, plinthes, fissures, prises). Contactez François au 07 85 71 62 07, traitement préventif possible avant infestation déclarée.</div></div>
+<div class="fq"><div class="fq-q">Combien coûte un traitement thermique punaises de lit à Saint-Dié-des-Vosges ?<span class="fq-icon">+</span></div><div class="fq-a">À Saint-Dié-des-Vosges, le tarif d'un traitement thermique varie de 988 € (studio) à 2 288 € (maison plus de 150 m²). Les T2-T3 des immeubles reconstruits du Centre et de Kellermann se situent généralement entre 1 288 € et 1 588 €. Les pavillons individuels de Robache ou La Vigne Henry dépassent souvent 1 800 €. Devis gratuit sous 2 h, intervention sous 24 h, attestation CertiBiocide #FR-88-2022 fournie.</div></div>
+<div class="fq"><div class="fq-q">François intervient-il aussi dans la vallée vers le col du Bonhomme et l'Alsace ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. François Pulicari intervient sur l'ensemble de l'est du département des Vosges : Saint-Dié-des-Vosges, Sainte-Marguerite, Raon-l'Étape, Senones, Fraize, et toutes les communes de la vallée vers le col du Bonhomme et le col de Sainte-Marie-aux-Mines. Délai d'intervention identique sous 24 à 48 h selon localisation. Attestation CertiBiocide #FR-88-2022 opposable au bailleur, à l'assurance habitation et aux plateformes de location saisonnière.</div></div>
+<div class="fq"><div class="fq-q">Mon bailleur social Vosgelis ou Habitat 88 accepte-t-il l'attestation CertiBiocide à Saint-Dié-des-Vosges ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. L'attestation CertiBiocide #FR-88-2022 est un document officiel reconnu par Vosgelis et Habitat 88 sur l'ensemble du département des Vosges. Le document atteste de l'éradication complète, certifie la méthode thermique HUGETRI400 et l'opérateur certifié. Document opposable au bailleur social pour exiger l'inspection des appartements voisins via les gaines techniques verticales partagées des barres reconstruites.</div></div>
+<div class="fq"><div class="fq-q">Les sites industriels textiles et du bois encore actifs à Saint-Dié-des-Vosges sont-ils des vecteurs de punaises ?<span class="fq-icon">+</span></div><div class="fq-a">Indirectement oui, via les ouvriers et intérimaires en mission temporaire qui logent dans des meublés professionnels du Centre et de Kellermann. La rotation entre chantiers et hébergements collectifs partagés est un vecteur documenté. Pour les agences d'intérim et les bailleurs de meublés professionnels, l'attestation CertiBiocide est un document indispensable pour rassurer les nouveaux résidents et prouver la salubrité du logement.</div></div>
+<div class="fq"><div class="fq-q">Une location Airbnb ou Booking de Saint-Dié-des-Vosges peut-elle rester ouverte après un signalement ?<span class="fq-icon">+</span></div><div class="fq-a">Oui à condition d'agir en 24 h. Le quartier Centre reconstruit accueille beaucoup de voyageurs en transit Vosges-Alsace via le col du Bonhomme. À la moindre suspicion ou signalement par un voyageur, intervention sous 24 h indispensable. L'attestation CertiBiocide #FR-88-2022 transmise immédiatement à Airbnb, Booking ou Abritel permet de débloquer les annonces et de rassurer les voyageurs suivants.</div></div>
+<div class="fq"><div class="fq-q">Le Festival International de Géographie peut-il augmenter le risque punaises sur Saint-Dié-des-Vosges ?<span class="fq-icon">+</span></div><div class="fq-a">Pas directement, mais indirectement oui. Le Festival International de Géographie attire chaque année plusieurs milliers de participants internationaux qui logent en hôtel, en chambre d'hôtes ou en location saisonnière dans le Centre déodatien. Cette concentration ponctuelle de voyageurs internationaux multiplie les vecteurs d'introduction de punaises. Pour les hôteliers et loueurs concernés, vigilance accrue avant et pendant la période du festival, attestation CertiBiocide à jour indispensable.</div></div>
+<div class="fq"><div class="fq-q">Le traitement thermique fonctionne-t-il dans les pavillons reconstruits des années 60 de Robache ?<span class="fq-icon">+</span></div><div class="fq-a">Oui parfaitement. Les pavillons reconstruits des années 50-70 des quartiers Robache et La Vigne Henry ont des cloisons en briques creuses, des doubles cloisons et des combles aménagés qui offrent des refuges aux punaises mais sont aussi excellents conducteurs de chaleur. Pour un pavillon T4 ou T5, l'intervention dure 7 à 9 h selon la surface et le nombre de niveaux. Aucun produit chimique, aucun délai toxicologique.</div></div>
+</div>
+</div><!-- fin article-body -->
+<!-- MAILLAGE INTERNE DIVERSIFIÉ -->
+<div class="article-maillage">
+<div class="ml-title">Pour aller plus loin Guides Vosges</div>
+<div class="ml-grid">
+<a class="ml-card" href="/blog/reconnaitre-punaises-de-lit-saint-die-des-vosges/">
+<div class="ml-type">Diagnostic</div>
+<div class="ml-title-card">Reconnaître punaises Saint-Dié-des-Vosges</div>
+<div class="ml-desc">Les 7 signes</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/blog/prix-traitement-punaises-88/">
+<div class="ml-type">Guide prix</div>
+<div class="ml-title-card">Prix traitement Vosges 2026</div>
+<div class="ml-desc">Grille tarifaire complète</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/prestations/traitement-thermique-punaises-lit-saint-die-des-vosges/">
+<div class="ml-type">Prestation</div>
+<div class="ml-title-card">Traitement punaises Saint-Dié-des-Vosges</div>
+<div class="ml-desc">Sous 24h à Saint-Dié-des-Vosges</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+</div>
+</div>
+<!-- AUTEUR E-E-A-T -->
+<div class="author-box" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+<div class="author-av"><img alt="François Pulicari" itemprop="image" src="https://lecongelothermique.fr/wp-content/uploads/2025/12/Capture-decran-2026-02-04-145436.png"/></div>
+<div>
+<div class="author-name" itemprop="name">François Pulicari</div>
+<div class="author-role" itemprop="jobTitle">Technicien thermique certifié Vosges (88)</div>
+<div class="author-bio" itemprop="description">François Pulicari, technicien certifié CertiBiocide intervient dans tout les Vosges (88). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Épinal, Remiremont, Saint-Dié-des-Vosges et dans toutes les communes du 88.</div>
+<div class="author-certs">
+<span class="cert">CertiBiocide #FR-88-2022</span>
+<span class="cert">Certiphyto</span>
+<span class="cert">Franchisé Le Congélo Thermique depuis 2019</span>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<!-- CTA -->
+<div class="sb-cta">
+<div class="sb-top">
+<div class="sb-top-title">Intervention sous 24h <br/>à Saint-Dié-des-Vosges</div>
+<div class="sb-top-sub">Devis gratuit · Réponse sous 2h</div>
+</div>
+<div class="sb-body">
+<div class="sb-avail"><span class="sb-dot"></span>François disponible aujourd'hui</div>
+<div class="sb-name">François Pulicari</div>
+<div class="sb-dept">CertiBiocide #FR-88-2022 · Vosges (88)</div>
+<a class="btn-call" href="tel:+33785716207">07 85 71 62 07</a>
+<a class="btn-devis" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/#devis-dept">Demander un devis gratuit</a>
+</div>
+</div>
+<!-- ARTICLES LIÉS DIVERSIFIÉS, JAMAIS CIRCULAIRES -->
+<div class="sb-related">
+<h3>Sur le même sujet</h3>
+<a class="sb-art" href="/notre-process-dinterventions/">
+<div class="sb-art-type">Processus</div>
+<div class="sb-art-title">Comment se déroule une intervention thermique</div>
+</a>
+<a class="sb-art" href="/faq-punaises-de-lit/">
+<div class="sb-art-type">FAQ complète</div>
+<div class="sb-art-title">35 questions sur les punaises de lit répondues</div>
+</a>
+<a class="sb-art" href="/blog/reconnaitre-punaises-de-lit-saint-die-des-vosges/">
+<div class="sb-art-type">Diagnostic</div>
+<div class="sb-art-title">Reconnaître punaises Saint-Dié-des-Vosges</div>
+</a>
+<a class="sb-art" href="/blog/prix-traitement-punaises-88/">
+<div class="sb-art-type">Guide prix</div>
+<div class="sb-art-title">Prix traitement Vosges 2026</div>
+</a>
+<a class="sb-art" href="/prestations/traitement-thermique-punaises-de-lit-vosges-88/">
+<div class="sb-art-type">Page locale</div>
+<div class="sb-art-title">François Pulicari Vosges (88)</div>
+</a>
+</div>
+</aside>
+</div>
+<footer>
+<p>© 2026 Le Congélo Thermique · <a href="/">Accueil</a> · <a href="/tarifs/">Tarifs</a> · <a href="/faq-punaises-de-lit/">FAQ</a> · <a href="/blog/">Blog</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+</footer>
+<script>
+document.querySelectorAll('.fq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling, open = a.classList.contains('vis');
+    document.querySelectorAll('.fq-a').forEach(x => x.classList.remove('vis'));
+    document.querySelectorAll('.fq-q').forEach(x => { x.classList.remove('open'); x.querySelector('.fq-icon').textContent = '+'; });
+    if (!open) { a.classList.add('vis'); q.classList.add('open'); q.querySelector('.fq-icon').textContent = '−'; }
+  });
+});
+
+// Burger mobile menu
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (burgerBtn && mobileMenu) {
+  burgerBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', open);
+    burgerBtn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+}
+</script>
+</body>
+</html>

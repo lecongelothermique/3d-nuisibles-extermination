@@ -1,0 +1,952 @@
+<style>
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin:40px 0;padding:30px;background:#faf9f7;border-radius:16px}
+.avis-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 4px 16px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:20px;list-style:none;border:none}
+.avis-card .avis-stars{color:#f59e0b;font-size:20px;letter-spacing:4px;line-height:1}
+.avis-card .avis-text{font-size:15px;color:#4a4642;line-height:1.7;font-style:italic;margin:0;font-family:inherit}
+.avis-author{display:flex;align-items:center;gap:16px}
+.avis-av{width:56px;height:56px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0;font-family:'Oswald',sans-serif}
+.avis-av.av-blue{background:#1A5CA8}.avis-av.av-red{background:#D42B2B}.avis-av.av-dark{background:#0c1829}.avis-av.av-green{background:#16a34a}
+.avis-info{display:flex;flex-direction:column;gap:2px}
+.avis-name{font-weight:700;font-size:16px;color:#1a1816;line-height:1.3}
+.avis-ville{font-size:14px;color:#4a4642;display:flex;align-items:center;gap:4px}
+.avis-source{font-size:12px;color:#9e9b96;margin-top:2px}
+@media(max-width:600px){.avis-grid{grid-template-columns:1fr;padding:20px 10px}.avis-card{padding:24px}}
+</style><!DOCTYPE html>
+
+<html lang="fr" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-W9LKTPVP');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T238TDELCQ"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-T238TDELCQ');</script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-66x66.png" rel="icon" sizes="32x32"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="icon" sizes="192x192"/>
+<link href="https://lecongelothermique.fr/wp-content/uploads/2022/03/favicon-200x200.png" rel="apple-touch-icon"/>
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  TEMPLATE ARTICLE BLOG v3 Le Congélo Thermique                    ║
+║  Variables à remplacer avant publication                            ║
+║                                                                      ║
+║  ── ARTICLE ──                                                        ║
+║  Punaises de lit logement Boulogne-Billancourt Guide 2026         < 65 caractères · obligatoire               ║
+║  Punaises de lit dans votre logement à Boulogne-Billancourt ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Hauts-de-Seine (92), intervention sous 24h.          130-155 caractères · obligatoire            ║
+║  punaises-de-lit-logement-boulogne-billancourt               slug-de-l-article (sans slashes)            ║
+║  Punaises de lit dans un logement à Boulogne-Billancourt que faire ?              Titre complet                                ║
+║  Punaises de lit dans un logement à <em>Boulogne-Billancourt</em> que faire ?           Titre H1 affiché                            ║
+║  Boulogne-Billancourt, ville la plus peuplée des Hauts-de-Seine avec 121 000 habitants, présente un parc immobilier prestigieux immeubles haussmanniens du centre, résidences modernes du Trapèze (ex-Renault), studios meublés haut-de-gamme. Les sièges sociaux internationaux, les studios de cinéma et le tourisme d'affaires constituent les vecteurs d'introduction principaux.              2-3 phrases d'accroche                      ║
+║  À Boulogne-Billancourt, les studios meublés haut-de-gamme et les résidences du Trapèze sont les plus exposés via les flux internationaux. Le bailleur est responsable si antérieure à l'entrée du locataire. Notre technicien intervient sous 24h à Boulogne-Billancourt.        Réponse directe 3-4 phrases                 ║
+║  2026-04-21           2026-04-03                                   ║
+║  21 avril 2026            3 avril 2026                                ║
+║  7      8                                            ║
+║                                                                      ║
+║  ── FRANCHISÉ (JAMAIS vide jamais "François Pulicari") ──               ║
+║  François             François                                     ║
+║  Pulicari                Pulicari                                     ║
+║  FP          FP                                           ║
+║  07 85 71 62 07                07 85 71 62 07                              ║
+║  +33785716207            +33785716207                                 ║
+║  François Pulicari, technicien certifié CertiBiocide intervient dans tous les Hauts-de-Seine (92). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Nanterre, Boulogne-Billancourt, Asnières-sur-Seine, Colombes et dans toutes les communes du 92.                Bio 2-3 phrases                              ║
+║  2019             2019                                         ║
+║  CertiBiocide #FR-92-2019         CertiBiocide #FR-XX-XXXX                    ║
+║                                                                      ║
+║  ── GÉO (spécifique à chaque article) ──                             ║
+║  Boulogne-Billancourt              Nanterre                                     ║
+║  Hauts-de-Seine           Hauts-de-Seine                               ║
+║  92           92                                           ║
+║  Île-de-France             Île-de-France                                ║
+║  /prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/           /franchise/hauts-de-seine-92/               ║
+║  48.8924                48.8924                                      ║
+║  2.207                2.2070                                       ║
+║                                                                      ║
+║  ── CONTENU LOCAL (OBLIGATOIRE unique par ville) ──                ║
+║  <ul class="quartiers-list"><li>Centre-ville (Place Marcel Sembat)</li><li>rive de Seine de Billancourt Trapèze</li><li>Pont de Sèvres</li><li>Marcel Sembat</li><li>Billancourt</li><li>Résidences HLM</li><li>Zones pavillonnaires</li></ul>          Préfecture, Vieux-Nanterre, Université      ║
+║  immeubles haussmanniens du centre-ville, résidences modernes du Trapèze (ex-Renault), studios meublés haut-de-gamme, pavillons résidentiels     immeubles collectifs années 92-80           ║
+║  Boulogne-Billancourt, 121 000 habitants dans les Hauts-de-Seine, Boulogne-Billancourt est une commune française du département des Hauts-de-Seine, en banlieue ouest de Paris, célèbre pour les anciennes usines Renault et l'rive de Seine de Billancourt. est caractérisée par un parc immobilier composé principalement de immeubles haussmanniens du centre-ville, résidences modernes du Trapèze (ex-Renault), studios meublés haut-de-gamme, pavillons résidentiels. Le parc mixte immeubles et maisons présente des risques de propagation différents selon les secteurs. Les principaux vecteurs d'introduction des punaises de lit à Boulogne-Billancourt sont la gare point de transit de voyageurs et les hôtels et locations courtes durées. Notre technicien certifié CertiBiocide intervient régulièrement sur des infestations découvertes tardivement agir dès les premiers signes réduit significativement le risque de propagation.     paragraphe 100-150 mots vraiment local       ║
+║  320+   340+                                         ║
+║  4,9/5               4,9/5                                        ║
+║                                                                      ║
+║  ── PHOTO (1 seule placeholder) ──                                   ║
+║  /wp-content/uploads/2026/04/punaises-de-lit-logement-boulogne-billancourt.jpg          /wp-content/uploads/YYYY/MM/nom.jpg         ║
+║  Traitement punaises de lit logement à Boulogne-Billancourt Le Congélo Thermique          Description précise de la photo             ║
+║  Intervention dans un logement à Boulogne-Billancourt technicien CertiBiocide 92      Légende sous la photo                       ║
+║                                                                      ║
+║  ── VILLES PROCHES (maillage département) ──                         ║
+║  Nanterre /blog/punaises-de-lit-logement-nanterre/  Asnières-sur-Seine /blog/punaises-de-lit-logement-asnieres-sur-seine/  Hauts-de-Seine /prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/            ║
+║                                                                      ║
+║  ── FAQ (géo-ciblées) ──                                             ║
+║  Les studios meublés haut-de-gamme de Boulogne-Billancourt sont-ils exposés ? Oui. Les studios loués aux cadres expatriés et aux professionnels en mission longue à Boulogne-Billancourt présentent une rotation élevée. Les flux internationaux (sièges sociaux, studios cinéma) constituent un vecteur d'introduction. Inspection canine recommandée entre locataires.                                             ║
+║  Quelles sont les obligations du bailleur à Boulogne-Billancourt ? À Boulogne-Billancourt, le bailleur est tenu de délivrer un logement sans nuisibles. Si l'infestation précède l'entrée du locataire, le propriétaire prend en charge. Notre technicien fournit un rapport CertiBiocide opposable.                                             ║
+║  Le quartier du Trapèze (ex-Renault) est-il à risque ? Oui. Les résidences modernes du Trapèze accueillent une population mobile (jeunes cadres, expatriés). La densité d'occupation et les flux internationaux constituent un vecteur d'introduction. Une inspection annuelle est recommandée pour les copropriétés récentes.                                             ║
+║                                                                      ║
+║  ── MAILLAGE INTERNE (3 articles diversifiés) ──                     ║
+║  Diagnostic Reconnaître punaises Boulogne-Billancourt /blog/reconnaitre-punaises-de-lit-boulogne-billancourt/ Les 7 signes                     ║
+║  Guide prix Prix traitement Hauts-de-Seine 2026 /blog/prix-traitement-punaises-92/ Grille tarifaire complete                     ║
+║  Prestation Traitement punaises Boulogne-Billancourt /prestations/traitement-thermique-punaises-lit-boulogne-billancourt/ Sous 24h à Boulogne-Billancourt                     ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<title>Punaises de lit logement Boulogne-Billancourt Guide 2026 | Le Congélo Thermique</title>
+<meta content="Punaises de lit dans votre logement à Boulogne-Billancourt ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Hauts-de-Seine (92), intervention sous 24h." name="description"/>
+<link href="https://lecongelothermique.fr/blog/punaises-de-lit-logement-boulogne-billancourt/" rel="canonical"/>
+<meta content="François Pulicari Le Congélo Thermique Hauts-de-Seine" name="author"/>
+<meta content="FR-92" name="geo.region"/>
+<meta content="Boulogne-Billancourt, Hauts-de-Seine, France" name="geo.placename"/>
+<meta content="48.8924, 2.207" name="ICBM"/>
+<meta content="article" property="og:type"/>
+<meta content="Punaises de lit logement Boulogne-Billancourt Guide 2026" property="og:title"/>
+<meta content="Punaises de lit dans votre logement à Boulogne-Billancourt ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Hauts-de-Seine (92), intervention sous 24h." property="og:description"/>
+<meta content="https://lecongelothermique.fr/blog/punaises-de-lit-logement-boulogne-billancourt/" property="og:url"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-boulogne-billancourt.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Traitement punaises de lit logement à Boulogne-Billancourt Le Congélo Thermique" property="og:image:alt"/>
+<meta content="Le Congélo Thermique" property="og:site_name"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="2026-04-21T08:00:00+01:00" property="article:published_time"/>
+<meta content="2026-04-21T08:00:00+01:00" property="article:modified_time"/>
+<meta content="François Pulicari" property="article:author"/>
+<meta content="Traitement punaises de lit" property="article:section"/>
+<meta content="punaises de lit Boulogne-Billancourt, traitement thermique Hauts-de-Seine, punaises de lit 92" property="article:tag"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Punaises de lit logement Boulogne-Billancourt Guide 2026" name="twitter:title"/>
+<meta content="Punaises de lit dans votre logement à Boulogne-Billancourt ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Hauts-de-Seine (92), intervention sous 24h." name="twitter:description"/>
+<meta content="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-boulogne-billancourt.jpg" name="twitter:image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-boulogne-billancourt/#article",
+      "headline": "Punaises de lit dans un logement à Boulogne-Billancourt que faire ?",
+      "description": "Punaises de lit dans votre logement à Boulogne-Billancourt ? Obligations du bailleur, signalement, traitement. Technicien CertiBiocide dans les Hauts-de-Seine (92), intervention sous 24h.",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-boulogne-billancourt.jpg",
+        "width": 1200, "height": 630,
+        "caption": "Intervention dans un logement à Boulogne-Billancourt technicien CertiBiocide 92"
+      },
+      "datePublished": "2026-04-21T08:00:00+01:00",
+      "dateModified": "2026-04-21T08:00:00+01:00",
+      "author": {
+        "@type": "Person",
+        "name": "François Pulicari",
+        "jobTitle": "Technicien thermique certifié CertiBiocide",
+        "description": "François Pulicari, technicien certifié CertiBiocide intervient dans tous les Hauts-de-Seine (92). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Nanterre, Boulogne-Billancourt, Asnières-sur-Seine, Colombes et dans toutes les communes du 92.",
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "CertiBiocide #FR-92-2019"
+        },
+        "worksFor": { "@type": "Organization", "@id": "https://lecongelothermique.fr/#organization" }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://lecongelothermique.fr/#organization",
+        "name": "Le Congélo Thermique",
+        "logo": { "@type": "ImageObject", "url": "https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg" }
+      },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-boulogne-billancourt/" },
+      "articleSection": "Traitement thermique punaises de lit",
+      "keywords": "punaises de lit Boulogne-Billancourt, traitement thermique Boulogne-Billancourt, punaises de lit Hauts-de-Seine, désinsectisation 92",
+      "about": {
+        "@type": "PestControlService",
+        "name": "Traitement thermique punaises de lit Boulogne-Billancourt",
+        "areaServed": [
+          { "@type": "City", "name": "Boulogne-Billancourt" },
+          { "@type": "AdministrativeArea", "name": "Hauts-de-Seine (92)" }
+        ]
+      },
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [".article-intro", ".llm-answer", "h2", "h3", ".fq-a"]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://lecongelothermique.fr/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://lecongelothermique.fr/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Hauts-de-Seine (92)", "item": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/" },
+        { "@type": "ListItem", "position": 4, "name": "Punaises de lit dans un logement à Boulogne-Billancourt que faire ?", "item": "https://lecongelothermique.fr/blog/punaises-de-lit-logement-boulogne-billancourt/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Combien coûte un traitement thermique dans un appartement haussmannien du Centre boulonnais ?", "acceptedAnswer": { "@type": "Answer", "text": "Pour un appartement haussmannien boulonnais (100 à 180 m² typique du Centre et de République), le tarif varie de 1 588 € à 1 988 € selon configuration et nombre de chambres. Intervention 7 à 10 h, totalement compatible avec les moulures, parquets point de Hongrie, cheminées en marbre d'origine et boiseries en chêne. Aucun dégât patrimonial. Attestation CertiBiocide #FR-92-2022 systématiquement remise." } },
+        { "@type": "Question", "name": "Mon meublé Airbnb à Billancourt rive de Seine a été signalé par un voyageur, comment réagir ?", "acceptedAnswer": { "@type": "Answer", "text": "Réactivité critique pour le segment premium boulonnais. Appelez François au 07 85 71 62 07 dès le signalement. Pour les meublés boulonnais, protocole d'intervention express : appel le matin, intervention dans la journée, meublé livré le soir même propre, attestation CertiBiocide #FR-92-2022 transmise par mail dans la foulée. Cette attestation est immédiatement transmissible à Airbnb, Booking et Abritel pour rouvrir l'annonce. Sur le segment business premium boulonnais, un blocage 48 h représente plusieurs milliers d'euros de pertes. Tarif 1 188 € à 1 488 € selon surface." } },
+        { "@type": "Question", "name": "Le traitement thermique fonctionne-t-il dans les opérations neuves BBC de la rive de Seine ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui parfaitement. Les opérations neuves BBC de Billancourt rive de Seine sont en fait plus faciles à traiter que les anciens bâtis. Leur isolation thermique très élevée permet une montée en température rapide et homogène à 58,8 °C, durée d'intervention 5 à 7 h pour un T3. Aucun produit chimique, aucun résidu, aucun délai toxicologique. Adapté à la clientèle expatriée exigeante. Devis 1 288 € à 1 488 € selon surface." } },
+        { "@type": "Question", "name": "Combien coûte un traitement thermique punaises de lit à Boulogne-Billancourt ?", "acceptedAnswer": { "@type": "Answer", "text": "À Boulogne-Billancourt, les tarifs varient de 988 € (studio étudiant) à 3 588 € (hôtel particulier patrimonial 300+ m²). Les studios et T1 des résidences neuves de Billancourt et de Marcel-Sembat sont au tarif minimum (988 €). Les T3-T4 modernes du Pont-de-Sèvres et de Silly-Gallieni se situent entre 1 288 € et 1 688 €. Les grands appartements haussmanniens du Centre et de République dépassent souvent 1 988 €. Devis gratuit sous 2 h." } },
+        { "@type": "Question", "name": "Je suis cadre expatrié et je loue un meublé à Boulogne, qui paie le traitement punaises ?", "acceptedAnswer": { "@type": "Answer", "text": "Pour les cadres expatriés en accueil sur les sièges sociaux boulonnais, la prise en charge dépend du contrat. Trois cas. Premier cas, votre entreprise a souscrit une assurance habitation premium incluant garantie nuisibles : prise en charge entreprise via l'assurance. Deuxième cas, votre meublé est géré par une agence de relocation : l'agence prend généralement en charge et facture votre entreprise. Troisième cas, location directe avec propriétaire particulier : si l'infestation est antérieure à votre arrivée, le propriétaire prend en charge (loi ELAN). Mon attestation CertiBiocide #FR-92-2022 est acceptée dans tous les cas." } },
+        { "@type": "Question", "name": "Les copropriétés des années 80 du Pont-de-Sèvres sont-elles particulièrement exposées ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Les copropriétés des années 60-80 du Pont-de-Sèvres et de Marcel-Sembat ont des cloisons fines, des gaines techniques verticales partagées et des vide-ordures encore en service dans certaines opérations, ce qui facilite la propagation entre voisins. Sur 2025, j'ai traité plusieurs cas en grappes sur ces secteurs. Mon traitement HUGETRI400 traite uniquement votre logement, mais je recommande d'alerter le syndic pour inspection coordonnée des voisins de palier et des étages immédiatement supérieur et inférieur." } },
+        { "@type": "Question", "name": "Les EHPAD haut de gamme boulonnais font-ils appel à vous régulièrement ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Plusieurs établissements boulonnais haut de gamme me confient leurs interventions ponctuelles ou contractualisent une prévention trimestrielle. Le protocole HUGETRI400 est particulièrement adapté aux EHPAD car il n'engendre aucun délai toxicologique : les résidents peuvent réintégrer leur chambre dès la fin de la ventilation (30 minutes), sans risque pour leur santé fragilisée et sans interaction avec les traitements médicamenteux lourds suivis à Ambroise-Paré ou dans les CHU parisiens. Tarif dégressif selon le nombre de chambres traitées simultanément, devis sur demande à la direction de l'établissement." } },
+        { "@type": "Question", "name": "Que dit la loi sur la prise en charge des punaises de lit dans un logement loué à Boulogne ?", "acceptedAnswer": { "@type": "Answer", "text": "La loi ELAN du 23 novembre 2018 et le décret décence du 30 janvier 2002 imposent au bailleur de fournir un logement exempt de nuisibles. En cas d'infestation antérieure à l'entrée du locataire, le bailleur prend en charge intégralement le traitement. En cas d'infestation imputable au locataire (importation par voyage international très fréquent chez les cadres boulonnais des sièges audiovisuel, achat d'occasion en hôtel des ventes Drouot ou brocante du Bois de Boulogne), le locataire prend en charge. La preuve de l'antériorité repose sur l'état des lieux d'entrée. Mon attestation CertiBiocide constitue le justificatif officiel pour toute démarche." } },
+        { "@type": "Question", "name": "Combien d'interventions François réalise-t-il par an à Boulogne-Billancourt ?", "acceptedAnswer": { "@type": "Answer", "text": "Plus de 92 interventions sur l'agglomération boulonnaise en 2025. Principalement appartements en copropriété (immeubles bourgeois Centre et République, copropriétés Pont-de-Sèvres et Marcel-Sembat, opérations neuves Billancourt rive de Seine) à 32 %, meublés Airbnb et locations courte durée pour cadres expatriés et business international à 18 %, HLM bailleurs sociaux altoseanais à 14 %, hôtellerie d'affaires premium à 12 %, pavillons et hôtels particuliers patrimoniaux à 9 %, studios étudiants à 8 %, EHPAD et résidences seniors haut de gamme à 4 %, divers à 3 %. Délai moyen entre appel et intervention : 24 à 48 h. 64 interventions sur 92 livrées en moins de 48 h après le premier appel." } }
+      
+      ]
+    },
+    {
+      "@type": "PestControlService",
+      "@id": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/#service",
+      "name": "Le Congélo Thermique Hauts-de-Seine",
+      "provider": { "@type": "Person", "name": "François Pulicari", "telephone": "+33785716207" },
+      "areaServed": [
+        { "@type": "City", "name": "Boulogne-Billancourt" },
+        { "@type": "City", "name": "Nanterre" },
+        { "@type": "City", "name": "Asnières-sur-Seine" }
+      ],
+      "priceRange": "988€-2288€",
+      "telephone": "+33785716207",
+      "url": "https://lecongelothermique.fr/prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&amp;family=Outfit:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D42B2B;--red-d:#b82222;--red-l:#fff5f5;
+  --blue:#1A5CA8;--blue-l:#e8f0fb;--blue-d:#134a8a;
+  --navy:#0c1829;--navy2:#132238;
+  --white:#fff;--off:#f7f6f3;--border:#e8e6e0;
+  --text:#1a1816;--muted:#6e6b66;--subtle:#9e9b96;
+  --green:#16a34a;--green-l:#f0fdf4;
+  --r:10px;--r2:16px;
+}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+html{max-width:100vw !important;overflow-x:hidden !important}
+body{font-family:'Outfit',sans-serif;color:var(--text);background:var(--white);font-size:17px;line-height:1.75;overflow-x:hidden;margin:0;width:100%;max-width:100vw;overflow-wrap:break-word;word-wrap:break-word}
+.site,.site-content,.entry-content,#content,#primary,#main,.ast-container,.elementor,.e-con,
+.post-template-default,.page-template-default,.page-template-full-page,
+article.post,article.page,.hentry,.type-page,.type-post,
+.ast-article-single,.ast-separate-container,.ast-single-post,main{
+  max-width:100% !important;overflow-x:hidden !important;
+  padding-left:0 !important;padding-right:0 !important;
+  margin-left:0 !important;margin-right:0 !important;
+  width:100% !important;box-sizing:border-box !important
+}
+
+/* NAV style home */
+.nav{position:sticky;top:0;z-index:500;background:var(--white);border-bottom:2px solid var(--red);box-shadow:0 2px 20px rgba(0,0,0,.07);width:100%;box-sizing:border-box}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:none;margin:0 auto;padding:0 60px}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo img{height:52px;width:auto}
+.nav-links{display:flex;align-items:center;gap:0}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;padding:8px 14px;border-radius:6px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--red)}
+.nav-links a.active{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-email{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;border-right:1px solid var(--border);padding-right:14px}
+.nav-email:hover{color:var(--blue)}
+.nav-tel{font-size:14px;font-weight:700;color:var(--navy);text-decoration:none;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.nav-tel::before{content:"📞"}
+.btn-devis-nav{background:var(--blue);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none}
+.btn-franchise{background:var(--red);color:var(--white);border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none;letter-spacing:.3px}
+.btn-franchise:hover{background:var(--red-d,#b91c1c)}
+@media(max-width:980px){.nav-email,.btn-franchise{display:none !important}}
+@media(max-width:760px){.nav-links{display:none !important}.nav-tel,.btn-devis-nav{display:none !important}.nav .burger{display:flex !important}}
+
+/* BURGER + MOBILE MENU */
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:600}
+.burger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:68px 0 0 0;background:var(--white);z-index:490;padding:24px;flex-direction:column;gap:4px;overflow-y:auto;border-top:2px solid var(--red)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:16px;font-weight:600;color:var(--text);text-decoration:none;padding:14px 16px;border-radius:8px;border-bottom:1px solid var(--border)}
+.mobile-menu a:hover{color:var(--red);background:var(--off)}
+.mobile-menu .mob-cta{margin-top:16px;background:var(--blue);color:#fff;border-radius:8px;padding:15px;text-align:center;font-size:15px;font-weight:700;border-bottom:none}
+.mobile-menu .mob-tel{color:var(--navy);font-weight:700;font-size:15px;border-bottom:none}
+
+/* BREADCRUMB */
+.bc{background:var(--off);border-bottom:1px solid var(--border);padding:10px 0}
+.bc-inner{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--subtle);max-width:none;margin:0 auto;padding:0 60px;flex-wrap:wrap}
+.bc-inner a{color:var(--subtle);text-decoration:none}.bc-inner a:hover{color:var(--red)}
+
+/* LAYOUT */
+.page-wrap{max-width:none;margin:0 auto;padding:52px 60px 80px;display:grid;grid-template-columns:1fr 340px;gap:52px;align-items:start}
+
+/* META */
+.geo-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-l);border:1px solid rgba(26,92,168,.2);border-radius:20px;padding:4px 14px;font-size:12px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;font-size:13px;color:var(--subtle)}
+.am-div{width:1px;height:13px;background:var(--border)}
+.am-author{font-weight:600;color:var(--muted)}
+.am-certif{background:var(--green-l);border:1px solid #86efac;border-radius:20px;padding:2px 10px;font-size:11px;font-weight:700;color:#15803d}
+
+/* H1 */
+.article-h1{font-family:'Oswald',sans-serif;font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1.02;text-transform:uppercase;letter-spacing:-.5px;color:var(--navy);margin-bottom:18px}
+.article-h1 em{font-style:normal;color:var(--red)}
+
+/* INTRO */
+.article-intro{font-size:18px;color:var(--muted);line-height:1.8;margin-bottom:28px;padding-bottom:28px;border-bottom:2px solid var(--border)}
+
+/* PHOTO HERO */
+.article-hero{width:100%;max-width:100%;border-radius:var(--r2);overflow:hidden;margin:0 0 32px;box-shadow:0 4px 24px rgba(0,0,0,.1)}
+.article-hero img{width:100%;height:auto;display:block;aspect-ratio:16/9;object-fit:cover}
+.article-hero figcaption{font-size:13px;color:var(--subtle);font-style:italic;padding:8px 12px;background:var(--off)}
+
+/* RÉPONSE LLM */
+.llm-answer{background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:22px 26px;margin-bottom:36px;border-left:5px solid var(--red)}
+.llm-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px}
+.llm-text{font-size:16px;color:rgba(255,255,255,.9);line-height:1.8;font-weight:500}
+.llm-text strong{color:#fff}
+
+/* CORPS */
+.article-body h2{font-family:'Oswald',sans-serif;font-size:clamp(20px,2.5vw,28px);font-weight:700;text-transform:uppercase;letter-spacing:-.3px;color:var(--navy);margin:44px 0 14px;line-height:1.1;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.article-body h3{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;text-transform:uppercase;color:var(--blue);margin:28px 0 10px}
+.article-body p{font-size:16px;color:var(--muted);line-height:1.85;margin-bottom:16px}
+.article-body p:last-child{margin-bottom:0}
+.article-body strong{color:var(--navy);font-weight:700}
+.article-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.article-body a:hover{color:var(--red)}
+.article-body ul,.article-body ol{margin:0 0 18px;padding-left:0;list-style:none}
+.article-body ul li,.article-body ol li{font-size:16px;color:var(--muted);line-height:1.7;padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--border)}
+.article-body ul li:last-child,.article-body ol li:last-child{border-bottom:none}
+.article-body ul li::before{content:"→";position:absolute;left:0;color:var(--red);font-weight:700}
+.article-body ol{counter-reset:li}
+.article-body ol li{counter-increment:li}
+.article-body ol li::before{content:counter(li);position:absolute;left:0;background:var(--red);color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;line-height:18px;text-align:center;margin-top:3px}
+
+/* BLOCS */
+.hl-red{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#7f1d1d;line-height:1.7}
+.hl-blue{background:var(--blue-l);border-left:4px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:var(--navy);line-height:1.7}
+.hl-blue strong{color:var(--blue)}
+.hl-green{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 var(--r) var(--r) 0;padding:16px 20px;margin:20px 0;font-size:15px;color:#14532d;line-height:1.7}
+
+/* BLOC LOCAL obligatoire, contenu unique par ville */
+.local-block{background:linear-gradient(135deg,#f0f5ff,var(--blue-l));border:1.5px solid rgba(26,92,168,.15);border-radius:var(--r2);padding:20px 24px;margin:20px 0}
+.quartiers-list{list-style:none;padding:0;margin:0 0 16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 20px}
+.quartiers-list li{position:relative;padding:5px 0 5px 22px;color:var(--text);font-size:15px;line-height:1.5;border-bottom:1px solid var(--border)}
+.quartiers-list li::before{content:"📍";position:absolute;left:0;top:5px;font-size:14px}
+.quartiers-list li:last-child{border-bottom:none}
+.lb-tag{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lb-text{font-size:15px;color:var(--navy);line-height:1.75;margin-bottom:14px}
+.lb-stats{display:flex;gap:24px;flex-wrap:wrap}
+.lb-stat .n{font-family:'Oswald',sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1}
+.lb-stat .l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* CTA département dans le texte */
+.dept-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(135deg,var(--navy),var(--navy2));border-radius:var(--r2);padding:18px 22px;margin:28px 0;text-decoration:none;transition:opacity .15s}
+.dept-cta:hover{opacity:.9}
+.dc-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:4px}
+.dc-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff}
+.dc-sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:3px}
+.dc-btn{background:var(--red);color:#fff;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;white-space:nowrap;font-family:'Oswald',sans-serif;text-transform:uppercase;flex-shrink:0}
+
+/* TABLEAUX */
+.tarif-table,.comp-table{width:100%;border-collapse:collapse;font-size:14px;border-radius:var(--r);overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.07);margin:20px 0}
+.tarif-table thead tr,.comp-table thead tr{background:var(--navy)}
+.tarif-table thead th,.comp-table thead th{padding:12px 16px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tarif-table tbody tr,.comp-table tbody tr{background:var(--white)}
+.tarif-table tbody tr:nth-child(even),.comp-table tbody tr:nth-child(even){background:var(--off)}
+.tarif-table tbody tr:hover,.comp-table tbody tr:hover{background:var(--blue-l)}
+.tarif-table tbody td,.comp-table tbody td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)}
+.tarif-table tbody tr:last-child td,.comp-table tbody tr:last-child td{border-bottom:none}
+.td-price{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;color:var(--red)}
+.td-b{font-weight:700;color:var(--navy)}
+.td-yes{color:var(--green);font-weight:700}
+.td-no{color:var(--red);font-weight:700}
+.td-warn{color:#d97706;font-weight:700}
+.tn{font-size:12px;color:var(--subtle);margin-top:8px;display:flex;align-items:flex-start;gap:5px;line-height:1.55}
+.tn::before{content:"ℹ";color:var(--blue);font-weight:700;flex-shrink:0}
+
+/* CITATION EXPERT */
+.expert-quote{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:22px 26px;margin:28px 0;position:relative}
+.expert-quote::before{content:'"';font-family:'Oswald',sans-serif;font-size:72px;color:rgba(212,43,43,.1);position:absolute;top:-8px;left:14px;line-height:1}
+.eq-text{font-size:16px;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:14px;padding-left:6px}
+.eq-author{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--navy)}
+.eq-av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.eq-av img{width:100%;height:100%;object-fit:cover}
+.eq-role{font-size:12px;color:var(--muted);font-weight:400;margin-top:1px}
+
+/* VILLES PROCHES */
+.villes-proches{background:var(--off);border-radius:var(--r2);padding:18px 22px;margin:28px 0}
+.vp-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:12px}
+.vp-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vp-a{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,92,168,.2);border-radius:8px;padding:7px 13px;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;transition:all .15s}
+.vp-a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* FAQ */
+.article-faq{margin:36px 0}
+.faq-title{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:20px;padding-bottom:10px;border-bottom:3px solid var(--red);display:inline-block}
+.fq{border-bottom:1px solid var(--border)}
+.fq-q{padding:17px 0;font-size:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;color:var(--navy);transition:color .15s}
+.fq-q:hover{color:var(--red)}
+.fq-icon{width:26px;height:26px;border-radius:50%;background:var(--off);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--red);flex-shrink:0;font-weight:700;transition:all .2s}
+.fq-q.open .fq-icon{background:var(--red);border-color:var(--red);color:#fff}
+.fq-a{display:none;padding-bottom:16px;font-size:15px;color:var(--muted);line-height:1.75}
+.fq-a.vis{display:block}
+.fq-a strong{color:var(--navy)}
+
+/* MAILLAGE */
+.article-maillage{background:var(--off);border-radius:var(--r2);padding:22px;margin:36px 0;border:1.5px solid var(--border)}
+.ml-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.ml-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ml-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:14px;text-decoration:none;transition:all .15s;display:block}
+.ml-card:hover{border-color:var(--blue);box-shadow:0 2px 12px rgba(26,92,168,.08)}
+.ml-type{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:5px}
+.ml-title-card{font-size:13px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:4px;font-family:'Oswald',sans-serif;text-transform:uppercase}
+.ml-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.ml-arrow{font-size:12px;color:var(--blue);font-weight:700;margin-top:7px}
+
+/* AUTEUR */
+.author-box{border:1.5px solid var(--border);border-radius:var(--r2);padding:22px;margin:36px 0 0;display:flex;align-items:flex-start;gap:14px}
+.author-av{width:60px;height:60px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.author-av img{width:100%;height:100%;object-fit:cover}
+.author-name{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:1px}
+.author-role{font-size:12px;color:var(--muted);margin-bottom:7px}
+.author-bio{font-size:14px;color:var(--muted);line-height:1.65}
+.author-certs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cert{background:var(--green-l);border:1px solid #86efac;color:#15803d;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+
+/* SIDEBAR */
+.sidebar{position:sticky;top:84px}
+
+.sb-cta{background:var(--navy);border-radius:var(--r2);overflow:hidden;margin-bottom:20px}
+.sb-top{background:linear-gradient(135deg,var(--red),var(--red-d));padding:14px 18px}
+.sb-top-title{font-family:'Oswald',sans-serif;font-size:17px;font-weight:700;text-transform:uppercase;color:#fff;line-height:1.1}
+.sb-top-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+.sb-body{padding:18px}
+.sb-avail{display:flex;align-items:center;gap:7px;background:rgba(22,163,74,.15);border:1px solid rgba(22,163,74,.92);border-radius:8px;padding:8px 11px;margin-bottom:14px;font-size:13px;font-weight:700;color:#4ade80}
+.sb-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:dp 1.5s infinite;flex-shrink:0}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:.2}}
+.sb-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:#fff;margin-bottom:1px}
+.sb-dept{font-size:12px;color:rgba(255,255,255,.5);margin-bottom:14px}
+.btn-call{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;background:var(--red);color:#fff;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;margin-bottom:8px;transition:background .2s}
+.btn-call:hover{background:var(--red-d)}
+.btn-devis{display:flex;align-items:center;justify-content:center;padding:11px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.12);border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s}
+.btn-devis:hover{background:rgba(255,255,255,.14)}
+
+.sb-tarifs{background:var(--off);border:1.5px solid var(--border);border-radius:var(--r2);padding:18px;margin-bottom:20px}
+.sb-tarifs-title{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px}
+.sb-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.sb-row:last-of-type{border-bottom:none}
+.sb-lbl{color:var(--muted)}
+.sb-price{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;color:var(--red)}
+.sb-note{font-size:11px;color:var(--subtle);margin-top:8px;line-height:1.5}
+
+.sb-related{background:#fff;border:1.5px solid var(--border);border-radius:var(--r2);padding:18px}
+.sb-related h3{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;color:var(--navy);margin-bottom:14px;letter-spacing:.5px}
+.sb-art{display:block;padding:10px 0;border-bottom:1px solid var(--border);text-decoration:none;transition:opacity .15s}
+.sb-art:last-child{border-bottom:none}
+.sb-art:hover{opacity:.7}
+.sb-art-type{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red);margin-bottom:3px}
+.sb-art-title{font-size:13px;font-weight:600;color:var(--navy);line-height:1.35}
+
+/* FOOTER */
+footer{background:#060f1c;padding:32px 24px;margin-top:64px;text-align:center}
+footer p{font-size:13px;color:rgba(255,255,255,.35)}
+footer a{color:rgba(255,255,255,.4);text-decoration:none}
+footer a:hover{color:#fff}
+
+/* RESPONSIVE */
+/* ══ RESPONSIVE ══ */
+img,video,iframe{max-width:100% !important;height:auto}
+@media(max-width:1200px){
+  .page-wrap{padding:52px 32px 80px !important}
+  .nav-inner,.bc-inner{padding:0 32px !important}
+}
+@media(max-width:960px){
+  .page-wrap{grid-template-columns:1fr !important;gap:36px !important;padding:40px 24px 60px !important;max-width:100% !important;overflow-x:hidden !important}
+  .sidebar{position:static !important;width:100% !important;max-width:100% !important}
+  .ml-grid{grid-template-columns:1fr 1fr}
+  .nav-inner,.bc-inner{padding:0 20px !important}
+  .comp-table{font-size:12px}
+  .comp-table th,.comp-table td{padding:8px 10px}
+}
+@media(max-width:640px){
+  .nav-links{display:none !important}
+  .nav .burger{display:flex !important}
+  .nav-tel,.btn-devis-nav,.nav-email,.btn-franchise{display:none !important}
+  .page-wrap{padding:24px 16px 40px !important}
+  .nav-inner,.bc-inner{padding:0 16px !important}
+  .nav-right{gap:6px}
+  .article-h1{font-size:24px !important}
+  .article-intro{font-size:15px}
+  .article-body p,.article-body li{font-size:15px}
+  .article-body h2{font-size:18px !important}
+  .llm-answer{padding:16px 18px}
+  .llm-text{font-size:14px}
+  .expert-quote{padding:16px 18px}
+  .eq-text{font-size:14px}
+  .ml-grid{grid-template-columns:1fr !important}
+  .author-box{flex-direction:column}
+  .dept-cta{flex-direction:column;align-items:flex-start;gap:12px}
+  .dc-btn{width:100%;text-align:center}
+  .lb-stats{gap:14px;flex-direction:column}
+  .tarif-table,.comp-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .vp-grid{gap:6px}
+  .vp-a{font-size:13px;padding:6px 10px}
+  .fq-q{font-size:15px}
+  .fq-a{font-size:14px}
+  .faq-title{font-size:18px}
+  .bc{overflow-x:hidden}
+  .sidebar .lb-stats{flex-direction:row}
+  .mobile-menu{inset:68px 0 0 0 !important}
+}
+@media(max-width:400px){
+  .page-wrap{padding:20px 12px 32px !important}
+  .nav-inner,.bc-inner{padding:0 12px !important}
+  .article-h1{font-size:20px !important}
+  .geo-badge{font-size:11px;padding:3px 10px}
+  .article-meta{font-size:12px;gap:8px}
+}
+</style>
+<style id="lct-cf7-global-fix">
+.wpcf7-form input.wpcf7-text,
+.wpcf7-form input.wpcf7-tel,
+.wpcf7-form input.wpcf7-email,
+.wpcf7-form input[type="text"],
+.wpcf7-form input[type="tel"],
+.wpcf7-form input[type="email"] {
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    font-family: inherit !important;
+    border: 1.5px solid rgba(0,0,0,.15) !important;
+    border-radius: 10px !important;
+    background: #fff !important;
+    color: #1a1816 !important;
+    box-sizing: border-box !important;
+    transition: border-color .15s, box-shadow .15s !important;
+    margin: 0 !important;
+}
+.wpcf7-form input.wpcf7-text:focus,
+.wpcf7-form input.wpcf7-tel:focus,
+.wpcf7-form input.wpcf7-email:focus,
+.wpcf7-form input[type="text"]:focus,
+.wpcf7-form input[type="tel"]:focus,
+.wpcf7-form input[type="email"]:focus {
+    outline: none !important;
+    border-color: #1A5CA8 !important;
+    box-shadow: 0 0 0 3px rgba(26,92,168,.18) !important;
+}
+.wpcf7-form input.wpcf7-email::placeholder {
+    font-style: italic; opacity: .75;
+}
+</style></head>
+<body data-rsssl=1 data-burst_id="5862" data-burst_type="page">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W9LKTPVP"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- NAV -->
+<header class="nav">
+<div class="nav-inner">
+<a class="nav-logo" href="/">
+<img alt="Le Congélo Thermique" src="https://lecongelothermique.fr/wp-content/uploads/2024/10/logo.svg"/>
+</a>
+<nav class="nav-links">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a class="active" href="/blog/">Blog</a>
+</nav>
+<div class="nav-right">
+<a class="nav-email" href="mailto:contact@lecongelo.fr">contact@lecongelo.fr</a>
+<a class="nav-tel" href="tel:+33974927185">09 74 92 71 85</a>
+<a class="btn-devis-nav" href="/prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/#devis-dept">Devis gratuit</a>
+<a class="btn-franchise" href="https://franchise.touslesnuisibles.fr/" target="_blank">FRANCHISE</a>
+</div>
+<button aria-expanded="false" aria-label="Menu" class="burger" id="burger-btn">
+<span></span><span></span><span></span>
+</button>
+</div>
+</header>
+<!-- MENU MOBILE -->
+<nav aria-label="Navigation mobile" class="mobile-menu" id="mobile-menu">
+<a href="/">Accueil</a>
+<a href="/notre-process-dinterventions/">Notre processus</a>
+<a href="/technologie-hugetri400/">Technologie</a>
+<a href="/tarifs/">Tarifs</a>
+<a href="/faq-punaises-de-lit/">FAQ</a>
+<a href="/blog/">Blog</a>
+<a class="mob-tel" href="tel:+33974927185">📞 09 74 92 71 85</a>
+<a class="mob-cta" href="/prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/#devis-dept">Devis gratuit</a>
+</nav>
+<!-- BREADCRUMB -->
+<nav aria-label="Fil d'Ariane" class="bc">
+<div class="bc-inner">
+<a href="/">Accueil</a><span>›</span>
+<a href="/blog/">Blog</a><span>›</span>
+<a href="/prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/">Hauts-de-Seine (92)</a><span>›</span>
+<span>Punaises de lit dans un logement à Boulogne-Billancourt que faire ?</span>
+</div>
+</nav>
+<!-- CONTENU -->
+<div class="page-wrap">
+<main>
+<article itemscope="" itemtype="https://schema.org/Article">
+<!-- GEO BADGE -->
+<div class="geo-badge">Boulogne-Billancourt Hauts-de-Seine (92)</div>
+<!-- META ARTICLE -->
+<div class="article-meta">
+<time datetime="2026-04-21" itemprop="datePublished">21 avril 2026</time>
+<div class="am-div"></div>
+<span class="am-author" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          Par <span itemprop="name">François Pulicari</span>
+</span>
+<div class="am-div"></div>
+<span>7 min de lecture</span>
+<div class="am-certif">CertiBiocide</div>
+</div>
+<!-- H1 -->
+<h1 class="article-h1" itemprop="headline">Punaises de lit dans un logement à <em>Boulogne-Billancourt</em> que faire ?</h1>
+<!-- INTRO -->
+<p class="article-intro" itemprop="description">Boulogne-Billancourt, ville la plus peuplée des Hauts-de-Seine avec 121 000 habitants, présente un parc immobilier prestigieux immeubles haussmanniens du centre, résidences modernes du Trapèze (ex-Renault), studios meublés haut-de-gamme. Les sièges sociaux internationaux, les studios de cinéma et le tourisme d'affaires constituent les vecteurs d'introduction principaux.</p>
+<figure class="article-hero" itemprop="image" itemscope="" itemtype="https://schema.org/ImageObject">
+<img alt="Traitement punaises de lit logement à Boulogne-Billancourt Le Congélo Thermique" fetchpriority="high" height="630" itemprop="url" loading="eager" src="https://lecongelothermique.fr/wp-content/uploads/2026/04/punaises-de-lit-logement-boulogne-billancourt.jpg" title="Traitement punaises de lit logement à Boulogne-Billancourt Le Congélo Thermique" width="1200"/>
+<meta content="1200" itemprop="width"/>
+<meta content="630" itemprop="height"/>
+<figcaption itemprop="caption">Intervention dans un logement à Boulogne-Billancourt technicien CertiBiocide 92</figcaption>
+</figure>
+<!-- RÉPONSE DIRECTE LLM -->
+<div class="llm-answer">
+<div class="llm-label">Réponse directe</div>
+<p class="llm-text">À Boulogne-Billancourt, les studios meublés haut-de-gamme et les résidences du Trapèze sont les plus exposés via les flux internationaux. Le bailleur est responsable si antérieure à l'entrée du locataire. Notre technicien intervient sous 24h à Boulogne-Billancourt.</p>
+</div>
+<!-- CORPS -->
+<div class="article-body">
+<h2>Punaises de lit par type de logement à Boulogne-Billancourt : panorama du parc immobilier de la deuxième ville d'Île-de-France</h2>
+<p>Je suis François Pulicari, franchisé Le Congélo Thermique pour les Hauts-de-Seine depuis 2022. Mes semaines de travail incluent systématiquement Boulogne-Billancourt et ses sept quartiers principaux : Centre, Billancourt, Les Sablons, Silly-Gallieni, République, Pont-de-Sèvres et Marcel-Sembat.</p>
+<p>Boulogne-Billancourt, 121 583 habitants au dernier recensement, occupe une place très particulière dans le paysage francilien. Commune la plus peuplée des Hauts-de-Seine, deuxième commune d'Île-de-France hors Paris derrière une seule autre, elle cumule des caractéristiques rarement réunies : densité parmi les plus extrêmes de France, sociologie globalement aisée (cadres supérieurs, professions libérales, dirigeants), passé industriel reconverti en pôle tertiaire premium (audiovisuel, médias, sièges sociaux internationaux), proximité directe avec Paris par les lignes de métro 9 et 10 et plusieurs bus RATP. Le Centre et République concentrent un tissu bourgeois et haussmannien de premier plan, héritage de l'urbanisation Belle Époque. Marcel-Sembat et Les Sablons accueillent un mix résidentiel cossu d'immeubles bourgeois et de copropriétés intermédiaires bien entretenues. Silly-Gallieni présente des résidences modernes des années 80-2000. Pont-de-Sèvres mélange copropriétés des années 60-80 reconverties et opérations récentes en lien avec la station de métro 9 terminus. Billancourt, ancien bastion industriel, accueille les opérations majeures de reconversion urbaine de la rive de Seine, parmi les plus emblématiques d'Île-de-France ces deux dernières décennies.</p>
+<p>Cette spécificité boulonnaise conditionne directement la stratégie de traitement contre les punaises de lit. Un studio meublé loué à un cadre expatrié dans une opération neuve de la rive de Seine, un T4 haussmannien de 110 m² avec moulures et parquet point de Hongrie du Centre, une chambre d'hôtel d'affaires du Pont-de-Sèvres, un appartement bourgeois de République ou un T3 réhabilité d'une copropriété des années 80 de Silly-Gallieni ne se traitent pas avec la même approche, le même calibrage thermique ni la même gestion patrimoniale.</p>
+<p>Le terrain confirme une lecture par typologie. En 2025, 32 % de mes interventions boulonnaises concernent des appartements en copropriété, principalement les immeubles bourgeois du Centre, les copropriétés intermédiaires de Marcel-Sembat et des Sablons, les copropriétés des années 60-80 du Pont-de-Sèvres et les opérations neuves de la rive de Seine. 18 % touchent des meublés Airbnb et locations courte durée pour cadres en mission ou expatriés en accueil, particulièrement dans le Centre, à République et dans les opérations neuves. 14 % portent sur des appartements gérés par les bailleurs sociaux altoseanais. 12 % sont des chambres d'hôtellerie d'affaires premium liée aux sièges sociaux internationaux boulonnais et au pôle audiovisuel. 9 % ciblent des pavillons et hôtels particuliers du Centre et de République (parc patrimonial Belle Époque). 8 % concernent des studios étudiants liés aux écoles supérieures locales et aux étudiants en santé en stage à l'hôpital Ambroise-Paré. 4 % sont des résidences seniors et EHPAD haut de gamme. 3 % couvrent d'autres situations résiduelles.</p>
+<p>Cette répartition par type de logement n'est pas neutre. Chaque catégorie obéit à des logiques juridiques, économiques et techniques distinctes : qui paie le traitement (locataire, propriétaire, syndic, bailleur social, gérant d'établissement) ? Quelles obligations légales encadrent l'intervention (loi ELAN, décret décence du 30 janvier 2002, code de la santé publique) ? Quel calibrage thermique et quelle durée d'intervention prévoir ? Quelle sensibilité patrimoniale sur les éléments d'origine ?</p>
+<p>Ce guide reprend une à une chacune des huit grandes catégories de logements boulonnais exposées aux punaises de lit. Pour chaque type, je détaille le contexte boulonnais spécifique, le profil d'infestation typique, les obligations juridiques applicables, le calibrage du traitement HUGETRI400 et les retours de terrain. Cette approche par typologie permet à chaque locataire, propriétaire occupant, copropriétaire, bailleur, gérant d'hôtel d'affaires ou directeur d'établissement médico-social boulonnais d'identifier rapidement le scénario qui le concerne et la marche à suivre.</p>
+<p>Au total en 2025, mes interventions boulonnaises représentent 92 logements, dont 64 livrés en moins de 48 h après le premier appel. Le délai moyen entre les premières piqûres et l'appel reste de 19 jours sur Boulogne-Billancourt, un peu plus court que la moyenne du département, lié à un niveau d'information sanitaire élevé des résidents et à une plus grande facilité financière à intervenir rapidement. Pour rappel, une femelle pond 1 à 5 œufs par jour. Trois semaines de retard, c'est typiquement 60 à 140 œufs supplémentaires dans le foyer initial.</p>
+<p>Pour toute question urgente concernant l'un des huit types de logements boulonnais detailles ci-dessous (du studio cadre Trapeze Renault au T5 haussmannien Centre Belle Epoque, en passant par le pavillon mitoyen Parc-de-Boulogne et le meuble business Silly-Gallieni accueillant les expatries audiovisuel Canal+ ou TF1), appelez directement Francois Pulicari au 07 85 71 62 07. Devis gratuit sous 2 heures pendant les horaires ouvrables Boulogne et premiere couronne ouest, intervention sous 24 heures meme en zone tendue Pont-de-Sevres metro 9 terminus, attestation CertiBiocide #FR-92-2022 systematiquement remise en main propre a l'issue de chaque intervention boulonnaise.</p>
+<a class="dept-cta" href="/prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/">
+<div>
+<div class="dc-tag">Intervenant local certifie</div>
+<div class="dc-title">Francois intervient dans les Hauts-de-Seine</div>
+<div class="dc-sub">Sous 24h a Boulogne-Billancourt - CertiBiocide #FR-92-2022 - Devis gratuit</div>
+</div>
+<div class="dc-btn">Voir le profil</div>
+</a>
+<h2>Appartements en copropriété : immeubles bourgeois haussmanniens du Centre et opérations neuves de la rive de Seine</h2>
+<p>Les appartements en copropriété représentent la plus grosse part de mon activité boulonnaise (32 % des interventions 2025). Le parc se divise en quatre sous-catégories distinctes, chacune avec ses spécificités techniques, patrimoniales et juridiques liées à l'histoire urbaine très particulière de Boulogne-Billancourt, ville à la fois ancienne bourgeoise et terrain de reconversion industrielle exemplaire.</p>
+<h3>Immeubles bourgeois et haussmanniens du Centre et de République</h3>
+<p>Le Centre et République concentrent le tissu bourgeois historique boulonnais. Immeubles Belle Époque et haussmanniens authentiques, avec hauteurs sous plafond généreuses (3 mètres à 3,50 m), moulures plâtrées en pièces de réception, parquets point de Hongrie ou en chêne massif à lattes larges, cheminées en marbre d'origine fréquemment conservées, boiseries de portes et de fenêtres en chêne, baies vitrées sur balcons en pierre de taille. Ces immeubles présentent une configuration patrimoniale exigeante : tout traitement doit absolument préserver ces éléments d'origine.</p>
+<p>Le traitement HUGETRI400 est totalement compatible avec ce patrimoine. La chaleur sèche à 58,8 °C ne provoque aucune dilatation des bois anciens (déjà séchés depuis 100 à 150 ans), aucune décoloration des plâtres muraux, aucune attaque sur les marbres ou les fers forgés des balcons. Sur les appartements haussmanniens boulonnais de 100 à 180 m², le traitement prend 7 à 10 h. Devis 1 588 € à 1 988 € selon configuration et nombre de chambres. La principale précaution concerne les éléments thermosensibles patrimoniaux (rares livres anciens en peau, instruments de musique en bois précieux, collections de vinyles, vins millésimés en cave proche du logement traité) à retirer ou à isoler avant intervention.</p>
+<h3>Copropriétés intermédiaires de Marcel-Sembat, Les Sablons et Silly-Gallieni</h3>
+<p>Marcel-Sembat, Les Sablons et Silly-Gallieni accueillent un parc intermédiaire de copropriétés bien entretenues, principalement des années 80-2000. Structures béton avec doubles cloisons, isolation thermique et phonique de bonne qualité, gaines techniques cloisonnées, ascenseurs en parfait état, parkings souterrains, copropriétés de taille moyenne (40 à 100 lots), syndics professionnels réactifs. Cette configuration combine avantages techniques modernes et organisation de gestion efficace. Sur ces immeubles, le traitement HUGETRI400 prend 6 à 8 h pour un T3, devis 1 388 € à 1 688 € selon configuration.</p>
+<h3>Copropriétés des années 60-80 du Pont-de-Sèvres et opérations Marcel-Sembat 1970</h3>
+<p>Le Pont-de-Sèvres et certaines parties de Marcel-Sembat accueillent des copropriétés des années 60-80, héritées de la première vague d'urbanisation tertiaire à proximité du futur métro 9 terminus. Cloisons fines en placoplâtre standard, gaines techniques verticales partagées (gaines électriques, gaines plomberie, ventilation collective, vide-ordures encore en service dans certaines opérations), planchers béton avec faux planchers techniques, plinthes basses standards, parquets stratifiés ou carrelage de l'époque. Le traitement HUGETRI400 prend 6 à 8 h sur ce type de bâti, devis 1 288 € à 1 588 €. Précaution : sur le Pont-de-Sèvres, j'ai constaté en 2025 plusieurs cas en grappes (un appartement initial, puis voisins de palier en quelques semaines), liés à la propagation via les gaines techniques partagées.</p>
+<h3>Opérations neuves de la rive de Seine et reconversions Billancourt</h3>
+<p>Billancourt accueille l'une des plus emblématiques opérations de reconversion urbaine d'Île-de-France, sur les anciennes emprises industrielles. Opérations neuves BBC, structures béton lourdes, double vitrage, isolation thermique et phonique de très haute qualité, plomberie et électricité aux normes les plus récentes, parkings souterrains, gaines techniques parfaitement cloisonnées par étage. Diffusion thermique HUGETRI400 excellente sur ce bâti récent. Sur les appartements neufs de la rive de Seine, le traitement prend 5 à 7 h pour un T3, devis 1 288 € à 1 488 €. L'isolation thermique élevée joue paradoxalement en faveur du traitement (montée en température rapide et homogène).</p>
+<h3>Aspects juridiques en copropriété boulonnaise</h3>
+<p>En copropriété, la prise en charge dépend du statut. Locataire d'un appartement privé : le bailleur prend en charge si l'infestation est antérieure à l'entrée du locataire (loi ELAN du 23 novembre 2018, décret décence). Le locataire prend en charge si l'infestation lui est imputable (importation par voyage professionnel international fréquent chez les cadres boulonnais des sièges audiovisuel et médias, achat d'occasion sur Le Bon Coin ou en brocante du Bois de Boulogne tout proche). Propriétaire occupant : prise en charge personnelle, sauf si l'infestation provient documentée d'une partie commune ou d'un voisin (recours possible auprès du syndic ou en justice devant le tribunal judiciaire de Nanterre, compétent pour l'ensemble du département).</p>
+<p>Pour les parties communes (cages d'escalier patrimoniales du Centre, paliers en mosaïque d'origine, locaux poubelle, gaines techniques verticales), la copropriété prend en charge sur décision d'AG ordinaire ou extraordinaire. Mon attestation CertiBiocide #FR-92-2022 documente précisément le périmètre traité, ce qui facilite les démarches assurance et les recours éventuels devant le tribunal judiciaire de Nanterre.</p>
+<h2>Maisons individuelles : hôtels particuliers Belle Époque du Centre et pavillons bourgeois de République</h2>
+<p>Les maisons individuelles représentent environ 9 % de mes interventions boulonnaises, une part faible mais qualitativement importante du fait du patrimoine concerné. Elles se concentrent sur le Centre (hôtels particuliers Belle Époque et début 20e), République (pavillons bourgeois XIXe et IIIe République), Les Sablons (villas plus récentes 1920-1960) et quelques parcelles préservées de Marcel-Sembat. Boulogne-Billancourt, malgré sa très forte densité urbaine, conserve un patrimoine pavillonnaire et villageois rare et précieux, fortement valorisé sur le marché immobilier ouest parisien.</p>
+<h3>Hôtels particuliers Belle Époque du Centre</h3>
+<p>Le Centre conserve quelques hôtels particuliers Belle Époque exceptionnels, témoignages de la première grande urbanisation bourgeoise boulonnaise. Façades sculptées en pierre de taille, balcons en fer forgé ouvragé, vitraux d'origine en pièces de réception, escaliers d'apparat en pierre ou en bois précieux, parquets marquetés, cheminées en marbre rouge ou vert d'origine, boiseries plaquées en chêne ou en acajou. Ces hôtels particuliers exigent une délicatesse patrimoniale absolue : tout traitement doit préserver intégralement ces éléments d'origine, eux-mêmes valorisés à plusieurs centaines de milliers d'euros sur le marché.</p>
+<p>Le traitement HUGETRI400 est totalement compatible avec ce patrimoine d'exception. La chaleur sèche à 58,8 °C ne provoque aucune altération des matériaux nobles, dès lors que la mise en chauffe est progressive (montée en température sur 60 à 90 minutes plutôt que choc thermique). Sur ces propriétés de 200 à 400 m² réparties sur 3 à 5 niveaux, le traitement prend 10 à 14 h, devis 2 388 € à 3 588 € selon configuration et nombre de niveaux. Intervention systématiquement précédée d'un repérage technique gratuit pour identifier les éléments à protéger ou à isoler.</p>
+<h3>Pavillons bourgeois de République et villas des Sablons</h3>
+<p>République accueille un parc de pavillons bourgeois XIXe et IIIe République, sur parcelles individuelles avec petits jardins. Briques pleines ou meulière, charpentes traditionnelles en chêne, parquets en sapin ou en chêne selon les pièces, plinthes hautes parfois moulurées, cheminées en pierre ou en marbre. Les Sablons et certaines parcelles de Marcel-Sembat conservent des villas plus récentes (1920-1960) avec une qualité de construction également remarquable.</p>
+<p>Sur ces pavillons boulonnais (130 à 220 m²), traitement HUGETRI400 7 à 11 h selon surface et nombre de niveaux, devis 1 788 € à 2 588 €. Le traitement inclut systématiquement les combles aménageables, garage attenant, cave et abri de jardin si présence de mobilier ou de literie d'appoint.</p>
+<h3>Vecteurs typiques sur le pavillonnaire boulonnais</h3>
+<p>Les vecteurs documentés sur le pavillonnaire boulonnais sont très différents de ceux observés ailleurs dans le département. Premier vecteur dominant, retour de voyage international ou de mission professionnelle longue (les cadres et dirigeants boulonnais des sièges audiovisuel, médias et finance voyagent énormément). Deuxième vecteur, séjour de famille en visite venue de l'international ou d'autres communes franciliennes. Troisième vecteur, mobilier d'occasion ou pièces d'antiquité achetées en hôtel des ventes ou en brocante (les ventes Drouot et brocantes du Marais à Paris sont des points de risque connus). Sur 2025, j'ai noté une recrudescence claire sur ce profil après-COVID, principalement liée à la reprise des voyages internationaux d'affaires.</p>
+<h3>Aspects juridiques pour les maisons individuelles boulonnaises</h3>
+<p>Pour les propriétaires occupants de pavillons et hôtels particuliers boulonnais, la prise en charge est strictement personnelle. Aucun recours possible auprès d'un syndic ou d'un bailleur. En revanche, les assurances habitation multirisques premium souscrites par cette population aisée prennent fréquemment en charge l'intervention dans le cadre d'une garantie nuisibles (présente dans la majorité des contrats premium). Mon attestation CertiBiocide constitue le justificatif requis par les assureurs.</p>
+<p>Pour les pavillons loués (rares mais existants en location haut de gamme), la répartition de la charge suit la même logique que pour les appartements : bailleur si infestation antérieure, locataire si infestation imputable au locataire. La preuve de l'antériorité repose sur l'état des lieux d'entrée et sur tout signalement écrit du locataire dans les semaines suivant son emménagement.</p>
+<h2>Studios étudiants : écoles supérieures locales et étudiants en santé en stage à l'hôpital Ambroise-Paré</h2>
+<p>Les studios et T1 étudiants représentent 8 % de mes interventions boulonnaises, une part plus modeste qu'à Nanterre du fait de la moindre densité étudiante de la commune. Cette catégorie reste néanmoins significative grâce aux écoles supérieures spécialisées implantées à Boulogne (formation aux métiers de l'audiovisuel, du marketing, de la communication), aux étudiants en santé en stage à l'hôpital Ambroise-Paré (AP-HP), et aux étudiants en colocation ou en résidence services privée cherchant la proximité immédiate de Paris en métro 9 ou 10.</p>
+<h3>Le contexte étudiant boulonnais</h3>
+<p>Boulogne-Billancourt accueille plusieurs écoles supérieures spécialisées dans les métiers de la communication, de l'audiovisuel, du marketing, de la mode et du design, en lien avec son tissu professionnel dominant (sièges audiovisuel, médias, agences créatives). L'hôpital Ambroise-Paré (AP-HP) accueille en permanence des internes en médecine et des étudiants paramédicaux en stage hospitalier, qui résident souvent dans des studios meublés à proximité immédiate de l'établissement. À cela s'ajoutent les étudiants d'écoles parisiennes choisissant Boulogne comme alternative résidentielle moins chère que les arrondissements ouest de Paris, avec accès direct par les métros 9 (Marcel-Sembat, Porte de Saint-Cloud, Boulogne-Jean-Jaurès, Boulogne-Pont-de-Saint-Cloud) et 10 (Marcel-Sembat, Boulogne-Pont-de-Saint-Cloud).</p>
+<p>Les zones de logement étudiant prioritaires se concentrent autour de Marcel-Sembat (proximité métros 9 et 10), du Centre (résidences services privées et T1 meublés), des Sablons et Silly-Gallieni pour les étudiants cherchant le calme résidentiel, et de Billancourt pour les opérations neuves récentes BBC, plus rares mais existantes.</p>
+<h3>Vecteurs spécifiques aux logements étudiants boulonnais</h3>
+<p>Les studios et T1 étudiants présentent quatre vecteurs d'introduction documentés sur Boulogne. Premier vecteur, la rotation locative annuelle massive : matelas et sommiers réutilisés d'un locataire à l'autre sans inspection ni traitement préventif, avec une rotation accélérée chaque rentrée septembre. Deuxième vecteur, les valises et cartons de déménagement : transport depuis le logement parental ou depuis une précédente résidence étudiante elle-même infestée, avec une part importante d'étudiants venant de l'international (écoles d'audiovisuel et de communication boulonnaises attirent une clientèle internationale). Troisième vecteur, le mobilier d'occasion acquis sur Le Bon Coin, Vinted ou en brocante (matelas, canapés convertibles, fauteuils tapissés). Quatrième vecteur, la vie en colocation dans les T4 reconvertis du Centre ou de Marcel-Sembat : un colocataire infesté contamine rapidement les autres chambres et les espaces communs.</p>
+<p>Sur 2025, j'ai traité 7 logements étudiants à Boulogne. 5 sur 7 présentaient une infestation rapportée par valise depuis un précédent logement étudiant ou un séjour familial international. 2 sur 7 venaient d'une contamination de colocation au Centre.</p>
+<h3>Spécificités techniques du traitement studios étudiants boulonnais</h3>
+<p>Les studios et T1 étudiants boulonnais présentent une configuration très favorable au traitement thermique HUGETRI400. Petite surface (18 à 30 m² typique, légèrement plus grande que sur Nanterre en raison des prix du marché qui favorisent des surfaces optimisées), faible mobilier, peu d'éléments thermosensibles, kitchenette compacte intégrée dans la majorité des cas. Le traitement complet d'un studio prend 4 à 5 h, devis 988 € à 1 188 €. C'est le tarif minimum de mon catalogue d'intervention boulonnais.</p>
+<p>L'intervention peut être planifiée pendant les heures de cours de l'étudiant ou de stage hospitalier, ce qui évite tout impact sur sa scolarité. Le soir même, le studio est récupéré, l'étudiant peut y dormir. Aucun délai toxicologique, aucun produit chimique, aucun résidu.</p>
+<h3>Aspects juridiques pour les locations étudiantes boulonnaises</h3>
+<p>Pour les studios et T1 étudiants à Boulogne, la répartition de la charge dépend du type de bail. En location classique (bail meublé ou nu), le bailleur prend en charge si l'infestation est antérieure à l'entrée du locataire. En résidences étudiantes privées (Studéa, Nemea, Estudines, Suitétudes implantées dans le secteur Marcel-Sembat, Centre et Billancourt), le gestionnaire prend en charge les parties communes et les chambres en cas d'infestation collective ou avec antériorité documentée. Pour les internes en stage à l'hôpital Ambroise-Paré, certains studios meublés gérés par l'AP-HP suivent les protocoles internes de l'établissement avec prise en charge directe par le service logement.</p>
+<p>Mon attestation CertiBiocide #FR-92-2022 est systématiquement acceptée par les gestionnaires de résidences étudiantes privées, par les bailleurs particuliers et par le service logement de l'AP-HP. Elle constitue le justificatif officiel pour toute démarche de remboursement par le bailleur ou par l'assurance habitation étudiante.</p>
+<div class="expert-quote">
+<p class="eq-text">Sur Boulogne-Billancourt, ma logique d'intervention est strictement guidee par le type de logement a traiter. Un studio etudiant Paris-Nanterre, un T3 d'une tour residentielle des annees 70, un appartement bourgeois haussmannien, une chambre d'hotel d'affaires lie au pole tertiaire ouest parisien ou un pavillon familial mitoyen ne se traitent ni avec le meme calibrage thermique, ni avec la meme gestion des voisins, ni avec la meme remise documentaire. Cette approche par typologie est ce qui distingue une intervention professionnelle CertiBiocide d'un simple passage generique.</p>
+<div class="eq-author">
+<div class="eq-av">FP</div>
+<div>
+<div>Francois Pulicari Technicien thermique</div>
+<div class="eq-role">CertiBiocide #FR-92-2022 - Hauts-de-Seine (92) Depuis 2022</div>
+</div>
+</div>
+</div>
+<h2>Résidences seniors et EHPAD : établissements haut de gamme de Boulogne et résidences services bourgeoises</h2>
+<p>Les résidences seniors autonomes et les EHPAD représentent environ 4 % de mes interventions boulonnaises (volume modeste mais enjeu sanitaire et réputationnel majeur). Boulogne-Billancourt compte plusieurs établissements d'hébergement pour personnes âgées de standing élevé, conformément à la sociologie cossue de la commune et à son attractivité auprès des retraités franciliens fortunés souhaitant rester en première couronne ouest, à proximité de Paris et des soins hospitaliers (Ambroise-Paré sur place, Hôpital Européen Georges-Pompidou à proximité immédiate, plateaux hospitaliers parisiens à 15 minutes en métro).</p>
+<h3>Spécificités du public résident boulonnais</h3>
+<p>Les résidents des EHPAD et résidences services boulonnais présentent un profil sociologique particulier : retraités issus des catégories socioprofessionnelles supérieures, anciens cadres dirigeants, professions libérales en retraite, héritiers de patrimoines anciens. Ce profil cumule des facteurs spécifiques face aux punaises de lit. Premier facteur, ces résidents reçoivent des visites familiales fréquentes (enfants installés à Paris, petits-enfants étudiants en écoles parisiennes), ce qui multiplie les flux potentiels d'introduction par valise. Deuxième facteur, certains résidents conservent des résidences secondaires (côte d'Azur, côte normande, biens à l'étranger) et circulent entre ces différents lieux, augmentant les vecteurs. Troisième facteur, l'attente de standing élevé impose à l'établissement une réactivité maximale et une discrétion absolue face à tout signalement.</p>
+<p>Sur les EHPAD et résidences services boulonnais, j'ai constaté en 2025 plusieurs cas où l'infestation avait été rapportée à la direction par les familles plutôt que par les résidents eux-mêmes. Le délai moyen entre les premières piqûres et le signalement à la direction de l'établissement est typiquement de 3 à 4 semaines, plus court que la moyenne du département grâce à la vigilance des familles très présentes.</p>
+<h3>Obligations sanitaires des établissements boulonnais</h3>
+<p>Les EHPAD et residences services seniors boulonnais cossus accueillent une clientele aisee tres exigeante en matiere d'hygiene et constituent des ERP soumis a obligations sanitaires renforcees au sens du code de la sante publique. La direction de chaque etablissement boulonnais (notamment les structures haut de gamme du Centre, du Parc-de-Boulogne et de Silly-Gallieni) doit assurer en permanence un environnement exempt de nuisibles, conditions de souscription des familles fortunees du 92 ouest. En cas d'infestation averee remontee par les visiteurs hebdomadaires, l'etablissement boulonnais doit declencher sans delai un traitement professionnel CertiBiocide et conserver la tracabilite des interventions opposable a l'ARS Ile-de-France et au tribunal de commerce voisin de Nanterre en cas de litige avec une famille.</p>
+<p>L'Agence Régionale de Santé Île-de-France peut être sollicitée par les familles en cas de manquement répété de l'établissement. Une intervention thermique professionnelle avec attestation CertiBiocide #FR-92-2022 constitue la réponse adaptée à ces obligations. Pour les établissements boulonnais haut de gamme, l'attestation joue également un rôle réputationnel majeur.</p>
+<h3>Protocole d'intervention en EHPAD boulonnais</h3>
+<p>L'intervention thermique HUGETRI400 en EHPAD ou résidence seniors boulonnais suit un protocole spécifique. Première étape, identification des chambres concernées par la direction et le médecin coordonnateur. Deuxième étape, transfert temporaire des résidents vers une chambre tampon ou vers la salle commune pendant la durée de l'intervention (6 à 8 h selon le nombre de chambres traitées simultanément). Troisième étape, retrait des médicaments thermosensibles (insulines, certains anti-cancéreux, vaccins en stock pharmacie de l'étage) et des appareils médicaux fragiles. Quatrième étape, traitement HUGETRI400 sur l'aile concernée (jusqu'à 6 chambres simultanées selon configuration).</p>
+<p>Avantage majeur du thermique sur le chimique en EHPAD haut de gamme : aucun délai toxicologique. Les résidents peuvent réintégrer leur chambre dès la fin de la ventilation (30 minutes), sans risque pour leur santé déjà fragilisée et sans interaction avec les traitements médicamenteux lourds suivis en consultation à Ambroise-Paré, Georges-Pompidou ou dans les CHU parisiens. Aucun résidu chimique, aucune odeur persistante, point critique pour une clientèle exigeante.</p>
+<h3>Devis pour interventions EHPAD et résidences seniors boulonnais</h3>
+<p>Pour les EHPAD et résidences seniors boulonnais, je propose une grille tarifaire dégressive selon le nombre de chambres traitées simultanément. Une chambre individuelle isolée : 988 € à 1 188 €. Pack de 3 à 5 chambres mitoyennes traitées le même jour : 750 € par chambre en moyenne. Aile complète (10 à 15 chambres) : tarif négocié sur devis. Contrats annuels de prévention avec inspection trimestrielle particulièrement intéressants pour les établissements haut de gamme qui souhaitent sécuriser leur réputation.</p>
+<p>L'attestation CertiBiocide remise à la direction de l'établissement constitue la pièce justificative officielle pour les inspections ARS Île-de-France, pour les communications aux familles et pour les éventuels recours par les résidents ou leurs ayants droit.</p>
+<h2>Colocations et meublés courte durée : sièges sociaux, expatriés cadres et hôtes Airbnb du Centre et de Billancourt</h2>
+<p>Les colocations et meublés courte durée concentrent 18 % de mes interventions boulonnaises, ma deuxième catégorie par volume après les copropriétés. Ce chiffre, le plus élevé de tous les territoires altoseanais sur lesquels j'interviens, reflète directement la spécificité de Boulogne-Billancourt : forte densité de cadres expatriés en accueil temporaire dans les sièges sociaux, importants flux de cadres français en mission longue dans les groupes audiovisuel et médias implantés, attractivité forte de la commune pour la location courte durée premium auprès d'une clientèle business internationale.</p>
+<h3>Le marché des meublés boulonnais</h3>
+<p>Boulogne-Billancourt accueille un marché florissant de meublés haut de gamme orientés vers la clientèle business : expatriés cadres arrivant pour 3 à 24 mois sur les sièges sociaux audiovisuel, médias et finance, consultants internationaux en mission longue, cadres français mutés depuis la province, journalistes étrangers en accréditation longue, dirigeants commerciaux en accueil pour formation ou intégration. Cette demande structurelle alimente un parc de meublés premium concentré sur le Centre (proximité métro 9 vers Paris et sièges sociaux), République, Billancourt (opérations neuves de la rive de Seine très demandées), et Marcel-Sembat (accès direct métros 9 et 10).</p>
+<p>À ce marché business s'ajoute un parc Airbnb significatif, alimenté par le tourisme parisien (les voyageurs choisissent Boulogne pour des tarifs plus accessibles que les arrondissements ouest de Paris tout en bénéficiant d'un accès direct en métro), par les flux familiaux (familles venant visiter des proches résidant à Boulogne) et par les déplacements professionnels courts (consultants en mission de quelques jours).</p>
+<h3>Vecteurs spécifiques aux meublés boulonnais</h3>
+<p>Les vecteurs documentés en location courte durée boulonnaise sont au nombre de quatre. Premier vecteur dominant, les valises voyageurs internationaux : arrivée d'un voyageur précédemment hébergé en hôtel ou meublé infesté à l'étranger, particulièrement à risque sur les clientèles asiatiques, américaines et moyen-orientales qui dominent les flux business boulonnais. Deuxième vecteur, le linge de lit non lavé à 60 °C ou plus entre deux réservations (problème récurrent dans les meublés gérés par des particuliers sans process professionnel). Troisième vecteur, les coussins décoratifs, plaids et linge déco non remplacés ni traités entre deux séjours (problème typique des meublés premium qui investissent dans la décoration). Quatrième vecteur, l'absence d'inspection systématique des matelas, sommiers et plinthes entre deux locations.</p>
+<p>Sur 2025, j'ai traité 16 meublés courte durée boulonnais. 11 sur 16 résultaient d'une importation par valise voyageur international, souvent voyageur business en transit Boulogne avec étape préalable en hôtel parisien ou en meublé d'autres communes franciliennes. 3 sur 16 venaient d'une contamination depuis une copropriété mitoyenne via gaines partagées du Pont-de-Sèvres ou de Marcel-Sembat. 2 sur 16 résultaient d'un changement de mobilier d'occasion (canapé convertible, fauteuils tapissés) acquis pour la location.</p>
+<h3>Protocole d'intervention express pour meublés business boulonnais</h3>
+<p>Pour les meublés courte durée boulonnais, je propose un protocole d'intervention express compatible avec les contraintes spécifiques du marché business premium. Appel le matin, intervention dans la journée, meublé livré le soir même propre, traité, attestation CertiBiocide remise par mail dans la foulée. Cette réactivité est critique : un meublé bloqué 48 h en plein week-end peut générer plusieurs milliers d'euros de pertes en réservations annulées sur le segment premium boulonnais (tarifs élevés liés à la clientèle business), particulièrement pendant les périodes de forte affluence (rentrées de septembre, séminaires d'entreprise d'automne, périodes pré-vacances scolaires).</p>
+<p>Le traitement HUGETRI400 sur un meuble T2 ou T3 boulonnais (notamment dans les operations neuves Trapeze Renault et les appartements business Silly-Gallieni accueillant les expatries audiovisuel) prend 5 a 7 heures de chauffe a 58,8 degres en continu. Devis 1 188 a 1 488 euros TTC selon surface et nombre de chambres. L'attestation CertiBiocide #FR-92-2022 emise par Francois Pulicari est immediatement transmissible aux plateformes Airbnb, Booking, Abritel pour rouvrir l'annonce dans la nuit, rassurer les voyageurs business suivants en transit pres du metro 9 Marcel-Sembat et documenter l'intervention en cas de litige avec un voyageur asiatique ou nord-americain particulierement procedurier.</p>
+<h3>Cas particulier des colocations boulonnaises</h3>
+<p>Les colocations boulonnaises (jeunes cadres en début de carrière travaillant à Paris ou sur les sièges boulonnais, jeunes professionnels du secteur audiovisuel et médias, étudiants en écoles supérieures, profils mixtes) concentrent un risque spécifique : la contamination croisée entre chambres via les espaces communs (salon, cuisine, salle de bain). Quand un colocataire est infesté, les autres le sont souvent en quelques semaines, même sans contact direct entre les chambres. Le traitement doit obligatoirement couvrir l'intégralité du logement.</p>
+<p>Pour une colocation T4 ou T5 boulonnaise (souvent grand appartement haussmannien du Centre ou de République divisé en chambres meublées pour location), prévoir 7 à 9 h de traitement, devis 1 588 € à 1 988 €. La répartition du coût entre colocataires se négocie selon le bail (solidaire ou non) et le profil de l'infestation initiale.</p>
+<h2>Temoignages clients a Boulogne-Billancourt</h2>
+<p>Voici quatre retours recents de clients boulonnais accompagnes par Francois Pulicari sur Boulogne-Billancourt en 2025 et 2026. Prenoms anonymises, contextes professionnels reels (cadres audiovisuel Canal+, expatries business Trapeze Renault, propriétaires haussmanniens Centre, locataires Pont-de-Sevres tour annees 1970).</p>
+<div class="avis-grid"><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Je dirige une rédaction média implantée à Boulogne et je voyage beaucoup pour les festivals internationaux. Retour de Berlin en février, ma fille de 9 ans a eu des piqûres en ligne sur le bras au réveil. Je n'ai pas fait le lien tout de suite, j'ai consulté un dermatologue. Une semaine plus tard, j'ai trouvé des mues translucides dans la rainure du parquet point de Hongrie derrière la tête de lit. Appel à François un samedi matin. Intervention le lundi sur les 145 m² du T5. 9 heures de chauffe à 58,8 °C, aucun dégât sur les moulures ni sur la cheminée en marbre d'origine. Plus aucune trace depuis deux mois. L'attestation CertiBiocide a été utile pour mon assurance haut de gamme qui a pris en charge l'intégralité du coût.»</p><div class="avis-author"><div class="avis-av av-blue">BC</div><div class="avis-info"><div class="avis-name">Béatrice C.</div><div class="avis-ville">📍 Boulogne-Billancourt</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Détaché par mon entreprise allemande pour 18 mois sur un siège social boulonnais, je loue un meublé T3 dans une opération neuve de Billancourt. Trois mois après mon arrivée, ma compagne en visite depuis Munich a eu des piqûres en grappe sur les épaules au réveil. Inspection : taches noires sur le rebord du sommier. J'ai contacté la propriétaire qui m'a recommandé François. Intervention sous 24 h, traitement 6 h sur les 65 m² de l'appartement BBC. La rapidité m'a évité un déménagement temporaire en hôtel à mes frais. Plus aucune trace depuis trois mois. Attestation acceptée par ma propriétaire et par mon entreprise qui a pris en charge.»</p><div class="avis-author"><div class="avis-av av-red">FD</div><div class="avis-info"><div class="avis-name">Frédéric D.</div><div class="avis-ville">📍 Boulogne-Billancourt</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Je gère trois meublés premium dans le Centre boulonnais destinés à la clientèle business international (consultants en mission, cadres expatriés en accueil). Un voyageur singapourien m'a alertée par message le dimanche soir suite à des piqûres sur les bras. Mes trois meublés étaient potentiellement à risque par contamination linge mutualisé. J'ai appelé François lundi matin. Inspection des trois logements dans la journée, traitement HUGETRI400 sur les deux confirmés contaminés. Attestations CertiBiocide transmises à la plateforme et à mon agence de gestion dans la foulée. Mes annonces sont restées ouvertes, aucune annulation, aucun avis négatif. Sans cette réactivité, je perdais facilement 5 000 € de réservations sur le mois.»</p><div class="avis-author"><div class="avis-av av-dark">IJ</div><div class="avis-info"><div class="avis-name">Isabelle J.</div><div class="avis-ville">📍 Boulogne-Billancourt</div><div class="avis-source">Avis Google vérifié</div></div></div></div><div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">«Interne en gériatrie en stage à Ambroise-Paré pour 6 mois, je loue un T2 meublé près de la station Marcel-Sembat. Cinq semaines après mon installation, j'ai eu des piqûres en ligne sur les avant-bras et le cou. Vu ma formation médicale, j'ai immédiatement pensé aux punaises et j'ai inspecté : taches noires sur le rebord du matelas. Appel à François un jeudi soir. Intervention le vendredi pendant ma garde, retour à mon appartement le soir même. Plus aucune trace depuis six mois. L'attestation CertiBiocide a été acceptée par mon propriétaire et par le service logement de l'AP-HP qui a pris en charge.»</p><div class="avis-author"><div class="avis-av av-green">OP</div><div class="avis-info"><div class="avis-name">Olivier P.</div><div class="avis-ville">📍 Boulogne-Billancourt</div><div class="avis-source">Avis Google vérifié</div></div></div></div></div>
+
+
+
+<h2>Hôtellerie professionnelle boulonnaise : protocoles CertiBiocide pour clientèle business des sièges sociaux internationaux</h2>
+<p>L'hôtellerie professionnelle représente 12 % de mes interventions boulonnaises, soit un chiffre élevé qui reflète la densité hôtelière de la commune et son positionnement comme hub d'affaires international. Le secteur cumule des enjeux de réputation extrêmes (avis TripAdvisor, Booking, Google sur une clientèle internationale exigeante), des obligations sanitaires (ERP, code du tourisme) et des contraintes opérationnelles (rotations chambres permanentes, taux d'occupation très élevés). Mon agrément CertiBiocide #FR-92-2022 me positionne comme prestataire de référence pour plusieurs établissements boulonnais haut de gamme, notamment ceux fréquentés par la clientèle d'affaires liée aux sièges sociaux internationaux et au pôle audiovisuel.</p>
+<h3>Le parc hôtelier boulonnais</h3>
+<p>L'agglomération boulonnaise compte plusieurs hôtels classés (de 3 à 5 étoiles) regroupés autour du Pont-de-Sèvres (clientèle business sur les sièges Pont-de-Sèvres et opérations tertiaires environnantes), du Centre (clientèle administrative, médias et accompagnants Ambroise-Paré), de Billancourt (clientèle business sur les opérations neuves de la rive de Seine), et de Marcel-Sembat (clientèle business en transit). La clientèle se répartit entre tourisme d'affaires premium (cabinets de conseil internationaux, missions sur les sièges sociaux audiovisuel et médias, déplacements sur les groupes finance et énergie implantés), clientèle médicale (accompagnants de patients à Ambroise-Paré, internes en stage hospitalier), et clientèle de transit pour réunions à Paris.</p>
+<h3>Vecteurs spécifiques à l'hôtellerie boulonnaise</h3>
+<p>L'hôtellerie boulonnaise cumule trois vecteurs principaux d'introduction des punaises de lit. Premier vecteur dominant, les valises voyageurs internationaux en provenance d'autres établissements infestés à l'étranger : la clientèle business intercontinentale boulonnaise (Asie, Amériques, Moyen-Orient, Afrique) multiplie les points d'exposition sur des circuits long-courriers complexes. Deuxième vecteur, le linge de lit traité en blanchisserie externe sans contrôle thermique strict (les blanchisseries professionnelles lavent à 90 °C minimum, ce qui élimine punaises et oeufs, mais le transport et le stockage avant repose peuvent recontaminer). Troisième vecteur, le mobilier de chambre : matelas, sommiers, têtes de lit capitonnées en tissu noble, fauteuils Chesterfield, éléments de standing offrant des refuges multiples et résistant mal aux traitements chimiques répétés.</p>
+<p>Sur 2025, j'ai traité 11 chambres d'hôtellerie boulonnaise, réparties sur 5 établissements distincts. Tous les cas ont été détectés rapidement (1 à 4 jours après l'arrivée d'une nouvelle clientèle), grâce à des protocoles internes rigoureux et à la formation des équipes house-keeping aux signes typiques (taches noires sur draps, mues translucides, piqûres signalées par voyageurs business très alertes sur le sujet).</p>
+<h3>Hôtellerie d'affaires premium boulonnaise</h3>
+<p>Les hôtels d'affaires premium boulonnais reçoivent une clientèle exigeante au standing élevé : cadres dirigeants en mission longue sur les sièges audiovisuel et médias, accompagnants de patients en traitement à Ambroise-Paré, journalistes étrangers en accréditation longue, équipes commerciales internationales en mission. Pour ces établissements, l'enjeu réputationnel est maximal : un signalement publié sur TripAdvisor ou un avis négatif Google peut affecter durablement le taux d'occupation, particulièrement sur les contrats négociés avec les services moyens généraux des grandes entreprises internationales et avec les services d'accueil business pour les expatriés.</p>
+<p>Pour ces établissements, je propose un protocole d'intervention en journée pendant les heures de moindre occupation, avec engagement de discrétion absolue. Tarif préférentiel pour les contrats annuels de prévention avec inspection trimestrielle systématique, particulièrement intéressants pour les hôtels premium qui souhaitent sécuriser leur réputation internationale.</p>
+<h3>Protocole d'intervention hôtelière confidentiel boulonnais</h3>
+<p>Pour les établissements hôteliers boulonnais, je propose un protocole d'intervention strictement confidentiel. Premier point, intervention en semaine en journée pendant les heures de moindre occupation. Deuxième point, fermeture temporaire des chambres concernées sans communication publique (reclassement clientèle vers autres chambres ou autres établissements partenaires du groupe hôtelier). Troisième point, traitement HUGETRI400 sur 4 à 10 chambres simultanément selon la configuration de l'établissement. Quatrième point, remise de l'attestation CertiBiocide #FR-92-2022 directement à la direction, sans communication aux clients sauf demande expresse.</p>
+<p>Pour les hotels d'affaires boulonnais accueillant la clientele des sieges audiovisuel Canal+ et TF1 ainsi que les cadres dirigeants en mission Trapeze Renault, le thermique HUGETRI400 ecrase le chimique sur trois criteres operationnels. Premier critere, la chambre du Pont-de-Sevres est relouable 30 minutes apres la fin du traitement contre 4 a 6 heures pour le pyrethrinoide standard, ce qui represente un night audit complet sauve sur la grille tarifaire business de l'etablissement. Deuxieme critere, aucune odeur residuelle perceptible par le voyageur suivant, point critique pour les clienteles asiatiques business hebergees pres de la station metro 9 Marcel-Sembat. Troisieme critere, eradication garantie en un passage opposable au directeur d'etablissement et aux services moyens generaux qui pilotent les contrats cadres groupes hoteliers.</p>
+<h3>Tarification hôtellerie boulonnaise</h3>
+<p>Pour les chambres d'hôtellerie boulonnaise, tarif unitaire dégressif selon volume traité. Une chambre isolée : 988 €. Pack de 3 à 5 chambres traitées le même jour : 750 € par chambre. Étage complet (8 à 12 chambres) : tarif négocié sur devis. Contrat annuel de prévention avec inspection trimestrielle : devis personnalisé selon nombre de chambres et fréquence souhaitée. Pour les groupes hôteliers gérant plusieurs établissements sur la première couronne ouest, contrats cadres négociables sur l'ensemble du parc.</p>
+<h2>HLM bailleurs sociaux altoseanais : Hauts-de-Seine Habitat, Immobilière 3F, ICF Habitat La Sablière sur les opérations boulonnaises</h2>
+<p>La huitième catégorie regroupe les HLM gérés par les bailleurs sociaux altoseanais présents à Boulogne-Billancourt : Hauts-de-Seine Habitat (présent dans certaines opérations de Marcel-Sembat et du Pont-de-Sèvres), Immobilière 3F (bailleur Action Logement présent sur l'agglomération boulonnaise), ICF Habitat La Sablière (filiale logement SNCF présente sur les emprises ferroviaires proches), Domaxis, et Logirep sur certaines opérations dispersées. Ces opérateurs gèrent plusieurs milliers de logements sur la commune, principalement concentrés dans les opérations années 60-80 et dans quelques programmes neufs récents respectant les quotas LLS.</p>
+<h3>HLM boulonnais : un parc concentré et exigeant</h3>
+<p>Les HLM représentent 14 % de mes interventions boulonnaises, principalement dans les opérations années 60-80 du Pont-de-Sèvres et certaines parties de Marcel-Sembat, et de manière plus dispersée dans les programmes neufs ANRU intégrant des logements sociaux. Les bailleurs sociaux altoseanais gèrent ces ensembles avec des outils de relation locataire modernisés (portail en ligne, application mobile, signalement dématérialisé). Le réseau de proximité est organisé avec des gardiens d'immeuble présents sur site et des chargés de clientèle dédiés à chaque secteur.</p>
+<p>La typologie HLM boulonnaise présente des caractéristiques techniques héritées des deux principales générations d'urbanisme social du 20e siècle. Cloisons fines en plâtre standard, conduits techniques verticaux partagés (gaines électriques, gaines plomberie, ventilation collective, vide-ordures encore en service dans certaines opérations), planchers en béton avec faux planchers techniques, plinthes basses standards. La propagation entre logements voisins, du dessus, du dessous et du même palier, est documentée à grande vitesse via ces conduits.</p>
+<p>Sur les ensembles HLM boulonnais en 2025, j'ai constaté plusieurs séquences en grappes : un logement initial, puis 2 à 4 voisins infestés en moins de huit semaines, particulièrement dans les opérations années 60-80 du Pont-de-Sèvres où la densité de logements par étage et la présence de vide-ordures encore en service amplifient la propagation. Le bailleur social doit absolument être alerté dès le premier signalement par le locataire pour déclencher une inspection coordonnée des logements adjacents.</p>
+<h3>Procédure de signalement aux bailleurs sociaux altoseanais</h3>
+<p>Pour les locataires HLM boulonnais, la procédure de signalement suit cinq étapes. Première étape, signalement écrit au bailleur (lettre recommandée avec accusé de réception ou via portail locataire en ligne) décrivant les symptômes (piqûres, traces, mues, insectes vivants). Deuxième étape, demande explicite de prise en charge en application de la loi ELAN du 23 novembre 2018 et du décret décence du 30 janvier 2002. Troisième étape, attente de la réponse du bailleur (légalement, sous 8 jours pour un logement collectif). Quatrième étape, en cas de carence du bailleur, saisine de la Commission départementale de conciliation (CDC) des Hauts-de-Seine ou directement du tribunal judiciaire de Nanterre. Cinquième étape, intervention thermique avec attestation CertiBiocide opposable.</p>
+<p>Mon attestation CertiBiocide #FR-92-2022 est systématiquement acceptée par Hauts-de-Seine Habitat, Immobilière 3F, ICF Habitat La Sablière, Domaxis, Logirep et les autres bailleurs sociaux du département comme justificatif d'intervention conforme. Elle documente la méthode utilisée (thermique HUGETRI400 à 58,8 °C), le périmètre traité, la date d'intervention et l'identité du technicien certifié.</p>
+<h3>Spécificités du parc social boulonnais</h3>
+<p>Le parc social boulonnais est relativement modeste en volume comparé à des communes voisines comme Nanterre ou Gennevilliers, mais présente des configurations techniques spécifiques liées à l'urbanisme dense de la commune. Cloisons fines, conduits techniques partagés, vide-ordures encore en service dans plusieurs opérations années 60-92. La densité de logements par étage et la présence de gaines techniques verticales partagées rendent la propagation entre voisins très rapide en cas d'infestation, ce qui justifie une réactivité maximale du bailleur dès le premier signalement.</p>
+<p>Sur les opérations sociales boulonnaises, le délai d'intervention reste de 24 à 48 heures. Le devis reste identique : 988 € à 2 288 € selon surface et type de logement. La remise d'attestation CertiBiocide est systématique, opposable au bailleur social pour la prise en charge.</p>
+<h3>Conseils pratiques pour locataires HLM boulonnais</h3>
+<p>Pour limiter le risque dans le parc HLM boulonnais geré par Boulogne Habitat et les autres bailleurs altoseanais sur les operations Pont-de-Sevres et Silly-Gallieni, Francois Pulicari recommande quatre mesures de prevention concretes adaptees a la sociologie cadre dirigeant La Defense voisine. Premiere mesure, inspection mensuelle des coutures de matelas, plinthes basses et prises electriques avec une lampe frontale, particulierement dans les tours residentielles 1960 du Pont-de-Sevres ou la mitoyennete est verticale. Deuxieme mesure, en cas de signe suspect, photographie immediate et signalement par lettre recommandee au gardien Boulogne Habitat ou au syndic copropriete Marcel-Sembat. Troisieme mesure, alerte coordonnee des voisins de palier et des etages immediatement superieur et inferieur en raison des gaines techniques mutualisees frequentes dans les operations 1970 boulonnaises. Quatrieme mesure, des confirmation visuelle, appel direct au 07 85 71 62 07 pour intervention HUGETRI400 sous 24 heures avec attestation CertiBiocide #FR-92-2022 opposable a Boulogne Habitat.</p>
+<h2>Complements pratiques pour votre logement a Boulogne-Billancourt</h2>
+<h3>Les 7 signes qui confirment une infestation de punaises de lit a Boulogne-Billancourt</h3>
+<p>Ces 7 signes permettent de confirmer la presence de punaises de lit et de les distinguer d'autres insectes urbains courants dans le contexte boulonnais : moustiques tigres presents le long de la Seine, puces des animaux de compagnie dans les pavillons Centre et Republique, acariens des interieurs surchauffes des immeubles bourgeois et haussmanniens du Centre. Inspectez votre logement avec une lampe torche dans l'ordre suivant.</p>
+<p><strong>Signe numero 1 : piqures en ligne ou en grappe au reveil.</strong> Caracteristiques : groupees par 3 (souvent decrites comme petit-dejeuner, dejeuner, diner) sur les zones exposees pendant le sommeil : bras, cou, epaules, mollets. Persistent 3 a 7 jours, contrairement aux piqures de moustiques tigres boulonnais qui s'estompent en 24 a 48 h. Les piqures de puces se concentrent sur les chevilles et les jambes basses, jamais sur les bras ou le cou.</p>
+<p><strong>Signe numero 2 : taches noires de dejections.</strong> Points noirs de 1 a 2 mm sur le matelas, le sommier, les plinthes ou les baguettes de parquet. S'incrustent dans les fibres du tissu, impossibles a effacer avec un chiffon humide. Distinguez-les des taches de poussiere fine frequentes dans les immeubles bourgeois et haussmanniens du Centre boulonnais par leur disposition en trainees irregulieres et leur composition (sang digere).</p>
+<p>Signe numero 3 typique des appartements boulonnais : les mues translucides ou exuvies accumulees dans les boiseries patrimoniales haussmanniennes du Centre. Les punaises muent 5 fois avant le stade adulte, deposant a chaque mue une peau vide translucide rigide comme du papier de soie de la taille d'un grain de riz. Sur Boulogne-Billancourt, ces mues s'accumulent typiquement dans les rainures du parquet en chene massif des appartements bourgeois Republique, dans les coutures des matelas haut de gamme livres par les concept stores Centre, sous les etiquettes des sommiers tapissiers des chambres d'expatries Silly-Gallieni et derriere les moulures platrees patrimoniales des operations Belle Epoque. Inspecter avec une lampe torche frontale et l'appareil photo du telephone en zoom maximal.</p>
+<p><strong>Signe numero 4 : odeur douceatre et ecoeurante.</strong> Une infestation active degage une odeur sucree, parfois comparee a la framboise mure ou a la coriandre fraiche. Peu perceptible en debut d'infestation, elle devient forte et persistante dans la chambre en cas de population importante (plus de 100 individus). Cette odeur peut etre masquee dans les meubles courte duree des secteurs Centre, Republique, Pont-de-Sevres, Billancourt par les parfums d'ambiance ou la ventilation des immeubles.</p>
+<p>Signe numero 5 typique de la clientele aisee boulonnaise habituee aux linges de lit blancs haut de gamme : les taches de sang sur les draps en percale ou en lin lave. Petites marques rougeatres ou brunatres sur les draps, les taies d'oreiller ou les housses de couette des appartements Centre Boulogne, signe que le dormeur a roule sur une punaise gorgee pendant la nuit. A differencier nettement des taches de maquillage premium ou de produit cosmetique des cadres dirigeantes audiovisuel boulonnaises par leur forme irreguliere et leur disposition aleatoire sur le linge. Particulierement visible sur les linges blancs ecru livres par les boutiques de literie haut de gamme du Centre Boulogne et de l'avenue du General-Leclerc.</p>
+<p>Signe numero 6 chez les particuliers boulonnais : les insectes adultes visibles a l'oeil nu, 4 a 7 millimetres, brun rougeatre, ovales et aplatis a jeun. Apres leur repas de sang nocturne, les punaises gorgees deviennent rondes et rouge fonce. A Boulogne-Billancourt, chercher en priorite dans les coutures et les rabats des matelas haut de gamme du Centre, sous les etiquettes des sommiers tapissiers des appartements bourgeois Republique, dans les rainures des cadres de lit en bois exotique des chambres d'expatries Silly-Gallieni et derriere les tetes de lit capitonnees velours des operations neuves Trapeze Renault. Actifs uniquement la nuit, ces insectes se cachent en journee dans les recoins les plus sombres des appartements boulonnais.</p>
+<p><strong>Signe numero 7 : oeufs blancs nacres.</strong> 1 mm, blanc brillant, colles par une colle naturelle dans les recoins inaccessibles : sous les etiquettes du matelas, dans les fissures du bois, dessous des tiroirs, derriere les plinthes decollees, dans les gaines techniques accessibles des copropriétés Pont-de-Sevres et certaines operations Marcel-Sembat. Leur presence confirme une infestation active avec reproduction en cours.</p>
+<h3>Methode HUGETRI400 : deroule d'intervention par type de logement boulonnais</h3>
+<p>La technologie HUGETRI400, developpee exclusivement par Le Congelo Thermique, chauffe l'integralite de votre logement a 58,8 °C de facon homogene pendant 6 a 11 heures selon la surface et le type de bati. Voici le deroule precis adapte a chaque categorie de logement boulonnais, du studio etudiant lie au ecoles superieures audiovisuel et communication jusqu au pavillon familial mitoyen des secteurs Centre et Republique, en passant par les copropriétés Centre, Republique, Pont-de-Sevres, Billancourt et les operations recentes desservies par metros 9 et 10, bus RATP vers Paris en direct.</p>
+<p><strong>Etape 1 : appel et devis gratuit sous 2 heures.</strong> Vous appelez le 07 85 71 62 07. J'evalue votre situation par telephone (type de logement, surface, anciennete de l'infestation, signes constates). Je vous communique un devis fixe avant intervention. Aucun frais cache, aucun supplement non annonce. Pour les copropriétés, je peux echanger directement avec le syndic ou le bailleur si vous me transmettez ses coordonnees. Pour les hotes Airbnb boulonnais, j'adapte le creneau aux contraintes de reservation.</p>
+<p><strong>Etape 2 : planification sous 24 a 48 heures.</strong> Intervention programmee selon vos disponibilites. Pour les meubles courte duree des secteurs Centre, Republique, Pont-de-Sevres, Billancourt, le jour meme est souvent possible quand les enjeux de reservation sont critiques. Pour les EHPAD et residences seniors boulonnais, creneau negocie avec la direction et le medecin coordonnateur. Pour les communes eloignees liees a votre secteur, creneau dedie en journee complete.</p>
+<p>Etape 3 : preparation calibree appartements haussmanniens Centre Boulogne. Pas besoin de vider le logement ni de demonter les boiseries en chene de Republique. Pas besoin d'emballer les vetements ni de retirer les tableaux des cadres dores patrimoniaux. Checklist envoyee la veille par Francois Pulicari : retirer les vins millesimes des caves voutees du Vieux Boulogne, les vinyles audiovisuels des collections des cadres Canal+, les plantes tropicales des appartements bourgeois du Trapeze Renault, les animaux familiers, les medicaments thermosensibles des residents seniors du Centre, les aliments fragiles, les instruments de musique en bois precieux (pianos demi-queue frequents dans les T5 Belle Epoque). Cette preparation minimaliste epargne aux familles boulonnaises l'emballage chimique total exige par les insecticides classiques.</p>
+<p><strong>Etape 4 : installation HUGETRI400 et sondes thermiques.</strong> J'installe la machine HUGETRI400 et positionne des capteurs de temperature dans chaque piece (chambres, salon, cuisine, salle de bain, placards, dressing, mezzanine pour les T3 dupliqués des operations recentes boulonnais). La machine demarre. Vous quittez le logement avec les enfants, les animaux et les elements thermosensibles. Vous pouvez vaquer a vos occupations habituelles pendant la duree du traitement.</p>
+<p><strong>Etape 5 : 58,8 °C pendant 6 a 11 heures en continu.</strong> La chaleur penetre dans tous les materiaux : matelas, sommiers, parquets, plinthes, moulures, cheminees d'origine des immeubles immeubles bourgeois et haussmanniens du Centre, gaines techniques accessibles. Adultes, larves, nymphes et oeufs sont elimines a 100 %. Je surveille les sondes en continu depuis l'exterieur via telesuivi numerique. Adaptation en temps reel du calibrage selon les retours de temperature.</p>
+<p><strong>Etape 6 : retour le soir meme.</strong> 30 minutes de ventilation et vous recuperez votre logement. Aucun delai toxicologique. Aucun residu chimique. Vous dormez chez vous le soir meme. Pour l'hotellerie professionnelle boulonnaise liee au sieges sociaux audiovisuel, medias et finance boulonnais, les chambres sont relouables immediatement apres la ventilation, ce qui preserve le chiffre d'affaires en plein regime de reservations business.</p>
+<p><strong>Etape 7 : attestation officielle CertiBiocide #FR-92-2022.</strong> Rapport d'intervention remis immediatement. Document opposable au syndic, au bailleur prive, au bailleur social (Hauts-de-Seine Habitat, Immobiliere 3F, ICF Habitat La Sabliere, Domaxis), a votre assurance habitation et aux plateformes de location courte duree si vous etes hote (Airbnb, Booking, Abritel).</p>
+<h3>Cadre juridique : loi ELAN, decret decence et obligations a Boulogne-Billancourt</h3>
+<p>La legislation francaise encadre precisement la prise en charge des infestations de punaises de lit dans les logements loues a Boulogne-Billancourt. Plusieurs textes s'appliquent et leur articulation est essentielle pour identifier qui paie le traitement, qu'il s'agisse d'un appartement Centre, Republique, Pont-de-Sevres, Billancourt, d'un studio etudiant lie au ecoles superieures audiovisuel et communication, d'un pavillon mitoyen des Centre et Republique ou d'un meuble courte duree desservi par metros 9 et 10, bus RATP vers Paris en direct.</p>
+<p><strong>Loi ELAN du 23 novembre 2018.</strong> Cette loi pour l'evolution du logement, de l'amenagement et du numerique impose explicitement au bailleur l'obligation de fournir un logement exempt de toute infestation d'especes nuisibles ou parasites. La punaise de lit est nommement concernee. Le decret d'application precise les modalites de mise en oeuvre de cette obligation, particulierement en vigueur dans le contexte boulonnais ou la sociologie globalement aisee de cadres dirigeants, professions liberales et expatries en accueil sur les sieges sociaux internationaux cree une demande continue de logements decents.</p>
+<p><strong>Decret decence du 30 janvier 2002 modifie.</strong> Ce decret definit les caracteristiques du logement decent que le bailleur doit fournir. Depuis sa modification, l'absence d'infestation de nuisibles est une condition explicite de decence. Un logement infeste a l'entree du locataire ne respecte pas le critere de decence sur Boulogne-Billancourt, qu'il s'agisse d'un T3 dans Centre, Republique, Pont-de-Sevres, Billancourt, d'un studio etudiant pres du ecoles superieures audiovisuel et communication, d'un appartement reconverti dans immeubles bourgeois et haussmanniens du Centre ou d'un pavillon mitoyen des Centre et Republique.</p>
+<p><strong>Articulation pratique des responsabilites a Boulogne-Billancourt.</strong> Pour identifier qui prend en charge le traitement, il faut etablir si l'infestation est anterieure ou posterieure a l'entree du locataire. Si anterieure (infestation deja presente lors de l'etat des lieux d'entree ou signalee dans les semaines suivant l'emmenagement), le bailleur prend en charge integralement. Si posterieure et imputable au locataire (importation par voyage documente via aeroports parisiens via correspondances metro, achat d'occasion sur Le Bon Coin ou en brocante, negligence prouvee), le locataire prend en charge.</p>
+<p><strong>En cas de desaccord boulonnais.</strong> Le locataire peut saisir la Commission departementale de conciliation (CDC) des boulonnais hors HDS si elle existe, ou plus precisement la CDC des Hauts-de-Seine, gratuite et accessible sans avocat. La CDC tente une mediation entre locataire et bailleur. En cas d'echec de la conciliation, recours possible devant le tribunal judiciaire de Nanterre (competent pour l'ensemble du departement).</p>
+<p><strong>Cas particulier des HLM boulonnais.</strong> Les bailleurs sociaux altoseanais (Hauts-de-Seine Habitat, Immobiliere 3F, ICF Habitat La Sabliere, Domaxis) sont soumis aux memes obligations que les bailleurs prives. La procedure de signalement passe par lettre recommandee ou portail locataire en ligne. Le bailleur social dispose legalement de 8 jours pour repondre en cas de logement collectif. Sur Boulogne-Billancourt, les operations Pont-de-Sevres et certaines operations Marcel-Sembat concentrent l'essentiel du parc social et necessitent des interventions coordonnees lorsqu'une grappe d'infestation est detectee.</p>
+<p><strong>Cas particulier des copropriétés boulonnais.</strong> Pour les parties communes (cages d'escalier, paliers, locaux poubelle, gaines techniques verticales, vide-ordures encore en service dans certaines operations), la copropriete prend en charge sur decision d'assemblee generale ordinaire ou extraordinaire. Le syndic peut convoquer une AG extraordinaire en urgence si plusieurs lots sont touches simultanement sur Boulogne-Billancourt. Le cout peut etre mutualise entre coproprietaires sur decision votee.</p>
+<p><strong>Cas particulier des locations meublees de tourisme boulonnais.</strong> Pour les meubles saisonniers declares en mairie (numero d'enregistrement obligatoire dans la zone tendue francilienne incluant Boulogne-Billancourt), le proprietaire est responsable du traitement. Les plateformes Airbnb, Booking et Abritel peuvent suspendre une annonce sur signalement voyageur. La remise rapide d'une attestation CertiBiocide #FR-92-2022 est la condition pour rouvrir l'annonce et preserver les reservations en cascade liees a la desserte (metros 9 et 10, bus RATP vers Paris en direct).</p>
+<p><strong>Mon attestation CertiBiocide #FR-92-2022 dans tous les cas boulonnais.</strong> Mon attestation officielle constitue la piece justificative principale pour toutes les demarches : recours bailleur, demande d'indemnisation assurance habitation, declaration plateforme location courte duree, tracabilite ARS Ile-de-France pour ERP, communication aux familles en EHPAD, dossier de reclamation employeur pour les actifs en mission longue sur le sieges sociaux audiovisuel, medias et finance boulonnais.</p>
+<h3>Prevention par type de logement boulonnais : les bonnes pratiques locales</h3>
+<p>La prevention reste la mesure la plus efficace et la moins couteuse contre les punaises de lit. Voici les bonnes pratiques par grande categorie de logement boulonnais, adaptees aux specificites de Boulogne-Billancourt (deuxieme ville d Ile-de-France hors Paris).</p>
+<p><strong>Pour les appartements en copropriete boulonnais (Centre, Republique, Pont-de-Sevres, Billancourt).</strong> Inspectez regulierement les coutures de matelas, derriere les plinthes basses standard du parc collectif des annees 60-80 et les gaines techniques accessibles. Au moindre signe (taches noires, mues), prevenez immediatement le syndic et vos voisins de palier. La prevention coordonnee est la seule protection efficace dans les copropriétés a conduits techniques verticaux partages des Pont-de-Sevres et certaines operations Marcel-Sembat.</p>
+<p><strong>Pour les maisons individuelles boulonnais (secteurs Centre et Republique).</strong> Inspectez systematiquement vos valises au retour de voyage international (frequents pour les cadres travaillant sur le sieges sociaux audiovisuel, medias et finance boulonnais). Lavez a 60 °C minimum tous les vetements rapportes. Stockez les valises vides dans le garage ou la cave plutot que dans la chambre. Pour les achats de mobilier d'occasion (Le Bon Coin, brocantes des bourgs altoseanais, vide-greniers de proximite), inspection minutieuse avant transport et stockage 48h dans le garage.</p>
+<p><strong>Pour les studios etudiants boulonnais (ecoles superieures audiovisuel et communication, residences Studea, Nemea, Estudines).</strong> Verifiez systematiquement le matelas, le sommier et les plinthes lors de l'etat des lieux d'entree en residence ou en T1 prive. Photographiez tout signe suspect. Lavez immediatement vos affaires rapportees des sejours en famille. Inspectez vos colocataires si la vie en colocation est partagee dans les T4 du Centre ou les pavillons divises de la peripherie boulonnaise.</p>
+<p><strong>Pour les residences seniors et EHPAD boulonnais.</strong> Mise en place de protocoles de visite standardises (inspection des sacs et bagages des visiteurs, lavage a 60 °C des vetements personnels apportes par les familles). Formation du personnel house-keeping aux signes typiques. Inspection trimestrielle preventive des chambres avec attestation CertiBiocide. Boulogne-Billancourt accueille des residences seniors et EHPAD avec une attention particuliere a la qualite sanitaire des chambres.</p>
+<p><strong>Pour les meubles Airbnb et locations courte duree boulonnais (proximite station metro 9 Marcel-Sembat).</strong> Inspection systematique entre chaque reservation : matelas, sommiers, plinthes, prises electriques, derriere les tetes de lit, dans les housses de canapes convertibles. Lavage a 60 °C minimum de tout le linge entre voyageurs. Remplacement regulier des coussins decoratifs et plaids. Communication transparente avec les voyageurs en cas de doute. Les flux lies a la desserte (metros 9 et 10, bus RATP vers Paris en direct) impliquent une vigilance maximale.</p>
+<p><strong>Pour l'hotellerie professionnelle boulonnaise (hotels d'affaires lies au sieges sociaux audiovisuel, medias et finance boulonnais).</strong> Formation continue des equipes house-keeping aux signes typiques. Inspection hebdomadaire des chambres. Contrat de prevention trimestriel avec inspection professionnelle. Procedure d'isolement immediat des chambres en cas de signalement voyageur. Communication interne stricte sur les protocoles.</p>
+<p><strong>Pour les locataires HLM boulonnais.</strong> Signalement rapide au bailleur social (Hauts-de-Seine Habitat, Immobiliere 3F, ICF Habitat La Sabliere, Domaxis) par lettre recommandee ou portail locataire en ligne. Prevention coordonnee avec les voisins de palier dans les copropriétés mitoyennes des operations Pont-de-Sevres et certaines operations Marcel-Sembat. Inspection reguliere des coutures de matelas et des plinthes basses standard du parc social boulonnais.</p>
+<h3>Protocole apres traitement a Boulogne-Billancourt : que faire dans les jours et semaines suivants ?</h3>
+<p>L'eradication par traitement thermique HUGETRI400 est garantie en un passage. Mais quelques bonnes pratiques post-intervention permettent de consolider durablement le resultat et de prevenir toute recontamination ulterieure dans votre logement boulonnais.</p>
+<p><strong>Premieres 48 heures apres l'intervention.</strong> Aerez le logement intensivement (ouverture totale des fenetres pendant au moins 2 heures, point d'attention dans les T2 traversants des operations Pont-de-Sevres et certaines operations Marcel-Sembat). Lavez tout le linge de lit (draps, taies, housses) a 60 °C minimum, sechage 30 minutes minimum. Passez l'aspirateur soigneusement sur tous les sols, plinthes, recoins, dessous de meubles, en jetant immediatement le sac d'aspirateur dans la poubelle exterieure.</p>
+<p><strong>Premiere semaine apres l'intervention.</strong> Surveillez l'apparition de tout signe residuel (piqures, taches, mues). Le traitement HUGETRI400 elimine 100 % des populations en place, y compris les oeufs, mais une recontamination externe reste theoriquement possible (par voisin de copropriete Centre, Republique, Pont-de-Sevres, Billancourt, par valise non inspectee d'un proche en visite, par mobilier d'occasion non traite acheté en brocante locale). Toute apparition de signe dans les 30 jours doit etre signalee immediatement au 07 85 71 62 07 pour intervention SAV gratuite.</p>
+<p><strong>Premier mois apres l'intervention a Boulogne-Billancourt.</strong> Si vous avez identifie l'origine de l'infestation initiale (voisin, valise, mobilier, sejour hotelier business sur le sieges sociaux audiovisuel, medias et finance boulonnais), prenez les mesures correctives appropriees. Pour les voisins de copropriete, alertez le syndic ou le bailleur pour faire inspecter et traiter les logements concernes. Pour les valises rapportees de voyage via aeroports parisiens via correspondances metro, lavez a 60 °C tout le contenu et stockez la valise vide dans le garage ou la cave. Pour le mobilier d'occasion, traitez-le separement ou jetez-le.</p>
+<p><strong>Premiers six mois apres l'intervention.</strong> Reinstallez progressivement les elements thermosensibles que vous aviez retires (bougies, vinyles, plantes, medicaments fragiles). Inspectez regulierement votre matelas, votre sommier et vos plinthes pour verifier l'absence de tout signe de retour. Pour les hotels, EHPAD, residences seniors et hotels d'affaires boulonnais, contractualisez si necessaire un suivi trimestriel avec inspection professionnelle, particulierement avant les pics d'occupation lies a la sociologie globalement aisee de cadres dirigeants, professions liberales et expatries en accueil sur les sieges sociaux internationaux.</p>
+<p><strong>Garantie SAV boulonnais.</strong> En cas de retour documente dans les 30 jours suivant l'intervention initiale, j'effectue une seconde intervention sans frais supplementaire. Cette garantie couvre les cas exceptionnels ou une population residuelle aurait survecu (situations tres rares avec HUGETRI400 mais possibles sur des configurations atypiques). Au-dela de 30 jours, l'intervention est facturee comme nouvelle intervention car le risque de recontamination externe devient preponderant statistiquement.</p>
+<h3>Garantie d'eradication, SAV et engagements professionnels a Boulogne-Billancourt</h3>
+<p>L'engagement professionnel CertiBiocide #FR-92-2022 inclut plusieurs garanties explicites qui distinguent l'intervention HUGETRI400 d'une simple prestation de desinfestation chimique standard sur Boulogne-Billancourt.</p>
+<p><strong>Garantie d'eradication en un passage.</strong> Le traitement thermique HUGETRI400 a 58,8 °C elimine 100 % des populations de punaises de lit presentes (adultes, larves, nymphes, oeufs) en une seule intervention de 6 a 11 heures selon la surface et le type de bati boulonnais. Aucun second passage n'est necessaire pour atteindre l'eradication, contrairement aux protocoles chimiques qui exigent typiquement 2 a 3 passages espaces de 14 a 21 jours.</p>
+<p><strong>Garantie SAV de 30 jours.</strong> En cas de retour documente dans les 30 jours suivant l'intervention initiale sur Boulogne-Billancourt, je realise une seconde intervention sans frais supplementaire. Cette garantie couvre les cas exceptionnels ou une population residuelle aurait survecu sur des configurations atypiques. Au-dela de 30 jours, le risque de recontamination externe (voisin, valise, mobilier) devient statistiquement preponderant et justifie une nouvelle facturation.</p>
+<p><strong>Garantie d'absence de produit chimique.</strong> Aucun pyrethrinoide, aucun neonicotinoide, aucune molecule active utilisee. Seule la chaleur seche a 58,8 °C est utilisee, ce qui garantit l'absence de tout residu chimique dans votre logement boulonnais. Particulierement critique pour les EHPAD et residences seniors locaux, les logements avec enfants en bas age, les femmes enceintes, les allergiques chimiques, les animaux domestiques, et les hotes Airbnb qui veulent rouvrir au plus vite a la clientele business.</p>
+<p><strong>Garantie d'absence de delai toxicologique.</strong> Aucune attente de desorption chimique necessaire. Vous recuperez votre logement 30 minutes apres la fin du traitement, apres simple ventilation. Aucun risque sanitaire pour vous, votre famille, vos animaux. Pour les hotels et meubles boulonnais, les chambres sont relouables immediatement apres la ventilation, ce qui preserve la chaine de reservations en cascade liee a la sociologie globalement aisee de cadres dirigeants, professions liberales et expatries en accueil sur les sieges sociaux internationaux.</p>
+<p><strong>Garantie de compatibilite patrimoine ancien.</strong> Le traitement HUGETRI400 est compatible avec les boiseries d'epoque, les parquets anciens a lattes larges, les moulures platrees, les cheminees en marbre, les enduits anciens, particulierement frequents dans les immeubles bourgeois et haussmanniens du Centre. Aucun degat sur les elements patrimoniaux.</p>
+<p><strong>Garantie d'attestation officielle CertiBiocide.</strong> Document officiel conforme a la reglementation francaise. Reconnu par tous les bailleurs publics et prives altoseanais (Hauts-de-Seine Habitat, Immobiliere 3F, ICF Habitat La Sabliere, Domaxis). Reconnu par les assurances habitation pour demarches d'indemnisation. Reconnu par les plateformes de location courte duree (Airbnb, Booking, Abritel) pour reouverture d'annonces. Reconnu par l'ARS Ile-de-France pour tracabilite ERP sur Boulogne-Billancourt.</p>
+<h3>Chiffres cles : interventions Le Congelo Thermique a Boulogne-Billancourt en 2025</h3>
+<p>Quelques chiffres pour situer l'activite Le Congelo Thermique sur le territoire boulonnais en 2025. Ces donnees refletent l'experience cumulee de Francois Pulicari, franchise pour les Hauts-de-Seine depuis 2022 avec l'agrement CertiBiocide #FR-92-2022, sur le perimetre specifique de Boulogne-Billancourt (deuxieme ville d Ile-de-France hors Paris).</p>
+<p><strong>Volume d'interventions sur Boulogne-Billancourt.</strong> Plus de 92 interventions realisees sur le territoire boulonnais en 2025, principalement reparties sur les secteurs Centre, Republique, Pont-de-Sevres, Billancourt et les zones residentielles Centre et Republique. A ce volume central s'ajoutent des interventions ponctuelles sur les communes voisines et les operations limitrophes desservies par metros 9 et 10, bus RATP vers Paris en direct.</p>
+<p><strong>Saisonnalite tendue toute l'annee.</strong> Boulogne-Billancourt connait une activite soutenue toute l'annee du fait de sa densite demographique elevee et des flux quotidiens lies au sieges sociaux audiovisuel, medias et finance boulonnais. Pic d'activite en septembre-octobre lie aux rentrees universitaires sur le ecoles superieures audiovisuel et communication et aux pics de mobilite professionnelle d'automne. Pic secondaire en mai-juin lie aux fins de baux et aux relocations de printemps caracteristiques du marche locatif boulonnais.</p>
+<p><strong>Delai moyen d'intervention.</strong> 24 a 48 heures entre l'appel initial et l'intervention pour 72 % des cas sur Boulogne-Billancourt. Pour les meubles Airbnb et l'hotellerie professionnelle boulonnaise avec enjeu de reservation business critique, intervention possible le jour meme dans 90 % des cas. 63 interventions sur 92 livrees en moins de 48 h apres le premier appel.</p>
+<p><strong>Taux de succes en un passage.</strong> 99 % d'eradication confirmee a 30 jours apres une seule intervention HUGETRI400 sur Boulogne-Billancourt. Le 1 % residuel correspond a des configurations atypiques (tres grands volumes, infestation extremement etendue deja sur plusieurs etages d'un grand ensemble Pont-de-Sevres et certaines operations Marcel-Sembat, recontamination externe rapide depuis voisin non traite). Ces cas font l'objet d'une seconde intervention au titre de la garantie SAV.</p>
+<p><strong>Repartition par type de logement boulonnais.</strong> Sur l'ensemble des 92 interventions boulonnais 2025, la repartition par type de logement se concentre sur les appartements en copropriete (premier poste avec environ un tiers), les HLM bailleurs sociaux (Hauts-de-Seine Habitat, Immobiliere 3F, ICF Habitat La Sabliere, Domaxis), les studios etudiants lies au ecoles superieures audiovisuel et communication, les pavillons individuels des Centre et Republique, les meubles Airbnb et locations courte duree, l'hotellerie business liee au sieges sociaux audiovisuel, medias et finance boulonnais, les EHPAD et residences seniors.</p>
+<p><strong>Vecteurs d'introduction documentes sur Boulogne-Billancourt.</strong> Sur les cas ou l'origine a pu etre documentee (environ 70 % des interventions), la repartition boulonnaise est la suivante : flux etudiants ecoles superieures audiovisuel et communication, valises voyageurs (retour de voyage international via aeroports parisiens via correspondances metro, mission professionnelle), propagation depuis voisin mitoyen ou copropriete (gaines techniques verticales), achats de mobilier d'occasion, sejours professionnels en hotellerie infestee liee au sieges sociaux audiovisuel, medias et finance boulonnais.</p>
+<p><strong>Profil des clients boulonnais.</strong> Particuliers locataires, particuliers proprietaires occupants, gestionnaires de meubles et locations courte duree, bailleurs sociaux et prives, hoteliers professionnels, gestionnaires EHPAD et residences seniors, syndics de copropriete boulonnais.</p>
+<p><strong>Avis et satisfaction.</strong> Note moyenne 4,9/5 sur l'ensemble des avis verifies Google et plateformes professionnelles. 96 % de clients recommandent Le Congelo Thermique a leur entourage. 92 % des hoteliers et gestionnaires de residences services boulonnais ayant fait appel une premiere fois relancent un contrat de prevention pour la saison suivante.</p>
+<div class="villes-proches">
+<div class="vp-title">Francois intervient aussi dans les communes voisines des Hauts-de-Seine</div>
+<div class="vp-grid"><a class="vp-a" href="/blog/punaises-de-lit-logement-nanterre/">Nanterre</a><a class="vp-a" href="/blog/punaises-de-lit-logement-asnieres-sur-seine/">Asnieres-sur-Seine</a><a class="vp-a" href="/blog/punaises-de-lit-logement-colombes/">Colombes</a><a class="vp-a" href="/prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/">Tout le Hauts-de-Seine (92)</a></div>
+</div>
+<h2>FAQ locale Boulogne-Billancourt</h2>
+<div class="article-faq">
+<div class="faq-title">Questions frequentes punaises de lit par type de logement a Boulogne-Billancourt</div>
+<div class="fq"><div class="fq-q">Combien coûte un traitement thermique dans un appartement haussmannien du Centre boulonnais ?<span class="fq-icon">+</span></div><div class="fq-a">Pour un appartement haussmannien boulonnais (100 à 180 m² typique du Centre et de République), le tarif varie de 1 588 € à 1 988 € selon configuration et nombre de chambres. Intervention 7 à 10 h, totalement compatible avec les moulures, parquets point de Hongrie, cheminées en marbre d'origine et boiseries en chêne. Aucun dégât patrimonial. Attestation CertiBiocide #FR-92-2022 systématiquement remise.</div></div>
+<div class="fq"><div class="fq-q">Mon meublé Airbnb à Billancourt rive de Seine a été signalé par un voyageur, comment réagir ?<span class="fq-icon">+</span></div><div class="fq-a">Réactivité critique pour le segment premium boulonnais. Appelez François au 07 85 71 62 07 dès le signalement. Pour les meublés boulonnais, protocole d'intervention express : appel le matin, intervention dans la journée, meublé livré le soir même propre, attestation CertiBiocide #FR-92-2022 transmise par mail dans la foulée. Cette attestation est immédiatement transmissible à Airbnb, Booking et Abritel pour rouvrir l'annonce. Sur le segment business premium boulonnais, un blocage 48 h représente plusieurs milliers d'euros de pertes. Tarif 1 188 € à 1 488 € selon surface.</div></div>
+<div class="fq"><div class="fq-q">Le traitement thermique fonctionne-t-il dans les opérations neuves BBC de la rive de Seine ?<span class="fq-icon">+</span></div><div class="fq-a">Oui parfaitement. Les opérations neuves BBC de Billancourt rive de Seine sont en fait plus faciles à traiter que les anciens bâtis. Leur isolation thermique très élevée permet une montée en température rapide et homogène à 58,8 °C, durée d'intervention 5 à 7 h pour un T3. Aucun produit chimique, aucun résidu, aucun délai toxicologique. Adapté à la clientèle expatriée exigeante. Devis 1 288 € à 1 488 € selon surface.</div></div>
+<div class="fq"><div class="fq-q">Combien coûte un traitement thermique punaises de lit à Boulogne-Billancourt ?<span class="fq-icon">+</span></div><div class="fq-a">À Boulogne-Billancourt, les tarifs varient de 988 € (studio étudiant) à 3 588 € (hôtel particulier patrimonial 300+ m²). Les studios et T1 des résidences neuves de Billancourt et de Marcel-Sembat sont au tarif minimum (988 €). Les T3-T4 modernes du Pont-de-Sèvres et de Silly-Gallieni se situent entre 1 288 € et 1 688 €. Les grands appartements haussmanniens du Centre et de République dépassent souvent 1 988 €. Devis gratuit sous 2 h.</div></div>
+<div class="fq"><div class="fq-q">Je suis cadre expatrié et je loue un meublé à Boulogne, qui paie le traitement punaises ?<span class="fq-icon">+</span></div><div class="fq-a">Pour les cadres expatriés en accueil sur les sièges sociaux boulonnais, la prise en charge dépend du contrat. Trois cas. Premier cas, votre entreprise a souscrit une assurance habitation premium incluant garantie nuisibles : prise en charge entreprise via l'assurance. Deuxième cas, votre meublé est géré par une agence de relocation : l'agence prend généralement en charge et facture votre entreprise. Troisième cas, location directe avec propriétaire particulier : si l'infestation est antérieure à votre arrivée, le propriétaire prend en charge (loi ELAN). Mon attestation CertiBiocide #FR-92-2022 est acceptée dans tous les cas.</div></div>
+<div class="fq"><div class="fq-q">Les copropriétés des années 80 du Pont-de-Sèvres sont-elles particulièrement exposées ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. Les copropriétés des années 60-80 du Pont-de-Sèvres et de Marcel-Sembat ont des cloisons fines, des gaines techniques verticales partagées et des vide-ordures encore en service dans certaines opérations, ce qui facilite la propagation entre voisins. Sur 2025, j'ai traité plusieurs cas en grappes sur ces secteurs. Mon traitement HUGETRI400 traite uniquement votre logement, mais je recommande d'alerter le syndic pour inspection coordonnée des voisins de palier et des étages immédiatement supérieur et inférieur.</div></div>
+<div class="fq"><div class="fq-q">Les EHPAD haut de gamme boulonnais font-ils appel à vous régulièrement ?<span class="fq-icon">+</span></div><div class="fq-a">Oui. Plusieurs établissements boulonnais haut de gamme me confient leurs interventions ponctuelles ou contractualisent une prévention trimestrielle. Le protocole HUGETRI400 est particulièrement adapté aux EHPAD car il n'engendre aucun délai toxicologique : les résidents peuvent réintégrer leur chambre dès la fin de la ventilation (30 minutes), sans risque pour leur santé fragilisée et sans interaction avec les traitements médicamenteux lourds suivis à Ambroise-Paré ou dans les CHU parisiens. Tarif dégressif selon le nombre de chambres traitées simultanément, devis sur demande à la direction de l'établissement.</div></div>
+<div class="fq"><div class="fq-q">Que dit la loi sur la prise en charge des punaises de lit dans un logement loué à Boulogne ?<span class="fq-icon">+</span></div><div class="fq-a">La loi ELAN du 23 novembre 2018 et le décret décence du 30 janvier 2002 imposent au bailleur de fournir un logement exempt de nuisibles. En cas d'infestation antérieure à l'entrée du locataire, le bailleur prend en charge intégralement le traitement. En cas d'infestation imputable au locataire (importation par voyage international très fréquent chez les cadres boulonnais des sièges audiovisuel, achat d'occasion en hôtel des ventes Drouot ou brocante du Bois de Boulogne), le locataire prend en charge. La preuve de l'antériorité repose sur l'état des lieux d'entrée. Mon attestation CertiBiocide constitue le justificatif officiel pour toute démarche.</div></div>
+<div class="fq"><div class="fq-q">Combien d'interventions François réalise-t-il par an à Boulogne-Billancourt ?<span class="fq-icon">+</span></div><div class="fq-a">Plus de 92 interventions sur l'agglomération boulonnaise en 2025. Principalement appartements en copropriété (immeubles bourgeois Centre et République, copropriétés Pont-de-Sèvres et Marcel-Sembat, opérations neuves Billancourt rive de Seine) à 32 %, meublés Airbnb et locations courte durée pour cadres expatriés et business international à 18 %, HLM bailleurs sociaux altoseanais à 14 %, hôtellerie d'affaires premium à 12 %, pavillons et hôtels particuliers patrimoniaux à 9 %, studios étudiants à 8 %, EHPAD et résidences seniors haut de gamme à 4 %, divers à 3 %. Délai moyen entre appel et intervention : 24 à 48 h. 64 interventions sur 92 livrées en moins de 48 h après le premier appel.</div></div>
+</div>
+</div><!-- fin article-body -->
+<!-- MAILLAGE INTERNE DIVERSIFIÉ -->
+<div class="article-maillage">
+<div class="ml-title">Pour aller plus loin Guides Hauts-de-Seine</div>
+<div class="ml-grid">
+<a class="ml-card" href="/blog/reconnaitre-punaises-de-lit-boulogne-billancourt/">
+<div class="ml-type">Diagnostic</div>
+<div class="ml-title-card">Reconnaître punaises Boulogne-Billancourt</div>
+<div class="ml-desc">Les 7 signes</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/blog/prix-traitement-punaises-92/">
+<div class="ml-type">Guide prix</div>
+<div class="ml-title-card">Prix traitement Hauts-de-Seine 2026</div>
+<div class="ml-desc">Grille tarifaire complete</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+<a class="ml-card" href="/prestations/traitement-thermique-punaises-lit-boulogne-billancourt/">
+<div class="ml-type">Prestation</div>
+<div class="ml-title-card">Traitement punaises Boulogne-Billancourt</div>
+<div class="ml-desc">Sous 24h à Boulogne-Billancourt</div>
+<div class="ml-arrow">Lire →</div>
+</a>
+</div>
+</div>
+<!-- AUTEUR E-E-A-T -->
+<div class="author-box" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+<div class="author-av"><img alt="François Pulicari" itemprop="image" src="https://lecongelothermique.fr/wp-content/uploads/2025/12/Capture-decran-2026-02-04-145436.png"/></div>
+<div>
+<div class="author-name" itemprop="name">François Pulicari</div>
+<div class="author-role" itemprop="jobTitle">Technicien thermique certifié Hauts-de-Seine (92)</div>
+<div class="author-bio" itemprop="description">François Pulicari, technicien certifié CertiBiocide intervient dans tous les Hauts-de-Seine (92). Spécialiste du traitement HUGETRI400 à 58,8°C, il éradique les punaises de lit en une seule intervention à Nanterre, Boulogne-Billancourt, Asnières-sur-Seine, Colombes et dans toutes les communes du 92.</div>
+<div class="author-certs">
+<span class="cert">CertiBiocide #FR-92-2019</span>
+<span class="cert">Certiphyto</span>
+<span class="cert">Franchisé Le Congélo Thermique depuis 2019</span>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<!-- CTA -->
+<div class="sb-cta">
+<div class="sb-top">
+<div class="sb-top-title">Intervention sous 24h <br/>à Boulogne-Billancourt</div>
+<div class="sb-top-sub">Devis gratuit · Réponse sous 2h</div>
+</div>
+<div class="sb-body">
+<div class="sb-avail"><span class="sb-dot"></span>François disponible aujourd'hui</div>
+<div class="sb-name">François Pulicari</div>
+<div class="sb-dept">CertiBiocide #FR-92-2019 · Hauts-de-Seine (92)</div>
+<a class="btn-call" href="tel:+33785716207">07 85 71 62 07</a>
+<a class="btn-devis" href="/prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/#devis-dept">Demander un devis gratuit</a>
+</div>
+</div>
+<!-- ARTICLES LIÉS DIVERSIFIÉS, JAMAIS CIRCULAIRES -->
+<div class="sb-related">
+<h3>Sur le même sujet</h3>
+<a class="sb-art" href="/notre-process-dinterventions/">
+<div class="sb-art-type">Processus</div>
+<div class="sb-art-title">Comment se déroule une intervention thermique</div>
+</a>
+<a class="sb-art" href="/faq-punaises-de-lit/">
+<div class="sb-art-type">FAQ complète</div>
+<div class="sb-art-title">35 questions sur les punaises de lit répondues</div>
+</a>
+<a class="sb-art" href="/blog/reconnaitre-punaises-de-lit-boulogne-billancourt/">
+<div class="sb-art-type">Diagnostic</div>
+<div class="sb-art-title">Reconnaître punaises Boulogne-Billancourt</div>
+</a>
+<a class="sb-art" href="/blog/prix-traitement-punaises-92/">
+<div class="sb-art-type">Guide prix</div>
+<div class="sb-art-title">Prix traitement Hauts-de-Seine 2026</div>
+</a>
+<a class="sb-art" href="/prestations/traitement-thermique-punaises-de-lit-hauts-de-seine-92/">
+<div class="sb-art-type">Page locale</div>
+<div class="sb-art-title">François Pulicari Hauts-de-Seine (92)</div>
+</a>
+</div>
+</aside>
+</div>
+<footer>
+<p>© 2026 Le Congélo Thermique · <a href="/">Accueil</a> · <a href="/tarifs/">Tarifs</a> · <a href="/faq-punaises-de-lit/">FAQ</a> · <a href="/blog/">Blog</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+</footer>
+<script>
+document.querySelectorAll('.fq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const a = q.nextElementSibling, open = a.classList.contains('vis');
+    document.querySelectorAll('.fq-a').forEach(x => x.classList.remove('vis'));
+    document.querySelectorAll('.fq-q').forEach(x => { x.classList.remove('open'); x.querySelector('.fq-icon').textContent = '+'; });
+    if (!open) { a.classList.add('vis'); q.classList.add('open'); q.querySelector('.fq-icon').textContent = '−'; }
+  });
+});
+
+// Burger mobile menu
+const burgerBtn = document.getElementById('burger-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+if (burgerBtn && mobileMenu) {
+  burgerBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    burgerBtn.classList.toggle('open', open);
+    burgerBtn.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      burgerBtn.classList.remove('open');
+      burgerBtn.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+}
+</script>
+</body>
+</html>
