@@ -50,8 +50,6 @@ jobs:
           echo "Pages generees : $(find _site -name index.html | wc -l)"
 
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
